@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex"><title>Le Bureau des cartes perdues</title>
+<style>
+:root{--ink:#172e31;--green:#153c3a;--blue:#245968;--paper:#f7f3e7;--wash:#fffdf6;--gold:#ffce72;--muted:#495f59;--line:#d3d9ca;--shadow:0 12px 32px #1a3e3920}*{box-sizing:border-box}body{margin:0;background:#e6ebe2;color:var(--ink);font:1rem/1.53 system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #006ab6;outline-offset:3px}button:disabled{cursor:default}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.04;font-family:Georgia,serif}h1{font-size:clamp(2.2rem,4vw,4.35rem);letter-spacing:-.04em}h2{font-size:clamp(1.7rem,2.4vw,2.4rem)}p+p{margin-top:.65rem}.top{background:var(--green);color:white}.mast{max-width:1450px;margin:auto;padding:.75rem clamp(1rem,3vw,2.35rem);display:flex;justify-content:space-between;align-items:center;gap:1rem}.brand{display:flex;align-items:center;gap:.55rem;font-weight:800}.stamp{display:grid;place-items:center;width:34px;height:34px;background:var(--gold);color:var(--ink);border-radius:50%;font-size:1.5rem}.top button{color:white;border-color:#95b9a2}main{max-width:1450px;margin:auto;padding:clamp(.85rem,2.5vw,2.35rem)}.brief{border-radius:20px;background:linear-gradient(112deg,#183d3b,#245968 62%,#35605b);color:white;padding:clamp(1rem,2.8vw,2.65rem);display:grid;grid-template-columns:1fr minmax(180px,275px);gap:1.3rem;align-items:center;margin-bottom:1.15rem;box-shadow:var(--shadow);overflow:hidden}.brief p{max-width:58ch;color:#f1f5ed;margin-top:.7rem}.eyebrow{display:block;color:#734416;font-weight:850;font-size:.81rem;letter-spacing:.11em;text-transform:uppercase;margin-bottom:.62rem}.brief .eyebrow{color:var(--gold)}.meter{background:#102e36aa;border:1px solid #dfece944;border-radius:16px;padding:1rem;align-self:center}.meter strong{color:var(--gold)}progress{display:block;width:100%;margin-top:.45rem;height:.85rem;accent-color:#ffc86b}.desk{display:grid;grid-template-columns:minmax(0,1.31fr) minmax(0,1fr);gap:1.15rem;align-items:start}.panel{background:var(--wash);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);min-width:0}.cap{padding:.95rem 1.15rem;background:#fff9e8;border-radius:19px 19px 0 0;display:flex;align-items:center;justify-content:space-between;gap:.5rem}.cap h2{font-size:1.4rem}.chip{font-size:.875rem;display:inline-block;background:#e2eee3;border-radius:999px;padding:.25rem .65rem;font-weight:750}.map{position:relative;isolation:isolate;overflow:hidden;background:#a9d2cd;aspect-ratio:6/5}.map svg{width:100%;height:100%;display:block}.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr)}.grid button{font-weight:900;color:#183d3b;border:1px solid #123b3b20;background:none;padding:0;position:relative}.grid button:hover,.grid button:focus-visible{background:#ffdf8075;z-index:2;outline-offset:-3px}.grid button.target::after,.grid button.found::after{content:attr(data-icon);display:grid;place-items:center;position:absolute;left:50%;top:50%;translate:-50% -50%;width:35%;min-width:25px;aspect-ratio:1;border:2px solid #173b38;background:#fff7d9;border-radius:50%;font-size:clamp(.85rem,2vw,1.35rem);line-height:1;box-shadow:0 3px 4px #163c3960}.grid button.active::after{background:var(--gold);outline:4px solid #ffe1a188}.grid button.found::after{background:#e5f4ce}.grid button[aria-pressed=true]{background:#ffefb182;box-shadow:inset 0 0 0 3px #71491c}.coords{position:absolute;z-index:3;pointer-events:none;color:#183d3b;font-size:.78rem;font-weight:900}.cols{inset:3px 0 auto;display:grid;grid-template-columns:repeat(6,1fr);text-align:center}.rows{inset:0 auto 0 5px;display:grid;grid-template-rows:repeat(5,1fr);align-items:center}.coords span{justify-self:center;background:#fff9e0dd;border-radius:6px;min-width:20px;padding:1px 3px;text-align:center}.mapfoot{padding:.7rem 1rem;color:var(--muted);font-size:.9rem}.right{display:grid;gap:1rem}.mission{padding:clamp(1rem,2.25vw,1.6rem)}.mission p{margin-top:.75rem}.trail,.slots,.actions,.piano,.pick{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}.trail{padding:.72rem .85rem;border-top:1px solid var(--line)}.trail button,.alt,.top button{border:1px solid #7e9b90;background:transparent;border-radius:9px;padding:.44rem .7rem;font-weight:750;color:inherit;min-height:42px}.trail button{min-width:40px}.trail button[aria-current=step]{background:var(--green);color:white;border-color:var(--green)}.trail button:disabled{opacity:.55}.primary{border:0;border-radius:10px;padding:.62rem .95rem;font-weight:850;min-height:44px;background:var(--green);color:white}.primary:hover{background:#286054}.actions{margin-top:1rem}.entry{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem;align-items:end}.entry label{display:grid;gap:.25rem;font-weight:750;flex:1;min-width:115px}input{width:100%;min-height:44px;padding:.55rem;border:1px solid #738e82;border-radius:8px;color:var(--ink);background:white}.feedback{min-height:1.58rem;color:#974124;font-weight:700}.feedback.good{color:#1e6143}.hint{background:#fff0c8;padding:.6rem .8rem;border-radius:8px}.clue{background:#f0e2bd;border-left:4px solid #a3692f;padding:.8rem;margin:.75rem 0;border-radius:0 9px 9px 0}.geometry{width:180px;height:96px;margin:1rem auto .3rem;display:grid;place-items:center;background:repeating-linear-gradient(90deg,transparent 0 14px,#2d675c3d 14px 15px),repeating-linear-gradient(0deg,#d9e8bb 0 11px,#5f976b80 11px 12px);border:2px solid #36664b;font-weight:850;box-shadow:0 3px 0 #36664b33}.journal{padding:.9rem 1.15rem}.journal h3{margin-bottom:.55rem;font-size:1.23rem}.slot{min-width:45px;padding:.37rem .53rem;text-align:center;background:#e9ece0;color:#415b53;border-radius:8px;font-weight:800;font-variant-numeric:tabular-nums}.slot.on{color:#422c16;background:#ffdc91}.after{margin-top:1.1rem;padding:1rem 1.2rem}.after summary{font-weight:850;cursor:pointer}.after p{margin:.65rem 0}.piano button{background:#fff9e4;color:#183d3b;border:1px solid #576d61;border-bottom:5px solid #7fa597;border-radius:7px;min-width:49px;min-height:61px;font-weight:850}.piano button.lit{background:var(--gold);transform:translateY(2px);border-bottom-width:2px}.piano small{display:block;font-weight:500}.piano .black{background:#17383b;color:white;border-color:#597972}.meta{font-size:.89rem;color:var(--muted)}.thanks{padding:1rem 0 .3rem;font-size:.85rem;color:var(--muted)}.logicResult{font-weight:750}.arrive{animation:appear .24s ease-out}@keyframes appear{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}[hidden]{display:none!important}@media(max-width:850px){.desk{grid-template-columns:1fr}.brief{grid-template-columns:1fr minmax(135px,27%)}.map{aspect-ratio:6/4.55}}@media(max-width:530px){.brief{grid-template-columns:1fr;gap:.8rem}.meter{padding:.62rem .8rem}.mast{gap:.4rem;padding:.65rem .8rem}.brand{font-size:.88rem}.top button{font-size:.82rem;padding:.35rem .5rem}.grid button.target::after,.grid button.found::after{width:34%}.map{aspect-ratio:6/4.8}.cap{padding:.75rem .8rem}.cap h2{font-size:1.2rem}.chip{font-size:.78rem}.entry .primary{width:100%}}@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body><header class="top"><div class="mast"><div class="brand"><span class="stamp" aria-hidden="true">⌖</span> Le Bureau des cartes perdues</div><button id="restart" type="button">Recommencer</button></div></header>
+<main><section class="brief"><div><span class="eyebrow">Dossier n° 01 · Île des Brumes<span id="agent-badge"></span></span><h1>Le phare s’est éteint.</h1><p>Le gardien a caché les cinq chiffres du code de secours. La brume monte sur le port. Suis ses traces, rassemble les indices et rallume le phare.</p></div><div class="meter"><strong id="progress-label">0 / 5 indices</strong><progress id="progress" value="0" max="5" aria-labelledby="progress-label"></progress></div></section>
+<div class="desk">
+<section class="panel map-panel" aria-label="Carte interactive"><div class="cap"><h2>Île des Brumes</h2><span class="chip">Carte d’enquête</span></div>
+<div class="map" id="map"><svg viewBox="0 0 720 600" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="sea" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b9ddca"/><stop offset="1" stop-color="#75abab"/></linearGradient><linearGradient id="land" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#dfdca5"/><stop offset=".49" stop-color="#b7c98e"/><stop offset="1" stop-color="#e7ce99"/></linearGradient><pattern id="waves" width="70" height="42" patternUnits="userSpaceOnUse"><path d="M6 22q6 -5 12 0t12 0m18 -11q6 -5 12 0" fill="none" stroke="#e8fff3" opacity=".56" stroke-width="1.5"/></pattern><g id="tree"><path d="M0 -20 11 2H5l8 9h-26l8-9h-6Z" fill="#41836a" stroke="#326452" stroke-width="1.3"/><path d="M0 10v7" stroke="#664d37" stroke-width="3"/></g><g id="peak"><path d="M-39 17 0 -43l36 60Z" fill="#758d82" stroke="#46665d" stroke-width="2"/><path d="M0 -43 13-21 4-24 -2-19 -9-24 -15-21Z" fill="#fff5da"/><path d="M0 -17 13 16h-13Z" fill="#526f67" opacity=".6"/></g><g id="roof"><path d="M-12 0 0 -10l12 10" fill="#a94b35"/><path d="M-9 0H9v12H-9z" fill="#f3d9a1" stroke="#9e6843"/><path d="M-1 6h4v6h-4z" fill="#764d41"/></g></defs>
+<path fill="url(#sea)" d="M0 0h720v600H0z"/><path fill="url(#waves)" d="M0 0h720v600H0z"/>
+<path d="M75 332l15-63 54-39 22-57 64-25 46-61 88-49 90 2 84 39 85 3 35 44-39 70 17 56-46 60-47 15-24 53 24 48-38 62-58 24-58-22-70 44-89-3-54-35-9-53-48-16-53-44-44-36Z" fill="#8caf94" stroke="#f0fae6" stroke-width="22" opacity=".63"/>
+<path d="M75 332l15-63 54-39 22-57 64-25 46-61 88-49 90 2 84 39 85 3 35 44-39 70 17 56-46 60-47 15-24 53 24 48-38 62-58 24-58-22-70 44-89-3-54-35-9-53-48-16-53-44-44-36Z" fill="url(#land)" stroke="#66876b" stroke-width="3"/>
+<path d="M189 309c22-80 68-98 109-139s69-77 127-77 84 49 134 37m-395 201c39-26 44-59 69-87s86-46 110-79 85-65 129-42m-264 247c36-33 52-78 93-100s92-38 118-81 101-26 145 22m-350 202c54-21 57-58 88-88 62-61 141-30 191-97m-173 255c26-38 62-55 94-66s43-36 37-60m17 99c-29-12-63 6-84 23s-50 38-79 39" stroke="#688c6b" stroke-opacity=".44" stroke-width="1.7" fill="none"/>
+<g><use href="#peak" x="331" y="130"/><use href="#peak" x="383" y="111"/><use href="#peak" x="429" y="142"/><use href="#peak" x="359" y="162"/><use href="#peak" x="480" y="124"/></g>
+<path d="M365 167q-35 45 12 74t-7 58q-70 28-68 64t-28 78q-17 16-23 51" fill="none" stroke="#f5f2d5" stroke-width="10"/><path d="M365 167q-35 45 12 74t-7 58q-70 28-68 64t-28 78q-17 16-23 51" fill="none" stroke="#579b9b" stroke-width="5"/>
+<path d="M158 375q37-23 41-74t116-57q111 7 125-20t135-75M310 245q0 70 99 97t81 95M160 371q78 12 116 73t120 48" fill="none" stroke="#fcf1d2" stroke-width="10" stroke-linecap="round"/><path d="M158 375q37-23 41-74t116-57q111 7 125-20t135-75M310 245q0 70 99 97t81 95M160 371q78 12 116 73t120 48" fill="none" stroke="#967549" stroke-width="2.6" stroke-dasharray="3 7" stroke-linecap="round"/>
+<g><use href="#tree" x="202" y="238"/><use href="#tree" x="224" y="219"/><use href="#tree" x="247" y="239"/><use href="#tree" x="215" y="261"/><use href="#tree" x="419" y="282"/><use href="#tree" x="449" y="274"/><use href="#tree" x="471" y="253"/><use href="#tree" x="468" y="292"/><use href="#tree" x="445" y="312"/><use href="#tree" x="504" y="275"/><use href="#tree" x="337" y="414"/><use href="#tree" x="354" y="442"/><use href="#tree" x="385" y="431"/><use href="#tree" x="313" y="437"/><use href="#tree" x="331" y="463"/></g>
+<g><use href="#roof" x="153" y="353"/><use href="#roof" x="172" y="366"/><use href="#roof" x="136" y="378"/><use href="#roof" x="499" y="422"/><use href="#roof" x="512" y="445"/></g>
+<path d="M130 391l-31 16 8 15 34-17" fill="#886f50" stroke="#5d503b" stroke-width="2"/>
+<g transform="translate(-50 49)"><path d="M577 151l6-41h17l6 41Z" fill="#fff4cc" stroke="#506758" stroke-width="2"/><path d="M580 129h23l2 11h-27zm-1-20 13-13 13 13z" fill="#a5483b"/><path d="M588 112h9v10h-9z" fill="#ffcc5e" stroke="#a36d42"/></g><path d="M635 180q16-14 40-3l11 9-13 12-29 1Z" fill="#c6ca98" stroke="#698a73" stroke-width="2"/><path d="M650 182l10-13 10 13zm4 0h12v10h-12z" fill="#89645e" stroke="#5c5544"/>
+<g transform="translate(613 494)" fill="#284c4c" stroke="#284c4c"><circle r="35" fill="#e2ead0" opacity=".75"/><path d="M0-29 8 0 0 28-8 0ZM-25 0l25-6 25 6-25 6Z" fill="#3c685f"/><path d="M0-29 0 0-8 0Z" fill="#bc673e"/><text x="0" y="-40" text-anchor="middle" stroke="none" font-family="system-ui" font-weight="800" font-size="18">N</text></g>
+<g font-family="Georgia" font-style="italic" fill="#254e51" font-size="23"><text x="37" y="155" transform="rotate(-13 37 155)">Mer des Brumes</text><text x="496" y="563">Baie du Retour</text></g>
+</svg><div class="grid" id="grid" aria-label="Cases de la carte"></div><div class="coords cols" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div><div class="coords rows" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div><p class="mapfoot" id="map-status" aria-live="polite">Nord en haut. Une case se lit d’abord par sa lettre, puis par son numéro.</p><nav class="trail" id="trail" aria-label="Étapes de l’enquête"></nav></section>
+<div class="right"><section class="panel mission" id="mission" aria-labelledby="scene-title"></section><section class="panel journal"><h3>Carnet des indices</h3><div class="slots" id="slots"></div><p class="meta">Les chiffres se rangent dans l’ordre des lieux.</p></section></div></div>
+<details class="panel after" id="music"><summary>Atelier musical · Le signal du port</summary><p>Le vieux phare répond à <strong>Do, Mi, Sol, Mi</strong>. Essaie sur le piano. Tu peux aussi jouer librement.</p><div class="piano" id="piano" aria-label="Piano virtuel"></div><div class="actions"><button class="alt" id="listen" type="button">Écouter le signal</button><button class="alt" id="midi" type="button">Connecter un clavier MIDI</button></div><p id="music-status" class="meta" aria-live="polite">Souris, écran tactile ou touches A à K. Aucun clavier externe nécessaire.</p></details>
+<details class="panel after"><summary>Défi bonus · Les trois caisses</summary><p>Trois caisses sont étiquetées « Cartes », « Boussoles » et « Les deux ». Toutes les étiquettes sont fausses. Tu as le droit de tirer un seul objet, dans une seule caisse. Laquelle choisis-tu pour pouvoir corriger les trois étiquettes ?</p><div class="pick" id="logic"><button class="alt" type="button">Cartes</button><button class="alt" type="button">Boussoles</button><button class="alt" type="button">Les deux</button></div><p class="logicResult" id="logic-result" aria-live="polite"></p></details>
+<details class="panel after"><summary>Mon carnet · choisir un nom d’agent</summary><form class="entry" id="agent-form"><label>Nom d’agent (sur cet appareil seulement)<input id="agent-name" maxlength="24" autocomplete="off" placeholder="Par exemple : Agent Boussole"></label><button class="primary" type="submit">Enregistrer</button></form><p class="meta">Ce nom ne quitte pas ton navigateur.</p></details>
+<p class="thanks">Sans compte de jeu ni chronomètre. La progression est conservée sur ce navigateur.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const levels=[
+ {title:'Le billet du port', place:'Port', icon:'⚓', cell:'B4', skill:'Orientation', digit:'4', clue:'« Depuis B4, fais deux cases vers le nord, puis deux vers l’est. La borne est là. »', task:'Sur la carte, touche la case où se trouve la borne.', hints:['La rose des vents montre que le nord est en haut.','Depuis la ligne 4, monte jusqu’à la ligne 2.','À partir de B2, avance vers C2, puis D2.'], map:'D2', why:'De B4 à B2 en montant, puis de B2 à D2 vers l’est. La borne porte le chiffre 4.'},
+ {title:'Le plan du jardin', place:'Jardin', icon:'♧', cell:'D2', skill:'Aire et périmètre', digit:'6', clue:'« Le jardin fait 12 m sur 8 m. Le chiffre gravé sur sa porte est le chiffre des unités de son aire. »', task:'Calcule d’abord le tour de la clôture, puis la surface au sol.', art:'<div class="geometry" aria-hidden="true">12 m × 8 m</div>', fields:[['Clôture (m)','40'],['Aire (m²)','96']], hints:['Le périmètre mesure un contour. L’aire mesure ce qu’il y a à l’intérieur.','Pour la clôture : 12 + 8 + 12 + 8. Pour l’aire : 12 × 8.','Le tour vaut 40 m et la surface 96 m². Quel est le dernier chiffre de 96 ?'], why:'40 m de clôture, 96 m² de surface. Le dernier chiffre de 96 est 6.'},
+ {title:'La livraison au moulin', place:'Moulin', icon:'✦', cell:'C3', skill:'Calcul et monnaie', digit:'9', clue:'« Tu as 30 pièces. Prends 3 sacs de farine à 4 pièces l’unité et un bidon d’huile à 9 pièces. La monnaie rendue est ton indice. »', task:'Combien de pièces gardes-tu ?', fields:[['Pièces restantes','9']], hints:['Calcule d’abord le prix des trois sacs, pas celui d’un seul.','Les sacs coûtent 12 pièces. Ajoute le prix du bidon.','Le total est de 21 pièces. Calcule 30 − 21.'], why:'3 × 4 + 9 = 21 pièces dépensées. 30 − 21 = 9 pièces restantes.'},
+ {title:'La lettre de la gardienne', place:'Archives', icon:'✉', cell:'E4', skill:'Français et déduction', digit:'2', clue:'« Mes lanternes éclairent le quai. Les mouettes survolent les bateaux. Mon neveu dessine une carte. »', task:'Dans combien de ces phrases le verbe conjugué est-il au pluriel ?', fields:[['Nombre de phrases','2']], hints:['Cherche les mots qui disent ce que quelqu’un ou quelque chose fait.','Les verbes sont éclairent, survolent et dessine. Qui fait chaque action ?','Les lanternes et les mouettes sont plusieurs. Le neveu est seul.'], why:'« Éclairent » et « survolent » sont au pluriel. « Dessine » est au singulier. Il y a donc 2 phrases.'},
+ {title:'Le message de la vigie', place:'Vigie', icon:'◉', cell:'F2', skill:'Anglais et repérage', digit:'7', clue:'<span lang="en">“Find the blue boat. Count its sails.”</span>', task:'Appuie sur le bon bateau, puis compte ses voiles.', fields:[['Nombre de voiles','7']], hints:['« Blue » veut dire bleu. « Boat » veut dire bateau.','« Count its sails » veut dire « compte ses voiles ».','Le bon bateau est bleu et porte sept voiles.'], why:'Le message demandait de trouver le bateau bleu et de compter ses voiles. Il en a 7.', boats:true},
+ {title:'Le coffre du phare', place:'Phare', icon:'◈', cell:'E2', skill:'Combinaison finale', clue:'« Les chiffres se lisent dans l’ordre du carnet : du port à la vigie. »', task:'Entre les cinq chiffres, sans espace. Si le code est bon, le phare se rallume.', fields:[['Combinaison','46927']], hints:['Ton carnet se trouve juste sous cette énigme.','Ne fais pas d’addition : recopie les cinq chiffres dans l’ordre.','Commence par 4 et termine par 7.'], why:'Les cinq indices sont 4, 6, 9, 2 et 7. Le phare peut enfin guider les barques.'}
+];
+const KEY='bureau-cartes-dossier-01';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
+let done=Number.isInteger(saved.done)?Math.max(0,Math.min(6,saved.done)):0,step=Math.min(done,5),selectedBoat='',hint=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({done}))}catch{}};
+function displayAgent(name){$('agent-badge').textContent=name?' · '+name:'';}
+try{$('agent-name').value=localStorage.getItem('bureau-cartes-agent')||'';}catch{}
+displayAgent($('agent-name').value);
+$('agent-form').onsubmit=e=>{e.preventDefault();const n=$('agent-name').value.trim().slice(0,24);try{localStorage.setItem('bureau-cartes-agent',n)}catch{}displayAgent(n);const b=e.currentTarget.querySelector('button');b.textContent='Enregistré';setTimeout(()=>b.textContent='Enregistrer',1400);};
+const trailNames=['Port','Jardin','Moulin','Archives','Vigie','Coffre'];
+const maps={};
+function announce(s,good=false){const el=$('feedback');if(el){el.textContent=s;el.classList.toggle('good',good)}}
+function markers(){
+ for(const [cell,b] of Object.entries(maps)){
+  const i=levels.findIndex(d=>d.cell===cell);
+  const known=i>=0&&i<=Math.min(done,5);
+  b.className=known?(i<done?'found':'target')+(i===step?' active':''):'';
+  b.dataset.icon=known?levels[i].icon:'';
+  b.setAttribute('aria-label',cell+(known?' : '+levels[i].place:''));
+  b.setAttribute('aria-pressed','false');
+ }
+}
+function selectCell(cell){
+ const i=levels.findIndex(d=>d.cell===cell);
+ if(step===0&&done===0){
+  for(const b of Object.values(maps))b.setAttribute('aria-pressed',String(b===maps[cell]));
+  if(cell==='D2')complete();
+  else {$('map-status').textContent=cell+' : ce n’est pas encore la borne.';announce('Tu as choisi '+cell+'. Vérifie la direction et le nombre de cases.');}
+ }else if(i>=0&&i<=Math.min(done,5)){go(i);}
+ else $('map-status').textContent=cell+' : aucun lieu d’enquête ici pour le moment.';
+}
+for(let y=1;y<=5;y++)for(const c of 'ABCDEF'){
+ const cell=c+y,b=document.createElement('button');b.type='button';b.addEventListener('click',()=>selectCell(cell));maps[cell]=b;$('grid').appendChild(b);
+}
+function boat(type,n){
+ const color={rouge:'#ae4c36',bleu:'#206288',vert:'#527548'}[type];
+ let sails='';
+ for(let i=0;i<n;i++){const x=8+i*12;sails+='<path d="M'+x+' 33V'+(9+i%3*3)+'l9 '+(21-i%3*3)+'Z" fill="'+color+'" stroke="#173b3b" stroke-width=".6"/>';}
+ return '<svg viewBox="0 0 99 49" width="86" aria-hidden="true">'+sails+'<path d="M3 36h93l-11 10H13Z" fill="'+color+'"/></svg>';
+}
+function go(i){step=i;hint=0;selectedBoat='';render(true);}
+function complete(){
+ if(step===done){done++;save();}
+ render();$('scene-title').focus();
+}
+function render(focus=false){
+ const d=levels[step],solved=step<done;
+ $('progress').value=Math.min(5,done);
+ $('progress-label').textContent=done===6?'Phare rallumé':Math.min(5,done)+' / 5 indices';
+ $('map-status').textContent=step===0&&!solved?'Nord en haut. Une case se lit d’abord par sa lettre, puis par son numéro.':d.place+' · Case '+d.cell+' · Clique sur un lieu découvert pour le revisiter.';
+ $('map').classList.toggle('beam',done===6);
+ $('trail').innerHTML=trailNames.map((x,i)=>'<button type="button" data-i="'+i+'" '+(i>Math.min(done,5)?'disabled ':'')+(i===step?'aria-current="step" ':'')+'>'+x+'</button>').join('');
+ $('trail').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ $('slots').innerHTML=levels.slice(0,5).map((x,i)=>'<span class="slot '+(i<done?'on':'')+'" aria-label="Indice '+(i+1)+(i<done?' : '+x.digit:' à trouver')+'">'+(i<done?x.digit:'?')+'</span>').join('');
+ let html='<span class="eyebrow">'+(step===5?'Clôture du dossier':'Mission '+(step+1)+' / 5')+' · '+d.skill+'</span><h2 id="scene-title" tabindex="-1">'+(done===6&&step===5?'Le phare est rallumé !':d.title)+'</h2>';
+ if(solved){
+  html+='<p class="clue">'+d.why+'</p>';
+  if(step<5)html+='<div class="actions"><button class="primary" type="button" id="next">Continuer : '+trailNames[step+1]+'</button></div>';
+  else html+='<p>Les premières barques retrouvent le port. Dossier classé, agent !</p><div class="actions"><button class="primary" type="button" id="open-music">Jouer le signal du port</button></div>';
+ }else{
+  html+='<p class="clue">'+d.clue+'</p><p>'+d.task+'</p>'+(d.art||'');
+  if(d.boats){html+='<div class="pick actions" aria-label="Choisir un bateau">'+[['rouge',4],['bleu',7],['vert',5]].map(([c,n])=>'<button type="button" class="alt" data-boat="'+c+'" aria-pressed="false">'+boat(c,n)+'<br>'+c+'</button>').join('')+'</div>'}
+  if(d.fields)html+='<form class="entry" id="entry">'+d.fields.map(([label,answer],i)=>'<label>'+label+'<input autocomplete="off" inputmode="numeric" name="answer'+i+'" id="answer'+i+'" maxlength="'+(step===5?5:3)+'"></label>').join('')+'<button class="primary" type="submit">'+(step===5?'Ouvrir le coffre':'Vérifier')+'</button></form>';
+  html+='<p class="feedback" id="feedback" aria-live="polite"></p><div class="actions"><button class="alt" type="button" id="hint">Un indice</button></div><p id="hint-text" class="hint" aria-live="polite" hidden></p>';
+ }
+ const el=$('mission');el.innerHTML=html;markers();if(focus)$('scene-title').focus();
+ if($('next'))$('next').onclick=()=>go(step+1);
+ if($('open-music'))$('open-music').onclick=()=>{$('music').open=true;$('music').querySelector('summary').focus();};
+ el.querySelectorAll('[data-boat]').forEach(b=>b.onclick=()=>{selectedBoat=b.dataset.boat;el.querySelectorAll('[data-boat]').forEach(t=>{t.setAttribute('aria-pressed',String(t===b));t.style.background=t===b?'#ffdc91':'';});announce('Bateau choisi : '+selectedBoat+'.',true);});
+ if($('entry'))$('entry').onsubmit=e=>{
+  e.preventDefault();
+  if(d.boats&&selectedBoat!=='bleu'){announce(selectedBoat?'Relis la couleur demandée dans le message.':'Choisis d’abord un bateau.');return;}
+  const values=d.fields.map((x,i)=>$('answer'+i).value.trim());
+  if(values.some(v=>!v)){announce('Il manque une réponse.');return;}
+  const errors=d.fields.map((x,i)=>values[i]!==x[1]?x[0]:null).filter(Boolean);
+  if(errors.length){announce(step===5?'Le coffre reste fermé. Relis le carnet dans l’ordre.':errors.length===1?'À revoir : '+errors[0]+'.':'Vérifie le contour et la surface séparément.');return;}
+  complete();
+ };
+ if($('hint'))$('hint').onclick=()=>{const t=$('hint-text');t.hidden=false;t.textContent=d.hints[Math.min(hint++,d.hints.length-1)];$('hint').textContent=hint<d.hints.length?'Un indice de plus':'Relire le dernier indice';};
+}
+$('restart').onclick=()=>{if(confirm('Effacer la progression de cette enquête ?')){done=0;save();go(0)}};
+const notes=[['Do',60,'a'],['Do♯',61,'z'],['Ré',62,'s'],['Ré♯',63,'e'],['Mi',64,'d'],['Fa',65,'f'],['Fa♯',66,'t'],['Sol',67,'g'],['Sol♯',68,'y'],['La',69,'h'],['La♯',70,'u'],['Si',71,'j'],['Do',72,'k']];
+const melody=[0,4,7,4];let recent=[],audio,midiAccess;
+function sound(n,check=true){
+ try{
+  const A=window.AudioContext||window.webkitAudioContext;
+  if(A){audio ||= new A();audio.resume().catch(()=>{});const t=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();osc.type='triangle';osc.frequency.value=440*2**((n-69)/12);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.15,t+.05);gain.gain.exponentialRampToValueAtTime(.0001,t+.52);osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.54)}
+ }catch{}
+ const pitch=((n%12)+12)%12,key=$('piano').querySelector('[data-note="'+n+'"]')||$('piano').querySelector('[data-note="'+(60+pitch)+'"]');
+ if(key){key.classList.add('lit');setTimeout(()=>key.classList.remove('lit'),250);}
+ if(check){recent.push(pitch);recent=recent.slice(-4);if(melody.every((v,i)=>v===recent[i])){$('music-status').textContent='Signal reconnu ! Le port te répond.';recent=[];}}
+}
+$('piano').innerHTML=notes.map(([label,n,key])=>'<button type="button" '+(label.includes('♯')?'class="black" ':'')+'data-note="'+n+'" aria-label="'+label+', touche '+key.toUpperCase()+'">'+label+'<small>'+key.toUpperCase()+'</small></button>').join('');
+$('piano').querySelectorAll('button').forEach(b=>b.onclick=()=>sound(+b.dataset.note));
+document.addEventListener('keydown',e=>{if(!$('music').open||e.repeat||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const note=notes.find(x=>x[2]===e.key.toLowerCase());if(note)sound(note[1]);});
+$('listen').onclick=()=>{sound(60,false);[64,67,64].forEach((n,i)=>setTimeout(()=>sound(n,false),(i+1)*320));};
+function bindMidi(){
+ const inputs=[...midiAccess.inputs.values()];
+ inputs.forEach(port=>port.onmidimessage=e=>{const [message,n,velocity]=e.data;if((message&240)===144&&velocity>0)sound(n);});
+ $('music-status').textContent=inputs.length?'Clavier MIDI connecté. Joue une note !':'Aucun clavier détecté. Branche-le en USB ou utilise le piano à l’écran.';
+}
+$('midi').onclick=async()=>{
+ if(!navigator.requestMIDIAccess){$('music-status').textContent='MIDI indisponible ici. Ouvre le lien HTTPS dans Chrome sur Mac, ou joue sur le piano à l’écran.';return;}
+ try{midiAccess=await navigator.requestMIDIAccess({sysex:false});midiAccess.onstatechange=bindMidi;bindMidi();}
+ catch{$('music-status').textContent='Le navigateur n’a pas donné accès au clavier. Le piano à l’écran reste disponible.';}
+};
+$('logic').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('logic-result').textContent=b.textContent==='Les deux'?'Exact. Puisque l’étiquette est fausse, cette caisse ne contient qu’un type d’objet. L’objet tiré donne sa vraie étiquette. Les deux autres se déduisent par élimination.':'Avec cette caisse, l’objet tiré ne distingue pas une caisse mélangée d’une caisse à un seul type. Essaie une autre étiquette.';});
+render();
+</script>
+<style>.beam::after{content:"";position:absolute;pointer-events:none;inset:0;background:conic-gradient(from 25deg at 75% 30%,transparent 0deg,#fff1adcc 4deg,#fff3b733 29deg,transparent 33deg);z-index:1}</style>
+</body></html>
