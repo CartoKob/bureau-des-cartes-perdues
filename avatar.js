@@ -44,9 +44,34 @@ function mount(el,initial,onChange){
  el.classList.add('agent-editor');el.replaceChildren();el.setAttribute('aria-label','Créer ton portrait d’agent');
  const left=d('div','agent-stage'),preview=d('div','agent-preview'),title=d('strong');title.textContent='Ton portrait';
  const random=d('button','agent-random');random.type='button';random.textContent='Me surprendre';left.append(preview,title,random);
- const pickers=d('div','agent-pickers');el.append(left,pickers);
+ const pickers=d('div','agent-pickers'),tabs=d('div','agent-tabs'),panels=d('div','agent-panels');
+ tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Parties du portrait');pickers.append(tabs,panels);el.append(left,pickers);
+ const modes=[['Visage',['skin','face','glasses']],['Cheveux',['hair','hairColor']],['Tenue',['coat','coatColor']]];
+ const mapped=new Map(),modeButtons=[],modePanels=[];
+ function choose(i,focus){
+  modeButtons.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1;modePanels[k].hidden=k!==i;});
+  if(focus)modeButtons[i].focus();
+ }
+ modes.forEach(([name,keys],i)=>{
+  const tab=d('button','agent-tab'),panel=d('div','agent-mode');
+  tab.type='button';tab.id='agent-tab-'+i;tab.textContent=name;tab.setAttribute('role','tab');
+  tab.setAttribute('aria-controls','agent-mode-'+i);
+  panel.id='agent-mode-'+i;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tab.id);
+  tabs.append(tab);panels.append(panel);modeButtons.push(tab);modePanels.push(panel);
+  for(const key of keys)mapped.set(key,panel);
+  tab.onclick=()=>choose(i,false);
+  tab.onkeydown=e=>{
+   let next=i;
+   if(e.key==='ArrowRight')next=(i+1)%modes.length;
+   else if(e.key==='ArrowLeft')next=(i+modes.length-1)%modes.length;
+   else if(e.key==='Home')next=0;
+   else if(e.key==='End')next=modes.length-1;
+   else return;
+   e.preventDefault();choose(next,true);
+  };
+ });
  for(const [k,name,opts] of conf){
-  const field=d('fieldset'),legend=d('legend'),options=d('div','agent-options');legend.textContent=name;field.append(legend,options);pickers.append(field);
+  const field=d('fieldset'),legend=d('legend'),options=d('div','agent-options');legend.textContent=name;field.append(legend,options);mapped.get(k).append(field);
   const items=opts.map(([text,color],i)=>{
    const b=d('button','agent-option');b.type='button';
    if(color){const c=d('span','agent-swatch');c.style.backgroundColor=color;c.setAttribute('aria-hidden','true');b.append(c)}
@@ -58,7 +83,7 @@ function mount(el,initial,onChange){
  function redraw(){paint(preview,state);for(const [k,buttons] of groups)buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===state[k])))}
  function change(values){state=normalize(values);redraw();onChange({...state})}
  random.onclick=()=>change(Object.fromEntries(conf.map(([k,,opts])=>[k,Math.floor(Math.random()*opts.length)])));
- redraw();
+ choose(0,false);redraw();
 }
 G.BureauDetectiveAvatar={read,put,paint,mount,normalize,svg,key};
 })(window);

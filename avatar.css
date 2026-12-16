@@ -9,3 +9,56 @@
 .agent-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(min-width:421px){#avatars.agent-editor{grid-template-columns:125px minmax(0,1fr)}}
 @media(max-width:390px){#avatars.agent-editor{grid-template-columns:82px minmax(0,1fr);gap:8px}.agent-editor .agent-option{min-height:38px}}
+
+/* Studio du portrait : une seule famille d’options à la fois. */
+#welcome{width:min(92vw,840px);max-width:calc(100% - 28px);max-height:calc(100dvh - 38px);padding:clamp(1.05rem,3.8vw,2.1rem);background:#fffaf0;border:1px solid #d5c6a5;border-radius:20px;box-shadow:0 24px 80px #102f2a66;scrollbar-gutter:auto}
+#welcome::backdrop{background:#152c28b6;backdrop-filter:blur(5px)}
+#welcome .studio-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;padding-bottom:1rem;border-bottom:1px solid #ded3ba}
+#welcome .studio-mast{min-width:0}#welcome .studio-mast .eyebrow{margin-bottom:.32rem;color:#80613c}
+#welcome h2{color:#203c33;font-size:clamp(1.9rem,4vw,2.95rem);line-height:1.04;font-weight:650;letter-spacing:-.043em}
+#welcome .studio-close{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;background:#f3ecdb;border:1px solid #d9cdb4;border-radius:50%;color:#335148}
+#welcome .studio-close:hover{background:#e8e4cf}
+#welcome .studio-name{display:grid;gap:.44rem;margin:1.15rem 0 1.25rem;max-width:100%}
+#welcome .studio-name label{font-size:.92rem;color:#2f4b40;font-weight:780}
+#welcome .studio-name input{margin:0;max-width:none;min-height:44px;background:#fffefa;border:1px solid #9fae99;padding:.63rem .8rem;border-radius:9px}
+#welcome .studio-name input:focus-visible,#welcome .studio-close:focus-visible{outline:2px solid #366e60;outline-offset:3px}
+#avatars.agent-editor{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(.85rem,3vw,1.75rem);align-items:stretch;margin:0}
+#avatars.agent-editor .agent-stage{align-content:center;justify-items:center;position:static;gap:.48rem;padding:clamp(.65rem,2.2vw,1.2rem);background:radial-gradient(ellipse at 60% 19%,#f0ebd6,#e6e9d8);border:1px solid #d4d7be;border-radius:15px;min-width:0}
+#avatars.agent-editor .agent-preview{width:min(100%,170px);border:1px solid #8da296;border-radius:20px;box-shadow:0 8px 18px #3e584327}
+#avatars.agent-editor .agent-stage strong{color:#4b6552;font-size:.73rem;font-weight:800;letter-spacing:.11em}
+#avatars.agent-editor .agent-random{background:#faf1dc;color:#274f42;border:1px solid #c8b692;border-radius:8px;min-height:42px;width:auto;padding:.42rem .76rem;font-size:.78rem}
+#avatars.agent-editor .agent-random:hover{background:#f8e5bc}
+#avatars.agent-editor .agent-pickers{display:grid;grid-template-rows:auto minmax(0,1fr);gap:.65rem;min-width:0}
+#avatars.agent-editor .agent-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;border:1px solid #d9d3ba;background:#efe9d7;border-radius:11px;padding:.29rem}
+#avatars.agent-editor .agent-tab{width:auto;height:auto;min-width:0;min-height:39px;border-radius:7px;border:1px solid transparent;background:transparent;color:#4a5e50;font-size:.8rem;font-weight:800}
+#avatars.agent-editor .agent-tab[aria-selected=true]{background:#24483d;color:#fff4db;box-shadow:0 2px 6px #19392f33}
+#avatars.agent-editor .agent-panels{min-height:223px;background:#fffcf4;border:1px solid #ded6bf;border-radius:12px;padding:clamp(.7rem,2vw,1.05rem)}
+#avatars.agent-editor .agent-mode{display:grid;gap:.7rem;align-content:start}
+#avatars.agent-editor fieldset{margin:0;padding:0;min-width:0}
+#avatars.agent-editor legend{font-size:.78rem;font-weight:800;color:#526451;letter-spacing:.01em;margin:0 0 .28rem}
+#avatars.agent-editor .agent-options{display:flex;gap:.29rem;flex-wrap:wrap}
+#avatars.agent-editor .agent-option{box-sizing:border-box;min-width:42px;min-height:41px;margin:0;padding:.28rem .53rem;border:1px solid #bfbfa7;border-radius:8px;background:#f7f6ec;color:#294a3f;font-size:.76rem}
+#avatars.agent-editor .agent-option[aria-pressed=true]{border:1px solid #846d42;box-shadow:inset 0 0 0 1px #846d42;background:#f2dda7}
+#avatars.agent-editor .agent-option:hover{background:#eee9d6}
+#avatars.agent-editor .agent-option[aria-pressed=true]:hover{background:#f2dda7}
+#avatars.agent-editor .agent-swatch{width:19px;height:19px}
+#welcome .studio-actions{display:flex;justify-content:flex-end;gap:.58rem;margin:1.12rem 0 0;border-top:1px solid #ded3ba;padding:.92rem 0 0}
+#welcome .studio-actions button{min-height:44px;padding:.5rem .85rem;font-size:.9rem}
+#welcome .profile-local{margin-top:.65rem;color:#526151;font-size:.78rem}
+#welcome .profile-local summary{width:fit-content;color:#526151}
+@media(min-width:650px){#welcome .studio-name{width:54%;margin-left:auto}}
+@media(max-width:600px){
+ #welcome{width:calc(100% - 18px);max-width:none;max-height:calc(100dvh - 18px);padding:.92rem;border-radius:15px}
+ #welcome .studio-head{padding-bottom:.72rem}#welcome .studio-name{margin:.76rem 0 .79rem}
+ #avatars.agent-editor{grid-template-columns:minmax(0,1fr);gap:.64rem}
+ #avatars.agent-editor .agent-stage{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-content:center;align-items:center;gap:.58rem;text-align:left;padding:.48rem .6rem}
+ #avatars.agent-editor .agent-preview{width:62px;border-radius:12px}
+ #avatars.agent-editor .agent-random{font-size:.72rem;margin:0;padding:.38rem .55rem;min-height:38px;white-space:nowrap}
+ #avatars.agent-editor .agent-panels{min-height:209px;padding:.67rem}
+ #avatars.agent-editor .agent-pickers{gap:.47rem}
+ #welcome .studio-actions{margin-top:.7rem;padding-top:.7rem;justify-content:stretch;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #welcome .studio-actions button{font-size:.81rem;padding:.38rem .22rem}
+}
+@media(max-width:360px){#avatars.agent-editor .agent-stage{grid-template-columns:48px minmax(0,1fr) auto;gap:.32rem}#avatars.agent-editor .agent-preview{width:48px}#avatars.agent-editor .agent-stage strong{font-size:.62rem}#avatars.agent-editor .agent-option{min-width:39px;padding:.28rem .39rem}}
+@media(min-width:650px){#welcome .studio-name{width:calc(59% - .85rem)}}
+@media(max-width:360px){#welcome{padding:.8rem}#welcome .studio-head{padding-bottom:.58rem}#welcome .studio-name{margin:.65rem 0 .68rem}#avatars.agent-editor .agent-mode{gap:.52rem}#avatars.agent-editor .agent-panels{min-height:201px}}
