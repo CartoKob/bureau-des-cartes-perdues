@@ -1,0 +1,104 @@
+/* Motifs du Bureau dessinés pour le jeu : papier, courbes et boussole. */
+:root{--field-sand:#f1dfb8;--field-ink:#2e473c;--field-line:#a48853;--field-deep:#173831}
+body.field-page{background-color:#f1e9d8;background-image:url("./art/relief-papier.svg");background-size:640px auto;background-attachment:fixed}
+.field-page a.field-return{
+ display:inline-flex;align-items:center;justify-content:center;gap:.44rem;box-sizing:border-box;
+ min-width:0;min-height:44px;margin:0;padding:.37rem .67rem .37rem .47rem;
+ border:1px solid var(--field-line);border-radius:8px 11px 8px 10px;
+ background:#f4e3bf url("./art/relief-papier.svg") center 44%/250px auto;
+ color:var(--field-ink);text-decoration:none;font:800 .83rem/1.17 var(--text,system-ui,sans-serif);
+ text-align:left;white-space:normal;vertical-align:middle;box-shadow:0 2px 0 #59452152;
+ transition:background-color .17s,box-shadow .17s;
+}
+.field-page a.field-return:hover{background-color:#ffe8b6;box-shadow:0 3px 0 #59452160}
+.field-page a.field-return:focus-visible,.field-page .field-partner-link:focus-visible{outline:2px solid #93612d;outline-offset:3px}
+.field-page header .field-return:focus-visible{outline-color:#f6cb84}
+.field-page a.field-return>svg{
+ display:block!important;width:23px!important;height:23px!important;max-width:23px!important;max-height:23px!important;
+ flex:0 0 23px;margin:0!important;color:#405748;
+}
+.field-page a.field-return>span{display:inline!important;line-height:1.16}
+.field-page header.field-header .field-return{margin-block:0}
+.field-page header.field-header{border-bottom-color:#9c865c}
+.field-page .crumb .field-return{min-height:42px}
+.field-page .mast-tools{gap:.47rem}
+.home-bureau .hero{isolation:isolate;border-radius:20px 19px 24px 18px;border-color:#967950}
+.home-bureau .hero-copy::before{content:"";position:absolute;inset:0;z-index:-1;background:url("./art/relief-papier.svg") center/530px auto;mix-blend-mode:screen;opacity:.34;pointer-events:none}
+.home-bureau .hero .catalogue{letter-spacing:.115em}
+.home-bureau.field-page .board .card{position:relative;border-color:#d2c19f;background:#fffcf2;border-radius:10px 13px 10px 15px}
+.home-bureau.field-page .board .card:nth-child(3n+2){border-radius:15px 9px 16px 10px}
+.home-bureau .board .card:nth-child(3n+3){background:#fffaf0;border-radius:11px 15px 11px 8px}
+.home-bureau .board .card .art{position:relative;overflow:hidden}
+.home-bureau .board .card .art::after{content:"";position:absolute;right:9px;bottom:8px;width:7px;height:7px;border-radius:50%;background:#c9aa72;outline:1px solid #eddfb3;outline-offset:2px;box-shadow:0 0 8px #f5ca9244;pointer-events:none}
+.home-bureau .board .card .cardbody .eyebrow{align-self:flex-start;border-radius:3px 5px 3px 6px;background:#efe1bf;color:#624927;padding:.29em .53em;transform:rotate(-2deg);width:fit-content}
+.home-bureau .board .card:nth-child(3n+2) .cardbody .eyebrow{transform:rotate(1.7deg);background:#eee3c5}
+.home-bureau .board .card:nth-child(3n+3) .cardbody .eyebrow{transform:rotate(-1deg);background:#efe2c4}
+.home-bureau .shelf-heading{border-bottom:1px dashed #b19d77}
+.field-partner{
+ display:grid;grid-template-columns: minmax(0,1fr) auto;align-items:center;gap:.4rem 1rem;margin:.75rem 0 .4rem;padding:.65rem .82rem;
+ background:#f7ecd3 url("./art/relief-papier.svg") center 42%/420px auto;border:1px solid #d5c09b;border-radius:8px 12px 9px 11px;
+}
+.field-partner .partner-mark{display:flex;align-items:center;gap:.46rem;color:#2e4a3e;font-weight:800;font-size:.88rem;min-width:0}
+.field-partner .partner-mark i{display:inline-block;width:8px;height:8px;background:#a67646;transform:rotate(45deg);border-radius:1px;flex:none}
+.field-partner .partner-mark small{color:#5d5c43;font-size:.76rem;font-weight:710;display:inline;margin-left:.05rem}
+.field-partner-link{color:#244b3e;font-weight:850;font-size:.84rem;text-underline-offset:.2em;line-height:1.27;padding:.47rem .37rem;min-height:41px;display:inline-flex;align-items:center;gap:.36rem}
+.field-partner-link svg{width:15px;height:15px;flex:none}
+@media(max-width:500px){
+ .field-page a.field-return{font-size:.77rem;min-height:43px;gap:.36rem;padding:.34rem .53rem .34rem .37rem}
+ .field-page a.field-return>svg{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;flex-basis:20px}
+ .field-partner{padding:.49rem .57rem;gap:.25rem .4rem}
+ .field-partner .partner-mark{font-size:.81rem;flex-wrap:wrap;column-gap:.38rem;row-gap:0}
+ .field-partner .partner-mark small{font-size:.69rem}
+ .field-partner-link{font-size:.76rem;padding:.33rem .19rem}
+}
+@media(prefers-reduced-motion:reduce){.field-page a.field-return{transition:none}}
+/* Tous les liens conservent leur sémantique, sans habillage de lien natif. */
+.field-page a{text-decoration:none!important}
+.field-page a:not(:where(.brand,.field-return,.field-partner-link,.primary,.alt,.btn,.mission-entry,.check-link,.artifact-action)){
+ display:inline-flex;align-items:center;gap:.31rem;min-height:36px;padding:.28rem .53rem;
+ color:#365042;background:#f8edd3;border:1px solid #c6b28b;border-radius:6px 8px 6px 7px;
+ font-weight:800;line-height:1.21;vertical-align:middle;
+}
+.field-page a:not(:where(.brand,.field-return,.field-partner-link,.primary,.alt,.btn,.mission-entry,.check-link,.artifact-action)):hover{background:#ffdfaa}
+.field-page a:focus-visible{outline:2px solid #947046;outline-offset:3px}
+.field-page .field-partner-link{padding:.44rem .70rem;border:1px solid #538064;border-radius:7px 10px 7px 9px;color:#fff4d8;background:#2c5445}
+.field-page .field-partner-link:hover{background:#3b6654}
+.field-page .artifact-medal{display:inline-grid;place-items:center;flex:0 0 46px;width:46px;height:46px;line-height:1}
+.field-page .artifact-medal svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%}
+.home-bureau .skills-grid .skill-card .artifact-label{display:flex;align-items:center;gap:.53rem;background:#fff2d6 url("./art/relief-papier.svg") center/230px auto;border:1px solid #ddd0ae;border-radius:8px 11px 8px 9px;padding:.44rem .50rem}
+.artifact-label b{color:#2e483d;font-size:.81rem;line-height:1.18}
+.artifact-label div span{display:block;color:#575c49;font-size:.69rem;line-height:1.22;margin-top:.18rem}
+.field-page .skills-grid .artifact-label{min-height:64px}
+.field-page .artifact-cabinet{margin:1rem 0;padding:.85rem 1rem;border:1px solid #c7b285;background:#f2e7ca url("./art/relief-papier.svg") center 48%/470px auto;border-radius:11px 16px 10px 14px}
+.field-page .atlas-artifacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.40rem;margin:.75rem 0 0}
+.field-page .artifact-action{display:flex;align-items:center;gap:.36rem;min-width:0;min-height:54px;padding:.29rem .39rem;text-align:left;background:#f9f1d9;border:1px solid #bcb293;border-radius:8px 11px 8px 10px;color:#28483c;font-family:inherit;text-decoration:none}
+.field-page .artifact-action:hover{background:#ffe5b5;border-color:#967e50}
+.field-page .artifact-action[aria-pressed=true]{background:#e8efd9;border-color:#527f5f;box-shadow:inset 0 0 0 1px #729673}
+.field-page .artifact-action.artifact-locked{background:#f9f3e3;color:#4f6254;border-color:#cfc5a6}
+.field-page .artifact-action.artifact-locked:hover{background:#f4e3bf}
+.field-page .artifact-action .artifact-medal{width:37px;height:37px;flex-basis:37px}
+.field-page .artifact-action .artifact-name{min-width:0;overflow-wrap:anywhere;line-height:1.17}
+.field-page .artifact-action .artifact-name b{display:block;font-size:.81rem}
+.field-page .artifact-action .artifact-name small{display:block;font-size:.66rem;color:#596b57;margin-top:.16rem}
+.field-page .power-banner{display:flex;align-items:center;gap:.55rem .65rem;background:#f4e6c6 url("./art/relief-papier.svg") center 54%/370px auto;border:1px solid #d5c29c;border-radius:10px 13px 10px 12px}
+.field-page .power-banner-copy{display:grid;gap:.12rem;min-width:0}
+.field-page .power-banner-copy>strong{font-size:.92rem}
+.field-page .power-banner-copy>span{font-size:.81rem}
+.field-page .check-link .artifact-medal{width:35px;height:35px;flex-basis:35px}
+@media(min-width:1050px){
+ .home-bureau.field-page .board{grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem}
+ .home-bureau.field-page .board .card:nth-child(1),
+ .home-bureau.field-page .board .card:nth-child(2),
+ .home-bureau.field-page .board .card:nth-last-child(-n+2){grid-column:span 2}
+ .home-bureau.field-page .board .card:nth-child(1) .art,
+ .home-bureau.field-page .board .card:nth-child(2) .art,
+ .home-bureau.field-page .board .card:nth-last-child(-n+2) .art{aspect-ratio:3.15}
+ .home-bureau.field-page .board .card:nth-child(1) .cardbody h3,
+ .home-bureau.field-page .board .card:nth-child(2) .cardbody h3,
+ .home-bureau.field-page .board .card:nth-last-child(-n+2) .cardbody h3{min-block-size:0}
+}
+@media(max-width:425px){
+ .field-page .atlas-artifacts{grid-template-columns:minmax(0,1fr)}
+ .field-page .artifact-cabinet{padding:.6rem .58rem}
+ .field-page .field-partner-link{padding:.44rem .42rem}
+}
