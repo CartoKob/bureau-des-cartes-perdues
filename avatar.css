@@ -1,0 +1,11 @@
+#avatar-badge.avatar{display:grid;place-items:center;overflow:hidden;padding:0;background:#e4eedf;color:#153c3a;width:40px;height:40px;flex-shrink:0;border-radius:50%}#avatar-badge .agent-vector{width:100%;height:100%;display:block}
+#avatars.agent-editor{display:grid!important;grid-template-columns:104px minmax(0,1fr);gap:10px 13px;align-items:start;margin:5px 0 15px}
+.agent-editor .agent-stage{position:sticky;top:0;display:grid;gap:4px;text-align:center}.agent-editor .agent-preview{overflow:hidden;aspect-ratio:1;border:2px solid #c7d7c7;border-radius:23px;background:#dcebdd}.agent-preview svg{display:block;width:100%;height:100%}.agent-stage strong{font-size:.71rem;letter-spacing:.13em;text-transform:uppercase;line-height:1.2}
+.agent-editor .agent-pickers{display:grid;gap:7px;min-width:0}.agent-editor fieldset{margin:0;padding:0;border:0;min-width:0}.agent-editor legend{font-size:.83rem;font-weight:850;margin:0 0 3px;padding:0}.agent-editor .agent-options{display:flex;flex-wrap:wrap;gap:4px}
+#avatars.agent-editor .agent-option{width:auto;height:auto;min-width:35px;min-height:35px;margin:0;padding:4px 7px;border-radius:8px;line-height:1.1;background:#f9faf3;color:#214542;border:1px solid #b7c8bb;font-size:.73rem;font-weight:800;display:inline-flex;gap:3px;align-items:center;justify-content:center;white-space:nowrap;touch-action:manipulation}
+#avatars.agent-editor .agent-option[aria-pressed=true]{background:#ffdf92;border:2px solid #33605a;padding:3px 6px}
+#avatars.agent-editor button:focus-visible{outline:2px solid #a55018;outline-offset:2px}#avatars.agent-editor .agent-swatch{display:block;width:17px;height:17px;border-radius:50%;border:1px solid #465449}
+#avatars.agent-editor .agent-random{background:#e2eee4;color:#214542;border:1px solid #b7c8bb;border-radius:8px;font-size:.68rem;font-weight:800;padding:6px 3px;margin:4px 0 0;min-height:34px;width:100%}
+.agent-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:421px){#avatars.agent-editor{grid-template-columns:125px minmax(0,1fr)}}
+@media(max-width:390px){#avatars.agent-editor{grid-template-columns:82px minmax(0,1fr);gap:8px}.agent-editor .agent-option{min-height:38px}}
