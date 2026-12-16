@@ -102,3 +102,20 @@ body.field-page{background-color:#f1e9d8;background-image:url("./art/relief-papi
  .field-page .artifact-cabinet{padding:.6rem .58rem}
  .field-page .field-partner-link{padding:.44rem .42rem}
 }
+
+/* Keep artwork, descriptions, rewards, and actions on shared tracks in each row. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 481px) {
+    .home-bureau .skills-grid > .skill-card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 6;
+      row-gap: 0;
+    }
+    .home-bureau .skills-grid > .skill-card > .alt {
+      margin-top: 0;
+      align-self: stretch;
+      justify-self: stretch;
+    }
+  }
+}
