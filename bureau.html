@@ -184,7 +184,7 @@ function greeting(){
 $('greet-close').onclick=()=>{$('greet').close();window.speechSynthesis?.cancel();};
 $('greet').addEventListener('close',()=>window.speechSynthesis?.cancel());
 $('voice').onclick=()=>{
- const api=window.speechSynthesis, v=api?.getVoices().find(v=>v.localService&&/^fr([-_]|$)/i.test(v.lang));
+ const api=window.speechSynthesis, v=window.BureauVoix?.fr();
  if(!api||!v){$('voice-note').textContent='Aucune voix française hors ligne n’est disponible. Le message reste lisible ici.';return;}
  const u=new SpeechSynthesisUtterance($('greet-text').textContent);u.voice=v;u.lang=v.lang;u.rate=.88;api.cancel();api.speak(u);
 };
@@ -418,4 +418,4 @@ function render(focus){
 window.addEventListener('hashchange',()=>route());
 route(false);
 if(!read(seenKey,''))dialog(true);else greeting();
-</script><script src="./narrateur.js?v=3"></script><script src="./magie.js?v=5"></script></body></html>
+</script><script src="./narrateur.js?v=4"></script><script src="./magie.js?v=5"></script></body></html>

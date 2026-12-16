@@ -20,10 +20,48 @@
  const options=Object.entries(fit).find(([key])=>document.body.classList.contains(key))?.[1]??[];
  let playing=null,current=null,startTimer=null;
  const speakable=t=>t.replace(/\s+/g,' ').replace(/(\d)\s*\/\s*(\d)/g,'$1 sur $2').trim();
- const fr=/^fr(?:-|_|$)/i;
+ const fr=/^fr(?:-|_|$)/i, voiceKey='bureau-voix-fr-v1';
+ const voiceId=v=>v.voiceURI||v.name+'|'+v.lang;
+ const pref=()=>{try{return localStorage.getItem(voiceKey)||''}catch{return ''}};
+ function available(){
+  try{return [...synth.getVoices()].filter(v=>v.localService===true&&fr.test(v.lang))}catch{return []}
+ }
  function voice(){
-  try{return [...synth.getVoices()].filter(v=>v.localService===true&&fr.test(v.lang))
-   .sort((a,b)=>(b.lang==='fr-FR')-(a.lang==='fr-FR')+Number(b.default)*.2-Number(a.default)*.2)[0]??null}catch{return null}
+  const list=available();
+  return list.find(v=>voiceId(v)===pref())||list.find(v=>v.default)||list.find(v=>/^fr[-_]fr$/i.test(v.lang))||list[0]||null;
+ }
+ window.BureauVoix={fr:voice};
+ function addVoiceChoice(anchor){
+  if(anchor.querySelector(':scope > .bureau-voice-choice'))return;
+  const panel=document.createElement('details');panel.className='bureau-voice-choice';
+  panel.innerHTML='<summary>Choisir la voix</summary><div class="bureau-voice-fields"><label>Voix du Bureau<select aria-label="Voix du Bureau"></select></label><button type="button">Essayer la voix</button></div><p role="status" class="bureau-voice-note"></p>';
+  const list=panel.querySelector('select'),play=panel.querySelector('button'),note=panel.querySelector('p');
+  function fill(){
+   const choices=available().sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+   list.replaceChildren(new Option('Automatique', ''));
+   for(const v of choices)list.add(new Option(v.name+' · '+v.lang,voiceId(v)));
+   const selected=pref(),found=choices.some(v=>voiceId(v)===selected);
+   list.value=found?selected:'';
+   list.disabled=!choices.length;play.disabled=!(synth&&window.SpeechSynthesisUtterance);
+   note.textContent=choices.length?(selected&&!found?'La voix enregistrée n’est pas disponible dans ce navigateur.':''):'Aucune voix française installée n’est proposée par ce navigateur.';
+  }
+  list.onchange=()=>{try{localStorage.setItem(voiceKey,list.value)}catch{}reset();note.textContent='';};
+  play.onclick=()=>{
+   reset();const v=voice();
+   const speech=new SpeechSynthesisUtterance('Bienvenue au Bureau des cartes perdues. Prêt pour ta première enquête ?');
+   speech.lang=v?.lang||'fr-FR';if(v)speech.voice=v;speech.rate=.87;speech.pitch=.94;
+   note.textContent=v?'À l’écoute : '+v.name+'.':'À l’écoute : voix automatique.';
+   speech.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))note.textContent='Le navigateur ne peut pas jouer cette voix.';};
+   try{synth.speak(speech)}catch{note.textContent='Le navigateur ne peut pas jouer cette voix.';}
+  };
+  panel.addEventListener('toggle',()=>{if(panel.open)fill();});
+  synth?.addEventListener?.('voiceschanged',()=>{if(panel.isConnected&&panel.open)fill();});
+  fill();anchor.append(panel);
+  if(!document.getElementById('bureau-voice-css')){
+   const css=document.createElement('style');css.id='bureau-voice-css';
+   css.textContent='.bureau-voice-choice{max-width:100%;margin-top:.62rem;font:600 .85rem/1.35 system-ui;color:#254740}.bureau-voice-choice summary{cursor:pointer;width:fit-content;padding:.36rem .62rem;border:1px solid #a48b5d;border-radius:.5rem;background:#fff8e6;color:#294a3f}.bureau-voice-fields{display:flex;align-items:end;gap:.45rem;flex-wrap:wrap;margin-top:.44rem}.bureau-voice-fields label{min-width:0;display:grid;gap:.22rem}.bureau-voice-fields select,.bureau-voice-fields button{max-width:100%;min-height:44px;padding:.32rem .55rem;border:1px solid #a48b5d;border-radius:.5rem;background:#fff8e6;color:#173c35;font:inherit}.bureau-voice-fields button{cursor:pointer}.bureau-voice-choice .bureau-voice-note{font-size:.77rem;margin:.35rem 0 0}.bureau-voice-note:empty{display:none}';
+   document.head.append(css);
+  }
  }
  function reset(cancel=true){
   clearTimeout(startTimer);startTimer=null;
@@ -33,7 +71,7 @@
  }
  function listen(config){
   if(playing===config){reset();return;}
-  if(playing)reset();
+  if(playing)reset();else if(synth?.speaking)reset();
   config.status.textContent='';
   if(!synth||!window.SpeechSynthesisUtterance){config.status.textContent='Ce navigateur ne peut pas lire à voix haute. Le texte reste affiché.';return;}
   // iOS requires the first utterance directly in the trusted click.
@@ -54,6 +92,8 @@
  }
  synth?.addEventListener?.('voiceschanged',()=>{try{synth.getVoices()}catch{}});
  function sync(){
+  const launch=document.querySelector('.home-bureau .hero-actions');
+  if(launch)addVoiceChoice(launch);
   if(playing && !playing.button.isConnected)reset();
   for(const entry of options){
    const anchor=document.querySelector(entry.anchor);

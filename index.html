@@ -73,7 +73,7 @@ function show(page,sub){
  if(page===shown){fragment=sub;scrollHash(sub);return;}
  shown=page;fragment=sub;engage();
  const request=++ticket;
- f.src='./'+(page==='index'?'bureau':page)+'.html?v=archives-6';
+ f.src='./'+(page==='index'?'bureau':page)+'.html?v=archives-7';
  f.onload=()=>{
   if(request!==ticket)return;
   const w=f.contentWindow,d=f.contentDocument;

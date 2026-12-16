@@ -65,7 +65,7 @@ function draw(playFinale=false){
  };
 }
 draw();
-</script><script src="./narrateur.js?v=3"></script><script id="mission-archive-trail">
+</script><script src="./narrateur.js?v=4"></script><script id="mission-archive-trail">
 (()=>{const quest=document.getElementById('quest'),trail=document.querySelector('.archive-trail');if(!quest||!trail)return;
 const rows=[...trail.querySelectorAll('li')];function sync(){let opened=0;
 try{const n=JSON.parse(localStorage.getItem('bureau-cartes-quete-minuit-v1')||'0');if(Number.isInteger(n))opened=Math.max(0,Math.min(rows.length,n));}catch{}

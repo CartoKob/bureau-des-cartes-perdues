@@ -55,7 +55,7 @@ function updateVoice(){
 window.speechSynthesis?.addEventListener?.('voiceschanged',updateVoice);
 updateVoice();
 function quiet(){try{if(canSpeak)window.speechSynthesis.cancel()}catch{}} 
-function say(t){if(!canSpeak||!t)return;try{quiet();const u=new SpeechSynthesisUtterance(t);if(localVoice)u.voice=localVoice;u.lang=localVoice?.lang||'fr-FR';u.rate=.83;window.speechSynthesis.speak(u)}catch{}}
+function say(t){const preferred=window.BureauVoix?.fr()||localVoice;if(!canSpeak||!t)return;try{quiet();const u=new SpeechSynthesisUtterance(t);if(preferred)u.voice=preferred;u.lang=preferred?.lang||'fr-FR';u.rate=.83;window.speechSynthesis.speak(u)}catch{}}
 function settings(){return {mode:mode(),time:Number($('duration').value),level:Number($('level').value)}}
 function key(c){return c.mode==='practice'?'practice':[c.mode,c.time,c.mode==='words'?c.level:0].join(':')}
 function setupText(){const c=settings();$('dur-wrap').hidden=c.mode==='practice';$('level-wrap').hidden=c.mode!=='words';const best=records()[key(c)]||0;$('best').textContent=c.mode==='practice'?'Badge Clavier : retrouve les 10 lettres sans erreur ni passe.':best?'Record de cette mission : '+best+(c.mode==='words'?' mots.':' lettres.'):'Pas encore de record pour cette mission.';}
@@ -156,4 +156,4 @@ $('pause').onclick=()=>{
 };
 $('stop').onclick=()=>finish(true);$('start').onclick=start;$('again').onclick=start;
 $('change').onclick=()=>{$('result').hidden=true;$('setup').hidden=false;$('titre-setup').focus()};
-</script></body></html>
+</script><script src="./narrateur.js?v=4"></script></body></html>
