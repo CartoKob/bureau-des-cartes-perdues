@@ -67,3 +67,11 @@ body.home-bureau .mast,body.page-quete .mast,body.page-chrono>header,body.page-p
 @keyframes wax-light{0%{opacity:0;scale:.35}35%,57%{opacity:1;scale:1;box-shadow:0 0 11px #ffd17a;background:#ffe0a2}100%{opacity:0;scale:1.55}}
 @keyframes atlas-open{0%,43%{transform:translateX(0) rotateY(0)}100%{transform:translateX(-104%) rotateY(-46deg)}}
 @keyframes atlas-open-right{0%,43%{transform:translateX(0) rotateY(0)}100%{transform:translateX(104%) rotateY(46deg)}}
+.narration{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.64rem 0;color:#315b50}
+.narration:empty,.narration-status:empty{display:none}.narration-dark{color:#f5dcad;margin-top:.85rem}
+.narration .narration-btn{display:inline-flex;align-items:center;justify-content:center;gap:.38rem;min-height:40px;padding:.3rem .6rem;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:700 .83rem/1.26 system-ui,sans-serif;cursor:pointer}
+.narration .narration-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.narration .narration-btn:hover,.narration .narration-btn[aria-pressed=true]{background:#28574512}
+.narration-dark .narration-btn:hover,.narration-dark .narration-btn[aria-pressed=true]{background:#ffe5ad20}
+.narration-status{font-size:.77rem;line-height:1.35}.hero-copy .narration{margin-bottom:0}
+.page-quete .case-closed .narration{margin-block:.65rem}

@@ -27,7 +27,7 @@ footer{padding-bottom:18px;color:#5e736b;font-size:12px}.sr{position:absolute;wi
 @media(max-width:700px){.hero{grid-template-columns:1fr 73px;padding-top:6px}.badge{width:64px;height:64px;border-radius:19px}.badge svg{width:43px;height:43px}.layout{grid-template-columns:1fr}.wrap{padding-inline:13px}main{padding-top:17px}.card{padding:13px}.back{font-size:12px}.hud div{padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="./noir.css?v=4"></head>
+<link rel="stylesheet" href="./noir.css?v=4.1"></head>
 <body class="page-chrono">
 <header><div class="wrap mast"><div class="brand"><span class="symbol" aria-hidden="true">×</span> Atelier des maths</div><a class="back" href="./">← Retour au bureau</a></div></header>
 <main class="wrap">
@@ -180,4 +180,4 @@ $('start').onclick=()=>begin(false);$('warm').onclick=()=>begin(true);$('again')
 document.addEventListener('visibilitychange',()=>{if(state&&!state.warm&&!state.end)updateTime()});
 setup();
 </script>
-</body></html>
+<script src="./narrateur.js?v=1"></script></body></html>
