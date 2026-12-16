@@ -87,4 +87,4 @@ $('help').addEventListener('click',()=>{const was=$('hint').hidden;$('hint').hid
 $('level').addEventListener('input',()=>{save.level=Number($('level').value);persist();const a=allowed().findIndex(s=>!save.solved.includes(s.id));i=a<0?allowed().length:a;render();});
 $('again').addEventListener('click',()=>{i=0;render(true);});
 const start=allowed().findIndex(x=>!save.solved.includes(x.id));i=start<0?allowed().length:start;render();
-</script><script src="./narrateur.js?v=1"></script><script src="./pouvoirs.js?v=expedition-1"></script><script>BureauPowers.paintAtelier("formes");</script></body></html>
+</script><script src="./narrateur.js?v=3"></script><script src="./pouvoirs.js?v=expedition-1"></script><script>BureauPowers.paintAtelier("formes");</script></body></html>

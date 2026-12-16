@@ -32,8 +32,7 @@ function button(t){const b=document.createElement('button');b.type='button';b.te
 function listen(phrase){
  const api=window.speechSynthesis;if(!api){put('listen-status','Pas de lecture audio ici. La traduction est juste dessous.');return}
  const voices=api.getVoices().filter(v=>v.localService&&/^en([_-]|$)/i.test(v.lang)),voice=voices.find(v=>/^en[-_]US/i.test(v.lang))||voices[0];
- if(!voice){put('listen-status','Pas de voix anglaise locale disponible. Tu peux lire et continuer.');return}
- try{api.cancel();const utt=new SpeechSynthesisUtterance(phrase);utt.voice=voice;utt.lang=voice.lang;utt.rate=.79;utt.onerror=()=>put('listen-status','La lecture audio n’a pas démarré.');api.speak(utt);put('listen-status','Écoute, puis répète si tu veux.')}catch{put('listen-status','La lecture audio n’a pas démarré.')}
+ try{api.cancel();const utt=new SpeechSynthesisUtterance(phrase);if(voice)utt.voice=voice;utt.lang=voice?.lang||'en-US';utt.rate=.79;utt.onerror=()=>put('listen-status','La lecture audio n’a pas démarré.');api.speak(utt);put('listen-status','Écoute, puis répète si tu veux.')}catch{put('listen-status','La lecture audio n’a pas démarré.')}
 }
 function drawTrack(){
  $('track').replaceChildren();course.forEach((s,j)=>{const li=document.createElement('li'),b=button(''),x=document.createElement('span');x.className='ordinal';x.textContent=j<earned?'✓':j+1;b.append(x,s.name);b.disabled=j>earned;if(i===j)b.setAttribute('aria-current','step');b.onclick=()=>load(j,true);li.append(b);$('track').append(li)});

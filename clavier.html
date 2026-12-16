@@ -44,17 +44,18 @@ function save(key,value){try{localStorage.setItem(key,value);return true}catch{r
 function records(){try{return JSON.parse(read(RECORDS))||{}}catch{return {}}}
 const mode=()=>document.querySelector('[name="mode"]:checked').value;
 let s=null,localVoice=null;
+const canSpeak=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
 function updateVoice(){
  let voices=[];try{voices=window.speechSynthesis?.getVoices()||[]}catch{}
  const french=voices.filter(v=>v.localService===true&&/^fr(?:[-_]|$)/i.test(v.lang));
  localVoice=french.find(v=>/^fr[-_]fr$/i.test(v.lang))||french[0]||null;
- $('voice').disabled=!localVoice;$('repeat').disabled=!localVoice||!s||s.paused;
- $('voice-info').textContent=localVoice?'Voix française locale disponible. Rien n’est envoyé.':'Aucune voix française locale trouvée. Tu peux toujours lire et jouer.';
+ $('voice').disabled=!canSpeak;$('repeat').disabled=!canSpeak||!s||s.paused;
+ $('voice-info').textContent=localVoice?'Voix française locale disponible. Rien n’est envoyé.':canSpeak?'La voix française du navigateur sera utilisée si elle est disponible.':'La voix n’est pas disponible dans ce navigateur.';
 }
 window.speechSynthesis?.addEventListener?.('voiceschanged',updateVoice);
 updateVoice();
-function quiet(){try{if(localVoice)window.speechSynthesis?.cancel()}catch{}} 
-function say(t){if(!localVoice||!t)return;try{quiet();const u=new SpeechSynthesisUtterance(t);u.voice=localVoice;u.lang=localVoice.lang;u.rate=.83;window.speechSynthesis.speak(u)}catch{}}
+function quiet(){try{if(canSpeak)window.speechSynthesis.cancel()}catch{}} 
+function say(t){if(!canSpeak||!t)return;try{quiet();const u=new SpeechSynthesisUtterance(t);if(localVoice)u.voice=localVoice;u.lang=localVoice?.lang||'fr-FR';u.rate=.83;window.speechSynthesis.speak(u)}catch{}}
 function settings(){return {mode:mode(),time:Number($('duration').value),level:Number($('level').value)}}
 function key(c){return c.mode==='practice'?'practice':[c.mode,c.time,c.mode==='words'?c.level:0].join(':')}
 function setupText(){const c=settings();$('dur-wrap').hidden=c.mode==='practice';$('level-wrap').hidden=c.mode!=='words';const best=records()[key(c)]||0;$('best').textContent=c.mode==='practice'?'Badge Clavier : retrouve les 10 lettres sans erreur ni passe.':best?'Record de cette mission : '+best+(c.mode==='words'?' mots.':' lettres.'):'Pas encore de record pour cette mission.';}
@@ -92,7 +93,7 @@ function start(){
  $('setup').hidden=true;$('result').hidden=true;$('game').hidden=false;$('active').hidden=false;
  $('keyboard').hidden=c.mode==='words';$('wordform').hidden=c.mode!=='words';$('track').hidden=c.mode==='practice';
  $('pause').textContent='Pause';$('clock').textContent=c.mode==='practice'?'Sans chrono':'';
- $('repeat').disabled=!localVoice;
+ $('repeat').disabled=!canSpeak;
  feedback('');updScore();pick();showCode();if(c.mode==='words')$('entry').focus();else $('prompt').focus();
  if(c.mode!=='practice')s.interval=setInterval(tick,100);tick();
 }

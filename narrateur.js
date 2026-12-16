@@ -4,7 +4,7 @@
  const icon='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2.8-8a7 7 0 0 1 0 10"/></svg>';
  const fit={
   'home-bureau':[
-   {anchor:'.hero-actions',target:'.hero-copy h1,.hero-copy p,.kitline',label:'Écouter le briefing',dark:true},
+   {anchor:'.hero-actions',target:'.hero-copy h1,.hero-copy p:not(.studio-greeting),.kitline',label:'Écouter le briefing',dark:true},
    {anchor:'.in',target:'.in #focus-title,.in .scene,.in .prompt,.in .hint:not([hidden])',label:'Écouter l’indice'}
   ],
   'page-quete':[
@@ -18,7 +18,7 @@
   'page-piano':[{anchor:'.game',target:'#title,#teach,#prompt',label:'Écouter la leçon'}]
  };
  const options=Object.entries(fit).find(([key])=>document.body.classList.contains(key))?.[1]??[];
- let playing=null,current=null,loadTimer=null;
+ let playing=null,current=null,startTimer=null;
  const speakable=t=>t.replace(/\s+/g,' ').replace(/(\d)\s*\/\s*(\d)/g,'$1 sur $2').trim();
  const fr=/^fr(?:-|_|$)/i;
  function voice(){
@@ -26,7 +26,7 @@
    .sort((a,b)=>(b.lang==='fr-FR')-(a.lang==='fr-FR')+Number(b.default)*.2-Number(a.default)*.2)[0]??null}catch{return null}
  }
  function reset(cancel=true){
-  clearTimeout(loadTimer);loadTimer=null;
+  clearTimeout(startTimer);startTimer=null;
   const old=playing;playing=null;current=null;
   if(old){old.button.setAttribute('aria-pressed','false');old.text.textContent=old.label;}
   if(cancel && synth)try{synth.cancel()}catch{}
@@ -36,21 +36,21 @@
   if(playing)reset();
   config.status.textContent='';
   if(!synth||!window.SpeechSynthesisUtterance){config.status.textContent='Ce navigateur ne peut pas lire à voix haute. Le texte reste affiché.';return;}
-  const launch=()=>{
-   if(playing!==config)return;
-   const v=voice();
-   if(!v){reset(false);config.status.textContent='Aucune voix française hors ligne n’est disponible dans ce navigateur.';return;}
-   const words=config.finalLine||Array.from(document.querySelectorAll(config.target)).filter(el=>el.offsetWidth+el.offsetHeight>0 && !el.hidden)
-    .map(el=>speakable(el.textContent)).filter(Boolean).join(' ');
-   if(!words){reset(false);return;}
-   const speech=new SpeechSynthesisUtterance(words);current=speech;
-   speech.lang=v.lang;speech.voice=v;speech.rate=.87;speech.pitch=.94;
-   speech.onend=()=>{if(current===speech)reset(false)};
-   speech.onerror=e=>{if(current!==speech)return;reset(false);if(!['canceled','interrupted'].includes(e.error))config.status.textContent='La voix ne s’est pas lancée. Réessaie ou lis le texte à l’écran.'};
-   try{synth.speak(speech)}catch{reset(false);config.status.textContent='La voix ne s’est pas lancée.'}
-  };
+  // iOS requires the first utterance directly in the trusted click.
+  const v=voice();
+  const words=config.finalLine||Array.from(document.querySelectorAll(config.target)).filter(el=>el.offsetWidth+el.offsetHeight>0 && !el.hidden)
+   .map(el=>speakable(el.textContent)).filter(Boolean).join(' ');
+  if(!words)return;
+  const speech=new SpeechSynthesisUtterance(words);current=speech;
+  speech.lang=v?.lang||'fr-FR';if(v)speech.voice=v;
+  speech.rate=.87;speech.pitch=.94;
   playing=config;config.button.setAttribute('aria-pressed','true');config.text.textContent='Arrêter la lecture';
-  if(voice())launch();else if(synth.getVoices().length)launch();else{loadTimer=setTimeout(launch,520);}
+  const unavailable=()=>{if(current!==speech)return;reset();config.status.textContent='La voix ne démarre pas. Sur iPhone, essaie d’ouvrir cette page dans Safari. Le texte reste disponible.';};
+  speech.onstart=()=>{clearTimeout(startTimer);startTimer=null;};
+  speech.onend=()=>{if(current===speech)reset(false)};
+  speech.onerror=e=>{if(current!==speech)return;if(['canceled','interrupted'].includes(e.error))reset(false);else unavailable();};
+  startTimer=setTimeout(unavailable,3500);
+  try{synth.speak(speech)}catch{unavailable();}
  }
  synth?.addEventListener?.('voiceschanged',()=>{try{synth.getVoices()}catch{}});
  function sync(){
