@@ -27,7 +27,7 @@ footer{padding-bottom:18px;color:#5e736b;font-size:12px}.sr{position:absolute;wi
 @media(max-width:700px){.hero{grid-template-columns:1fr 73px;padding-top:6px}.badge{width:64px;height:64px;border-radius:19px}.badge svg{width:43px;height:43px}.layout{grid-template-columns:1fr}.wrap{padding-inline:13px}main{padding-top:17px}.card{padding:13px}.back{font-size:12px}.hud div{padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="./noir.css?v=4.1"></head>
+<link rel="stylesheet" href="./noir.css?v=5"><link rel="stylesheet" href="./polish.css?v=6"></head>
 <body class="page-chrono">
 <header><div class="wrap mast"><div class="brand"><span class="symbol" aria-hidden="true">×</span> Atelier des maths</div><a class="back" href="./">← Retour au bureau</a></div></header>
 <main class="wrap">
@@ -160,6 +160,7 @@ function finish(reason){
   better=!old||s.correct>old.score||s.correct===old.score&&elapsed<old.ms;
   if(better){memorized[recordsKey()]={score:s.correct,ms:elapsed};try{localStorage.setItem(KEY,JSON.stringify(memorized))}catch{}}
  }
+ if(reason!=='arret'&&s.correct>=5){try{localStorage.setItem('bureau-power-chrono-v1','1')}catch{};document.dispatchEvent(new Event("bureau-power-earned"));}
  $('play').hidden=true;$('result').hidden=false;
  $('resultTag').textContent=better?'Nouveau record !':s.warm?'Échauffement':'Défi chrono';
  $('resultTitle').textContent=reason==='arret'?'Partie arrêtée':s.correct===s.items.length?'Bravo, sans faute !':reason==='temps'?'Temps écoulé !':'Bien joué !';
@@ -180,4 +181,4 @@ $('start').onclick=()=>begin(false);$('warm').onclick=()=>begin(true);$('again')
 document.addEventListener('visibilitychange',()=>{if(state&&!state.warm&&!state.end)updateTime()});
 setup();
 </script>
-<script src="./narrateur.js?v=1"></script></body></html>
+<script src="./narrateur.js?v=1"></script><script src="./pouvoirs.js?v=5"></script><script>BureauPowers.paintAtelier("chrono");</script></body></html>

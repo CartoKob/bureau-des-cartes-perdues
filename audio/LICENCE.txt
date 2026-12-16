@@ -1,0 +1,4 @@
+Lampe de veille — composition et synthèse sonore originales pour Le Bureau des cartes perdues.
+Aucun enregistrement, échantillon ni thème préexistant utilisé.
+Mise à disposition sous CC0 1.0 universel : https://creativecommons.org/publicdomain/zero/1.0/
+Aucune attribution exigée. Le fichier compose.py permet de régénérer le master.

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122723"><title>Le labo polaire · Bureau des cartes</title>
+<style>
+:root{color-scheme:dark;--ink:#132722;--paper:#f0e2c6;--deeper:#0c1a17;--mint:#9ed1bd;--brass:#e9bb71;--line:#456858;--rust:#a65845;--quiet:#bfd0c3;--ok:#a2e8c1;--max:1100px}*{box-sizing:border-box}body{margin:0;background:#11251f;color:var(--paper);font:1rem/1.5 system-ui,sans-serif}a{color:inherit;text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,h2:focus-visible{outline:3px solid var(--brass);outline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}header{border-bottom:1px solid var(--line);background:#10231f}header div,main,footer{max-width:var(--max);margin:auto;padding:0 clamp(12px,4vw,36px)}header div{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}header b{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;color:var(--brass)}header a{color:var(--quiet);font-size:.86rem}main{padding-top:18px;padding-bottom:24px}.intro{background:#1b352d;border:1px solid var(--line);border-radius:1rem;display:grid;grid-template-columns:1fr minmax(210px,32%);gap:10px;overflow:hidden;padding:clamp(16px,3vw,34px);position:relative}.intro h1,h2,h3{font-family:Georgia,serif;line-height:1.04;font-weight:600;margin:.24em 0}.intro h1{font-size:clamp(2.45rem,6.6vw,4.6rem)}h2{font-size:clamp(1.7rem,5vw,2.7rem)}h3{font-size:1.3rem}.intro p{max-width:52ch;margin:.7em 0 0}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:var(--brass);font-size:.72rem;font-weight:750}.polar{width:100%;height:auto;align-self:center;max-height:250px}.progress{display:flex;gap:.45rem;overflow:auto;padding:.65rem 2px;scrollbar-width:thin}.progress button{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:999px;padding:.5rem .85rem;color:var(--paper);background:#19362c;white-space:nowrap}.progress button[aria-current=step]{background:var(--brass);color:#182a23;border-color:transparent;font-weight:700}.progress button:disabled{opacity:.55}.progress button.done:not([aria-current=step])::after{content:' •';color:var(--ok)}#compteur{color:var(--quiet);font-size:.8rem;margin:.5rem 0}.deck{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px}.panel{border:1px solid var(--line);border-radius:.9rem;min-width:0;background:#172d26;padding:clamp(12px,2.65vw,24px)}.story p{margin:.65em 0}.story a,.notes a{color:var(--mint)}.lab{background:#0d231f}.diagram{background:#19342c;border:1px solid #416357;border-radius:.75rem;overflow:hidden;margin:.7rem 0}.diagram svg{width:100%;height:auto;display:block}.note,.observe,.sources{font-size:.82rem;color:var(--quiet)}.observe{min-height:1.4em}.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.controls button,.hint,.next{border:1px solid var(--line);padding:.55rem .8rem;min-height:44px;border-radius:.65rem;color:var(--paper);background:#284438}.controls button[aria-pressed=true],.next{background:var(--brass);border-color:transparent;color:#132722;font-weight:750}fieldset{margin:1em 0 .45rem;border:0;padding:0;min-inline-size:0}legend{font-weight:750;margin:0 0 .4rem}.answers{display:grid;gap:6px}.answer{background:#274438;color:var(--paper);border:1px solid var(--line);border-radius:.65rem;padding:.65rem .75rem;min-height:44px;text-align:left}.answer:not(:disabled):hover{background:#385c4d}.answer.good{border-color:var(--ok);background:#255041}.answer.bad{border-color:#e4aa93;background:#4b332b}.hint{background:transparent;color:var(--brass);padding:.35rem .7rem}.feedback{min-height:1.6em;margin:.55em 0;color:var(--quiet)}.feedback.ok{color:var(--ok)}.feedback.retry{color:#f6c6ad}.win{padding:1.1rem;background:#204437;border:1px solid var(--mint);border-radius:.8rem;margin:.7rem 0}.win a{display:inline-block;margin:.4rem 0;color:var(--brass);font-weight:bold}.notes{font-size:.86rem;color:var(--quiet);margin-top:20px}.notes li{margin:.35em 0}footer{padding-block:14px;color:var(--quiet);font-size:.83rem;border-top:1px solid var(--line)}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:670px){.intro{grid-template-columns:minmax(0,1fr) minmax(80px,29%);gap:4px}.intro h1{font-size:clamp(1.9rem,8vw,3rem)}.intro p{font-size:.92rem}.deck{grid-template-columns:minmax(0,1fr)}header b{font-size:.65rem}.progress button{padding-inline:.7rem}}
+</style><link rel="stylesheet" href="./polish.css?v=6"></head>
+<body><header><div><b>Bureau des cartes · atelier facultatif</b><a href="index.html">Retour au Bureau</a></div></header>
+<main><section class="intro"><div><p class="eyebrow">Carnet du labo · cercle polaire</p><h1>Le labo polaire</h1><p>Cinq escales avec des scientifiques qui ont douté, testé et recommencé. Fais bouger leurs expériences, puis défends tes conclusions avec un indice.</p></div>
+<svg class="polar" viewBox="0 0 260 195" role="img" aria-label="Un petit phoque mène une expérience sous les aurores polaires"><rect width="260" height="195" rx="14" fill="#10251e"/><g fill="none" stroke="#77bda6" stroke-width="2" opacity=".8"><path d="M12 46q52-45 117-18t120-11M18 60q46-40 106-19t117-12M35 69q48-25 91-14t95-5"/></g><path d="M0 148l45-17 42 13 43-16 47 15 38-17 45 14v55H0Z" fill="#bdd8cb"/><path d="M57 161q25-30 70-22 8-24 32-27 21 3 21 22 17-5 24 3-8 12-24 16-18 25-66 16l-25 11-2-12q-19 4-30-7Z" fill="#eaf0de" stroke="#264838" stroke-width="3"/><path d="M127 139q11 14 29 18" fill="none" stroke="#a65845" stroke-width="5"/><path d="M150 154l-5 20 9 2 9-17" fill="#a65845"/><circle cx="164" cy="127" r="2.8" fill="#152920"/><path d="M171 134q7-1 8 4-3 3-6 0m-5-3-10-4m9 8-11 0" fill="#193429" stroke="#193429"/><path d="M83 125l13-10 19-1 14 9-15 10-19 1Z" fill="#e9bb71" stroke="#1b362b" stroke-width="2"/><path d="M101 118q7-7 11 2l-5 8-7-5Z" fill="#92523f"/><g fill="#e9bb71"><circle cx="49" cy="42" r="2"/><circle cx="202" cy="65" r="3"/><circle cx="177" cy="24" r="2"/></g></svg></section>
+<p id="compteur" aria-live="polite"></p><nav class="progress" id="progress" aria-label="Escales du labo"></nav><div class="deck"><article id="story" class="panel story"></article><section id="lab" class="panel lab" aria-label="Expérience et défi"></section></div>
+<section class="win" id="win" hidden aria-labelledby="award"><h2 id="award">Pouvoir gagné : vérifier une piste</h2><p id="award-text">Les cinq expériences sont dans ton carnet.</p><a href="index.html">Revenir au Bureau des cartes</a></section>
+<details class="notes"><summary>Sources et inspiration</summary><p>Le ton s’inspire de <a href="https://educ.arte.tv/serie/voyages-au-pays-des-maths-tous-les-episo" target="_blank" rel="noopener">Voyages au pays des maths (Educ’ARTE)</a> : une idée étonnante, un jeu, puis une explication. Les expériences d’écran sont des modèles créés pour cet atelier, pas des données historiques.</p><ul id="refs"></ul></details>
+<noscript>Active JavaScript pour faire les expériences. Le carnet ne dépend d’aucun site externe.</noscript></main><footer>Bureau des cartes · Les résultats restent dans ce navigateur.</footer>
+<script>
+'use strict';
+const data=[
+{ id:'pente',name:'Galilée',title:'La bille qui prend de l’élan',story:'Galilée voulait comprendre comment un objet tombe. Or une chute est vite terminée ! Pour étudier le mouvement, il a travaillé avec des plans inclinés : la pente donne plus de temps pour observer. Au Musée Galilée, une reproduction utilise même de petites cloches pour faire entendre les passages d’une bille.',source:'Musée Galilée · Plan incliné',url:'https://catalogue.museogalileo.it/object/InclinedPlane.html',try:'Augmente le temps d’observation. Les marques représentent des distances dans un modèle où la bille part du repos.',question:'La bille parcourt 1 carreau en 1 seconde, puis 4 en 2 secondes. Avec le même modèle, combien en 3 secondes ?',choices:['6 carreaux','7 carreaux','9 carreaux'],right:2,hint:'Les distances sont des carrés : 1 × 1, 2 × 2…',why:'3 × 3 = 9 carreaux. Pendant les trois secondes prises séparément, la bille avance de 1, puis 3, puis 5 carreaux. Elle va de plus en plus vite.'},
+{ id:'prisme',name:'Newton',title:'Les couleurs cachées',story:'Isaac Newton laisse entrer un petit faisceau de soleil par un trou dans un volet. Il le fait passer dans un prisme de verre. Sur le mur, la petite tache s’étale en une bande de couleurs appelée spectre. Dans ses expériences d’optique, il montre aussi qu’on peut réunir ces couleurs pour retrouver de la lumière blanche.',source:'NASA · La spectroscopie et Newton',url:'https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-spectroscopy/',try:'Compare le trajet du rayon avec et sans prisme. Le dessin simplifie un vrai spectre continu.',question:'Si les couleurs séparées peuvent être réunies en lumière blanche, quelle est la meilleure explication ?',choices:['Le prisme a peint le mur.','La lumière blanche contenait déjà un mélange de couleurs.','Le rouge s’est transformé en toutes les autres couleurs.'],right:1,hint:'Si tu défais l’action du prisme, tu retrouves ce que tu avais au départ.',why:'Le prisme dévie les différentes couleurs de façon différente. Il les sépare ; il ne fabrique pas des couleurs à partir de peinture.'},
+{ id:'aimant',name:'Faraday',title:'L’aiguille qui n’attend pas',story:'En 1831, Michael Faraday glisse un aimant dans une bobine de fil. Son appareil détecte un courant quand l’aimant bouge. L’aiguille bondit ! C’est la même idée de base qui aide à fabriquer de l’électricité dans de nombreux générateurs.',source:'Royal Institution · Générateur de Faraday',url:'https://www.rigb.org/explore-science/explore/collection/michael-faradays-generator',try:'Fais entrer l’aimant, arrête-le, puis retire-le. Observe l’aiguille à chaque action. Tout se passe à l’écran, sans matériel électrique.',question:'Tu fais entrer l’aimant, puis tu le laisses immobile au milieu. Que fait l’aiguille ?',choices:['Elle dévie et reste déviée tant que l’aimant est là.','Elle dévie, puis revient au milieu.','Elle ne dévie jamais.'],right:1,hint:'Compare « Entrer » et « Immobile ». L’aiguille réagit à ce qui change.',why:'Quand l’aimant entre, le champ magnétique à travers la bobine change. Quand il s’arrête, ce champ ne change plus : le courant induit disparaît.'},
+{ id:'minerai',name:'Marie Curie',title:'La piste du minerai',story:'Marie Curie étudie les rayonnements de plusieurs matières. Certains minerais d’uranium donnent un signal trop fort pour être expliqué par l’uranium seul. Et s’ils contenaient d’autres substances ? Avec Pierre Curie et des collaborateurs, elle met en évidence de nouveaux éléments, dont le polonium et le radium.',source:'Archives Nobel · Conférence de Pierre Curie',url:'https://www.nobelprize.org/uploads/2018/06/pierre-curie-lecture.pdf',try:'Compare deux mesures fictives. Les deux boîtes du modèle ont la même quantité d’uranium. Ce n’est pas une expérience à refaire chez toi.',question:'Le signal du minerai est plus fort. Quel est le bon premier réflexe ?',choices:['Conclure que la boîte contient forcément du radium.','Ignorer la différence : elle ne peut pas exister.','Refaire la mesure dans les mêmes conditions et chercher d’autres causes possibles.'],right:2,hint:'Un résultat inattendu est une piste : il faut vérifier avant de donner un nom ou une cause.',why:'La différence mérite d’être vérifiée. Après plusieurs mesures et des séparations en laboratoire, les scientifiques peuvent tester l’hypothèse d’une autre substance.'},
+{ id:'orbite',name:'Katherine Johnson',title:'Un calcul pour rentrer sur Terre',story:'En 1962, l’astronaute américain John Glenn s’apprête à tourner autour de la Terre. L’ordinateur a calculé sa trajectoire. Glenn demande que Katherine Johnson, mathématicienne à la NASA, vérifie les calculs séparément. La confiance vient du contrôle, pas du nombre de machines.',source:'NASA · Katherine Johnson et le vol de John Glenn',url:'https://science.nasa.gov/earth/earth-observatory/birthplace-of-a-hidden-figure-148738/',try:'Dans ce modèle, compte 4 balises par tour. Choisis combien de tours la capsule doit vérifier.',question:'Deux méthodes donnent 12 et 13 passages de balise pour 3 tours. D’après ton modèle, quel contrôle est utile ?',choices:['Refaire 3 × 4 : on trouve 12 et il faut comprendre d’où vient le 13.','Garder 13 parce que c’est le plus grand.','Faire la moyenne : 12,5 passages doit être le bon résultat.'],right:0,hint:'Dessine trois groupes de quatre. Un résultat différent invite à vérifier une étape, pas à inventer un compromis.',why:'3 × 4 = 12. Il faut ensuite expliquer l’écart : le départ a peut-être été compté comme un passage. Les vraies trajectoires de la NASA sont beaucoup plus complexes que cette maquette.'}
+];
+const $=id=>document.getElementById(id);
+const mk=(tag,txt,parent)=>{const a=document.createElement(tag);if(txt)a.textContent=txt;if(parent)parent.append(a);return a;};
+const old='bureau-labo-physique-progres-v1',power='bureau-power-physique-v1';
+const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const store=(k,v)=>{try{localStorage.setItem(k,v);return localStorage.getItem(k)===v}catch{return false}};
+let solved;
+try{const list=JSON.parse(read(old)||'[]');solved=new Set(Array.isArray(list)?list.filter(x=>data.some(d=>d.id===x)):[])}catch{solved=new Set()}
+if(read(power)==='1')solved=new Set(data.map(x=>x.id));
+let curr=Math.min(solved.size,data.length-1);
+const S=(name,body)=>'<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+name+'">'+body+'</svg>';
+const L=(d,color='#c3dace',w=2)=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>';
+const P=(x,y,r,fill='#e9bb71')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
+const T=(x,y,t,fill='#dceadf')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-family="system-ui,sans-serif" font-size="12">'+t+'</text>';
+const controls={
+pente:[['1 seconde','2 secondes','3 secondes'],0],prisme:[['Sans prisme','Avec prisme'],0],aimant:[['Entrer','Immobile','Retirer'],1],
+minerai:[['Comparer','Vérifier'],0],orbite:[['1 tour','2 tours','3 tours'],0]};
+function draw(key,j){
+ let body='',line='';
+ if(key==='pente'){
+  body=L('M42 43L319 101H42Z','#8eb9a6')+L('M42 111H320','#acbfb3');
+  for(let m=0;m<10;m++){const x=42+m*30;body+=L('M'+x+' 107v8','#acbfb3')+T(x-2,130,m);}
+  const x=42+30*[1,4,9][j],y=43+(x-42)*58/277;
+  body+=P(x,y-8,8)+L('M'+x+' '+(y+2)+'V105','#e9bb71',1.7);
+  line='À '+(j+1)+' s : '+[1,4,9][j]+' carreau'+(j?'x':'')+' depuis le départ.';
+ }else if(key==='prisme'){
+  body=P(39,70,19,'#fde1a1')+L('M70 70H164','#fff6d8',5);
+  if(j){body+='<polygon points="182,24 219,105 145,100" fill="#86b9ae" fill-opacity=".26" stroke="#d7f0e5" stroke-width="2"/>';
+   ['#f09077','#f4bd6f','#dce87c','#90d8a8','#8cccf0','#d3a9e3'].forEach((c,i)=>body+=L('M164 70L194 '+(77+i*3)+' 325 '+(76+i*10),c,3));
+  } else body+=L('M164 70H325','#fff6d8',5);
+  body+=L('M328 28v107','#8aafa0',2);line=j?'Avec le prisme, les couleurs s’écartent à des angles différents.':'Sans prisme : le faisceau reste blanc dans ce modèle.';
+ }else if(key==='aimant'){
+  for(let x=118;x<206;x+=12)body+='<ellipse cx="'+x+'" cy="76" rx="10" ry="33" fill="none" stroke="#d6ac6a" stroke-width="3"/>';
+  const x=[103,132,61][j];body+='<rect x="'+x+'" y="66" width="72" height="20" rx="5" fill="#a65845"/><path d="M'+(x+36)+' 66h31a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-31Z" fill="#4a8f83"/>';
+  body+=L('M211 50q20-18 51-12m-51 63q34 19 53 5','#9ebdae')+P(286,75,35,'#cbdcca')+L('M286 88L'+[306,286,266][j]+' 55','#19352a',3)+P(286,88,4,'#19352a');
+  body+=T(264,126,'Détecteur');line=['En entrant, l’aimant fait dévier l’aiguille dans un sens.','Quand il ne bouge plus, l’aiguille revient au milieu.','En le retirant, l’aiguille dévie dans l’autre sens.'][j];
+ }else if(key==='minerai'){
+  body+=L('M45 115H324','#bdd3c8');
+  for(const [x,w,color,label] of [[71,42,'#81bfa9','Uranium'],[214,72,'#e9bb71','Minerai']]){
+   const h=x===71?36:78;
+   body+='<rect x="'+x+'" y="'+(114-h)+'" width="'+w+'" height="'+h+'" rx="5" fill="'+color+'"/>'+T(x,133,label);
+   if(j)body+=L('M'+(x+22)+' '+(107-h)+' V'+(121-h),'#f1e4c2',2);
+  }
+  line=j?'Le second essai confirme ici l’écart. Cela n’identifie pas la cause.':'Le minerai donne un signal plus fort dans ce modèle.';
+ }else{
+  body+=P(104,75,30,'#719a8a')+L('M82 61q22 18 42 0m-45 27q24 17 45-5','#dce9cf');
+  body+='<ellipse cx="104" cy="75" rx="70" ry="50" fill="none" stroke="#a3bfaf" stroke-dasharray="4 4"/>';
+  for(const [x,y] of [[34,75],[104,25],[174,75],[104,125]])body+=P(x,y,5);
+  for(let k=0;k<=j;k++){body+=T(213,45+k*34,'Tour '+(k+1));for(let l=0;l<4;l++)body+=P(267+l*18,41+k*34,4);}
+  line=(j+1)+' tour'+(j?'s':'')+' × 4 balises = '+((j+1)*4)+' passages.';
+ }
+ $('diagram').innerHTML=S(line,body);$('observe').textContent=line;
+}
+const refs=$('refs');
+for(const d of data){const a=mk('a',d.source,mk('li',null,refs));a.href=d.url;a.target='_blank';a.rel='noopener';}
+function progress(){
+ const nav=$('progress');nav.replaceChildren();$('compteur').textContent=solved.size+' escale'+(solved.size===1?'':'s')+' validée'+(solved.size===1?'':'s')+' sur 5';
+ data.forEach((d,i)=>{const b=mk('button',(i+1)+' · '+d.name,nav);b.type='button';b.disabled=i>solved.size;b.className=solved.has(d.id)?'done':'';if(i===curr)b.setAttribute('aria-current','step');b.onclick=()=>show(i,true);});
+}
+function finish(){
+ const recorded=store(power,'1');$('win').hidden=false;
+ $('award-text').textContent=recorded?'Les cinq expériences sont dans ton carnet. Ton pouvoir est disponible dans ce navigateur si tu ouvres le Bureau depuis la même adresse.':'Les cinq expériences sont validées, mais ce navigateur bloque l’enregistrement du pouvoir.';
+}
+function show(index,focus=false){
+ curr=index;progress();const d=data[index],story=$('story'),lab=$('lab'),was=solved.has(d.id);
+ story.replaceChildren();lab.replaceChildren();
+ mk('p','Escale '+(index+1)+' / 5 · '+d.name,story).className='eyebrow';
+ const h=mk('h2',d.title,story);h.tabIndex=-1;if(focus)h.focus({preventScroll:true});
+ mk('p',d.story,story);const a=mk('a',d.source,mk('p',null,story));a.href=d.url;a.target='_blank';a.rel='noopener';
+ mk('h3','À toi de tester',lab);mk('p',d.try,lab).className='note';const ui=mk('div',null,lab);ui.className='controls';
+ const diagram=mk('div',null,lab);diagram.id='diagram';diagram.className='diagram';
+ const observe=mk('p',null,lab);observe.id='observe';observe.className='observe';observe.setAttribute('aria-live','polite');
+ const [labels,initial]=controls[d.id],buttons=labels.map((v,j)=>{const b=mk('button',v,ui);b.type='button';b.onclick=()=>set(j);return b;});
+ const set=j=>{buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(j===k)));draw(d.id,j);};set(initial);
+ const field=mk('fieldset',null,lab),prompt=mk('legend',d.question,field),answers=mk('div',null,field);answers.className='answers';
+ const hint=mk('button','Un indice',lab),feedback=mk('p',null,lab);hint.className='hint';feedback.className='feedback';feedback.setAttribute('aria-live','polite');
+ const explanation=mk('p',null,lab);explanation.className='feedback ok';explanation.setAttribute('aria-live','polite');
+ const next=mk('button','Esc. suivante →',lab);next.className='next';next.hidden=!was||index>=data.length-1;next.onclick=()=>show(index+1,true);
+ hint.onclick=()=>{feedback.textContent=d.hint;feedback.className='feedback';};
+ const bs=d.choices.map((v,i)=>{const b=mk('button',v,answers);b.className='answer';b.type='button';
+ b.onclick=()=>{if(i!==d.right){feedback.textContent='Pas encore. Rejoue l’expérience ou prends un indice.';feedback.className='feedback retry';bs.forEach(x=>x.classList.remove('bad'));b.classList.add('bad');return;}
+ solved.add(d.id);store(old,JSON.stringify([...solved]));feedback.textContent='Escale validée.';feedback.className='feedback ok';bs.forEach(x=>{x.disabled=true;x.classList.remove('bad')});b.classList.add('good');explanation.textContent=d.why;hint.hidden=true;progress();next.hidden=index>=data.length-1;if(solved.size===data.length)finish();};
+ return b;});
+ if(was){bs.forEach((x,i)=>{x.disabled=true;if(i===d.right)x.classList.add('good')});explanation.textContent=d.why;hint.hidden=true;}
+ if(solved.size===data.length)finish();
+}
+show(curr);
+</script></body></html>

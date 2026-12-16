@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Le Code du clavier · Le Bureau</title>
+<style>
+:root{color-scheme:light;--ink:#172e2c;--green:#204440;--gold:#ffce72;--paper:#fffdf6;--line:#bcb39e;--sub:#4c6158}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f1ece0;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}header{background:#132826;border-bottom:1px solid #6e634b;color:#fff4dc}header>div,main{max-width:60rem;margin:auto;padding:1rem}header a{color:inherit;text-underline-offset:.2em}main{padding-block:1.45rem 3rem}h1,h2{font-family:Georgia,serif;line-height:1.08;margin:.27em 0;font-weight:600}h1{font-size:clamp(2.15rem,6.4vw,4.25rem);letter-spacing:-.04em}h2{font-size:clamp(1.45rem,3.8vw,2rem)}p{margin:.5em 0 1em}.hero{background:#172e2c;color:#fff4dc;border-radius:20px;padding:clamp(1.15rem,4vw,2.4rem);position:relative;overflow:hidden}.hero p{margin-bottom:0}.hero .mark{display:block;color:var(--gold);font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.hero:after{content:"A";display:none;color:#f5d89420;font:bold 10rem Georgia;position:absolute;right:2rem;top:-.7rem;pointer-events:none}@media(min-width:650px){.hero:after{display:block}}.sheet{margin-top:1rem;background:var(--paper);padding:clamp(1rem,3vw,1.65rem);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px #29251912}.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0}.modes label{border:1px solid #958e7b;padding:.75em;border-radius:10px;display:flex;align-items:flex-start;gap:.45rem;cursor:pointer}.modes label:has(:checked){background:#e2ece4;border-color:#204440;box-shadow:inset 0 0 0 1px #204440}.modes span{display:block}.modes small{display:block;color:var(--sub);line-height:1.35}.modes input{margin:.32em 0 0;accent-color:#204440}.options,.buttons,.data{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}.options{margin:1rem 0}.options label{display:flex;align-items:center;gap:.44rem;flex-wrap:wrap}.options select,button,.entry{font:inherit;min-height:44px;border-radius:8px;border:1px solid #817a67;color:var(--ink);background:#fffaf0;padding:.38em .7em}button{font-weight:750;cursor:pointer}button.main{background:#204440;color:#fffdf6;border-color:#204440}button.gold{background:var(--gold);border-color:#936709}button:hover:not(:disabled){filter:brightness(.93)}button:disabled{opacity:.52;cursor:not-allowed}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7848a4;outline-offset:3px}.data{justify-content:space-between;align-items:start}.track{height:.5rem;overflow:hidden;background:#e8e2d4;border-radius:99px;margin:.75rem 0}.track span{display:block;width:100%;height:100%;background:#3a7768}.prompt{min-height:5.5rem;margin:.75rem 0 .4rem;display:grid;justify-items:center;align-content:center;padding:.5rem;background:#efebe0;border:1px solid #d5ccba;border-radius:12px}.prompt strong{font:700 clamp(2.3rem,9vw,4rem)/1.1 Georgia,serif;overflow-wrap:anywhere;letter-spacing:.035em;text-align:center}.prompt small,.muted{color:var(--sub)}.keyboard{display:grid;justify-items:center;gap:.35rem;margin:1rem 0}.keyrow{width:min(100%,36rem);display:flex;justify-content:center;gap:clamp(.15rem,1vw,.45rem)}.keyrow button{min-width:0;width:10%;min-height:38px;padding:.25rem .05rem;font-size:clamp(.84rem,3.8vw,1.08rem)}.keyrow button.match{background:#ffdf98;border-color:#936709}.entry{max-width:100%;width:18rem;min-width:0}.entry-label{display:block;font-weight:700;margin-bottom:.3rem}.feedback{min-height:1.5em;margin:.45rem 0}.bad{color:#89272b}.good{color:#195745}.record{padding:.75rem;background:#f0ede3;border-radius:9px}.note{font-size:.91rem;margin:.65rem 0 0}.done-score{font:bold 2rem Georgia}fieldset{border:0;padding:0;margin:0}legend{font-weight:750}.clock{font-variant-numeric:tabular-nums;white-space:nowrap}strong.score{white-space:nowrap}@media(max-width:540px){.modes{grid-template-columns:1fr;gap:.45rem}.modes label{padding:.55em .65em}}@media(prefers-reduced-motion:no-preference){.track span{transition:width .2s linear}}
+</style><link rel="stylesheet" href="./polish.css?v=6"></head>
+<body><header><div><a href="./">← Retour au Bureau</a></div></header>
+<main><section class="hero"><span class="mark">Atelier de frappe</span><h1>Le Code du clavier</h1><p>Écoute ou lis le code, puis retrouve les bonnes touches.</p></section>
+<section class="sheet" id="setup" aria-labelledby="titre-setup"><h2 id="titre-setup" tabindex="-1">Choisis ta mission</h2>
+<fieldset class="modes" aria-label="Modes de jeu">
+<label><input name="mode" value="practice" type="radio" checked><span><b>Repérage</b><small>10 lettres, à ton rythme</small></span></label>
+<label><input name="mode" value="letters" type="radio"><span><b>Course aux lettres</b><small>Le plus de lettres possible</small></span></label>
+<label><input name="mode" value="words" type="radio"><span><b>Mots secrets</b><small>Recopie les mots sans faute</small></span></label></fieldset>
+<div class="options">
+<label id="dur-wrap" hidden>Durée <select id="duration"><option value="60">1 minute</option><option value="120">2 minutes</option></select></label>
+<label id="level-wrap" hidden>Niveau <select id="level"><option value="0">1 · Mots courts</option><option value="1">2 · Mots plus longs</option><option value="2">3 · Accents et mots longs</option></select></label>
+<label><input id="voice" type="checkbox" disabled> Dire les lettres et les mots</label></div>
+<p class="muted note" id="voice-info" aria-live="polite">Recherche d’une voix française installée…</p>
+<p class="record"><span id="best"></span></p>
+<button type="button" class="main" id="start">Commencer</button></section>
+<section class="sheet" id="game" aria-label="Mission en cours" hidden>
+<div class="data"><strong class="score" id="score"></strong><strong class="clock" id="clock"></strong></div>
+<div class="track" id="track" aria-hidden="true"><span></span></div>
+<div class="prompt"><small id="prompt-label">Code à saisir</small><strong id="prompt" tabindex="-1"></strong></div>
+<div id="active">
+<div class="buttons"><button type="button" id="repeat" disabled>Réécouter</button><button type="button" id="skip">Passer</button></div>
+<div class="keyboard" id="keyboard" aria-label="Clavier à l’écran, disposition AZERTY"></div>
+<form id="wordform" hidden autocomplete="off"><label for="entry" class="entry-label">Recopie le mot, puis valide.</label><div class="buttons"><input class="entry" id="entry" type="text" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button class="main" type="submit">Valider</button></div></form>
+</div>
+<p id="feedback" aria-live="polite" class="feedback"></p>
+<div class="buttons"><button type="button" id="pause">Pause</button><button type="button" id="stop">Arrêter</button></div></section>
+<section class="sheet" id="result" aria-labelledby="result-title" hidden><h2 id="result-title" tabindex="-1">Mission terminée</h2><p class="done-score" id="result-score"></p><p id="result-note"></p><div class="buttons"><button type="button" class="main" id="again">Rejouer</button><button type="button" id="change">Changer de mission</button></div></section>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const banks=[
+'ami chat feu lune jour nuit sac gant bol mur fil bois pile lama taxi pile page coin cube pont oie jus vélo zoo loup joue lion lion piano robot carte banane pirate nuage plume'.split(' '),
+'cabane copain clown dragon fusée rivière cabanon volcan musique secret lumière renard poisson tortue ballon domino cartable montagne soleil chouette couloir sourire hirondelle'.split(' '),
+'éléphant fenêtre géographie mystérieux bibliothèque écureuil récréation anniversaire océan étoile température météore hélicoptère enquête éclairage déséquilibre merveille étincelle coccinelle exploration électricité'.split(' ')
+].map(x=>[...new Set(x)]);
+const RECORDS='bureau-clavier-records-v1';
+function read(key){try{return localStorage.getItem(key)}catch{return null}}
+function save(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
+function records(){try{return JSON.parse(read(RECORDS))||{}}catch{return {}}}
+const mode=()=>document.querySelector('[name="mode"]:checked').value;
+let s=null,localVoice=null;
+function updateVoice(){
+ let voices=[];try{voices=window.speechSynthesis?.getVoices()||[]}catch{}
+ const french=voices.filter(v=>v.localService===true&&/^fr(?:[-_]|$)/i.test(v.lang));
+ localVoice=french.find(v=>/^fr[-_]fr$/i.test(v.lang))||french[0]||null;
+ $('voice').disabled=!localVoice;$('repeat').disabled=!localVoice||!s||s.paused;
+ $('voice-info').textContent=localVoice?'Voix française locale disponible. Rien n’est envoyé.':'Aucune voix française locale trouvée. Tu peux toujours lire et jouer.';
+}
+window.speechSynthesis?.addEventListener?.('voiceschanged',updateVoice);
+updateVoice();
+function quiet(){try{if(localVoice)window.speechSynthesis?.cancel()}catch{}} 
+function say(t){if(!localVoice||!t)return;try{quiet();const u=new SpeechSynthesisUtterance(t);u.voice=localVoice;u.lang=localVoice.lang;u.rate=.83;window.speechSynthesis.speak(u)}catch{}}
+function settings(){return {mode:mode(),time:Number($('duration').value),level:Number($('level').value)}}
+function key(c){return c.mode==='practice'?'practice':[c.mode,c.time,c.mode==='words'?c.level:0].join(':')}
+function setupText(){const c=settings();$('dur-wrap').hidden=c.mode==='practice';$('level-wrap').hidden=c.mode!=='words';const best=records()[key(c)]||0;$('best').textContent=c.mode==='practice'?'Badge Clavier : retrouve les 10 lettres sans erreur ni passe.':best?'Record de cette mission : '+best+(c.mode==='words'?' mots.':' lettres.'):'Pas encore de record pour cette mission.';}
+for(const e of document.querySelectorAll('[name="mode"],select'))e.addEventListener('change',setupText);
+setupText();
+function feedback(string,klass=''){const e=$('feedback');e.textContent=string;e.className='feedback '+klass}
+function updScore(){$('score').textContent=s.mode==='practice'?'Lettres : '+s.good+' / 10':'Score : '+s.good+' '+(s.mode==='words'?(s.good===1?'mot':'mots'):(s.good===1?'lettre':'lettres'))}
+function tick(){
+ if(!s||s.paused||s.mode==='practice')return;
+ s.remain=Math.max(0,s.end-performance.now());const t=Math.ceil(s.remain/1000);
+ $('clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ $('track').firstElementChild.style.width=(100*s.remain/(s.time*1000))+'%';
+ if(!s.remain)finish(false);
+}
+function pick(){
+ if(!s.bag.length){
+  s.bag=[...(s.mode==='words'?banks[s.level]:letters)];
+  for(let i=s.bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s.bag[i],s.bag[j]]=[s.bag[j],s.bag[i]]}
+  if(s.bag.at(-1)===s.target)[s.bag[0],s.bag[s.bag.length-1]]=[s.bag[s.bag.length-1],s.bag[0]];
+ }
+ s.target=s.bag.pop();return s.target;
+}
+function showCode(){
+ $('prompt').textContent=s.target;
+ const words=s.mode==='words';
+ $('prompt-label').textContent=words?'Mot secret':'Lettre à trouver';
+ $('entry').value='';
+ if(!words)for(const e of $('keyboard').querySelectorAll('button')){
+  const match=s.mode==='practice'&&e.dataset.letter===s.target;e.classList.toggle('match',match)
+ }
+ if($('voice').checked)say(s.target);
+}
+function start(){
+ const c=settings();s={...c,good:0,errors:0,skips:0,bag:[],paused:false,remain:c.time*1000,end:performance.now()+c.time*1000};
+ $('setup').hidden=true;$('result').hidden=true;$('game').hidden=false;$('active').hidden=false;
+ $('keyboard').hidden=c.mode==='words';$('wordform').hidden=c.mode!=='words';$('track').hidden=c.mode==='practice';
+ $('pause').textContent='Pause';$('clock').textContent=c.mode==='practice'?'Sans chrono':'';
+ $('repeat').disabled=!localVoice;
+ feedback('');updScore();pick();showCode();if(c.mode==='words')$('entry').focus();else $('prompt').focus();
+ if(c.mode!=='practice')s.interval=setInterval(tick,100);tick();
+}
+function processAnswer(answer){
+ if(!s||s.paused||!answer)return;
+ if(s.mode!=='practice'&&performance.now()>=s.end){finish(false);return}
+ const a=answer.trim().normalize('NFC').toLocaleLowerCase('fr');
+ if(a!==s.target.toLocaleLowerCase('fr')){
+  s.errors++;feedback('Pas tout à fait. Réessaie !','bad');
+  if(s.mode==='words')$('entry').select();return;
+ }
+ s.good++;updScore();
+ if(s.mode==='practice'&&s.good+s.skips>=10){finish(false);return}
+ feedback('Bien joué !','good');pick();showCode();
+}
+function finish(stopped){
+ if(!s)return;const x=s;clearInterval(x.interval);quiet();s=null;
+ $('game').hidden=true;$('result').hidden=false;
+ $('result-title').textContent=stopped?'Mission arrêtée':'Mission terminée';
+ const unit=x.mode==='words'?'mot':'lettre';$('result-score').textContent=x.good+' '+unit+(x.good===1?'':'s');
+ let sayResult=[];
+ if(x.errors)sayResult.push(x.errors+' '+(x.errors===1?'erreur':'erreurs'));
+ if(x.skips)sayResult.push(x.skips+' '+(x.skips===1?'code passé':'codes passés'));
+ if(stopped)sayResult.push('Pas de record quand la mission est arrêtée.');
+ else if(x.mode!=='practice'){
+  const all=records(),k=key(x);
+  if(x.good>(all[k]||0)){all[k]=x.good;sayResult.push(save(RECORDS,JSON.stringify(all))?'Nouveau record personnel !':'Record de la partie, non conservé sur cet appareil.')}
+ }
+ if(!stopped&&x.mode==='practice'){
+  if(x.good===10&&x.errors===0&&x.skips===0)sayResult.push(save('bureau-power-clavier-v1','1')?'Badge Clavier gagné !':'Bravo, 10 lettres sans faute ! Le badge ne peut pas être enregistré ici.');
+  else sayResult.push('Objectif badge : 10 lettres sans erreur ni passe.');
+ }
+ $('result-note').textContent=sayResult.join(' · ');setupText();$('result-title').focus();
+}
+for(const row of ['AZERTYUIOP','QSDFGHJKLM','WXCVBN']){
+ const wrap=document.createElement('div');wrap.className='keyrow';
+ for(const c of row){const e=document.createElement('button');e.type='button';e.dataset.letter=c;e.textContent=c;e.onclick=()=>processAnswer(c);wrap.append(e)}
+ $('keyboard').append(wrap);
+}
+document.addEventListener('keydown',e=>{
+ if(!s||s.paused||s.mode==='words'||e.isComposing||e.repeat||e.ctrlKey||e.altKey||e.metaKey||!(/^[a-z]$/i.test(e.key)))return;
+ e.preventDefault();processAnswer(e.key);
+});
+$('wordform').onsubmit=e=>{e.preventDefault();if($('entry').value.trim())processAnswer($('entry').value)};
+$('repeat').onclick=()=>{if(s&&!s.paused)say(s.target)};
+$('skip').onclick=()=>{
+ if(!s||s.paused)return;if(s.mode!=='practice'&&performance.now()>=s.end){finish(false);return}
+ s.skips++;if(s.mode==='practice'&&s.good+s.skips>=10){finish(false);return}
+ feedback('Code passé.');pick();showCode();if(s.mode==='words')$('entry').focus();
+};
+$('pause').onclick=()=>{
+ if(!s)return;
+ if(!s.paused){
+  if(s.mode!=='practice'){tick();if(!s)return;}
+  s.paused=true;quiet();$('active').hidden=true;$('prompt').textContent='En pause';$('prompt-label').textContent='Mission suspendue';$('pause').textContent='Reprendre';feedback('');
+ }else{
+  s.paused=false;s.end=performance.now()+s.remain;$('active').hidden=false;$('pause').textContent='Pause';showCode();
+  if(s.mode==='words')$('entry').focus();else $('prompt').focus();
+ }
+};
+$('stop').onclick=()=>finish(true);$('start').onclick=start;$('again').onclick=start;
+$('change').onclick=()=>{$('result').hidden=true;$('setup').hidden=false;$('titre-setup').focus()};
+</script></body></html>

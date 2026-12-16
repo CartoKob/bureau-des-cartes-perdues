@@ -4,13 +4,13 @@
  const icon='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2.8-8a7 7 0 0 1 0 10"/></svg>';
  const fit={
   'home-bureau':[
-   {anchor:'.hero-copy',target:'.hero-copy h1,.hero-copy p',label:'Écouter le briefing',dark:true},
+   {anchor:'.hero-actions',target:'.hero-copy h1,.hero-copy p,.kitline',label:'Écouter le briefing',dark:true},
    {anchor:'.in',target:'.in #focus-title,.in .scene,.in .prompt,.in .hint:not([hidden])',label:'Écouter l’indice'}
   ],
   'page-quete':[
    {anchor:'.hero-copy',target:'.hero-copy h1,.hero-copy p,.equip',label:'Écouter le briefing',dark:true},
    {anchor:'#quest',target:'#quest #stage-title,#quest .evidence,#quest >p:not(.feedback):not([hidden])',label:'Écouter le chapitre',
-    final:'#atlas-spectacle',finalLine:'Agent, mission accomplie. L’Atlas de minuit est de retour au Bureau. Il a fallu dix sceaux et une bonne dose de jugeote. Cette affaire porte désormais ta signature.'}
+    final:'#atlas-spectacle',finalLine:'Agent, mission accomplie. L’Atlas de minuit est de retour au Bureau. Tu as rassemblé les sceaux avec une bonne dose de jugeote. Cette affaire porte désormais ta signature.'}
   ],
   'page-phare':[{anchor:'.brief >div',target:'.brief h1,.brief p',label:'Écouter le briefing',dark:true}],
   'page-chrono':[{anchor:'.hero >div',target:'.hero h1,.hero p',label:'Écouter la règle',dark:true}],
