@@ -18,7 +18,10 @@
   'page-piano':[{anchor:'.game',target:'#title,#teach,#prompt',label:'Écouter la leçon'}]
  };
  const options=Object.entries(fit).find(([key])=>document.body.classList.contains(key))?.[1]??[];
- let playing=null,current=null,startTimer=null;
+ let playing=null,current=null,startTimer=null,clip=null;
+ const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||matchMedia('(pointer:coarse) and (max-width:900px)').matches;
+ const tracks={'home-bureau':{'.hero-actions':'accueil'},'page-quete':{'.hero-copy':'quete'},'page-phare':{'.brief >div':'phare'},'page-chrono':{'.hero >div':'chrono'}};
+ const page=Object.keys(fit).find(key=>document.body.classList.contains(key));
  const speakable=t=>t.replace(/\s+/g,' ').replace(/(\d)\s*\/\s*(\d)/g,'$1 sur $2').trim();
  const fr=/^fr(?:-|_|$)/i, voiceKey='bureau-voix-fr-v1';
  const voiceId=v=>v.voiceURI||v.name+'|'+v.lang;
@@ -37,6 +40,11 @@
   panel.innerHTML='<summary>Choisir la voix</summary><div class="bureau-voice-fields"><label>Voix du Bureau<select aria-label="Voix du Bureau"></select></label><button type="button">Essayer la voix</button></div><p role="status" class="bureau-voice-note"></p>';
   const list=panel.querySelector('select'),play=panel.querySelector('button'),note=panel.querySelector('p');
   function fill(){
+   if(phone){
+    panel.querySelector('label').hidden=true;play.disabled=false;
+    note.textContent='Sur mobile, le briefing utilise une voix enregistrée.';
+    return;
+   }
    const choices=available().sort((a,b)=>a.name.localeCompare(b.name,'fr'));
    list.replaceChildren(new Option('Automatique', ''));
    for(const v of choices)list.add(new Option(v.name+' · '+v.lang,voiceId(v)));
@@ -46,8 +54,11 @@
    note.textContent=choices.length?(selected&&!found?'La voix enregistrée n’est pas disponible dans ce navigateur.':''):'Aucune voix française installée n’est proposée par ce navigateur.';
   }
   list.onchange=()=>{try{localStorage.setItem(voiceKey,list.value)}catch{}reset();note.textContent='';};
+  play.classList.add('narration-btn');
   play.onclick=()=>{
-   reset();const v=voice();
+   reset();
+   if(phone){playClip('essai',()=>{},()=>{note.textContent='L’extrait n’a pas pu démarrer.'});return;}
+   const v=voice();
    const speech=new SpeechSynthesisUtterance('Bienvenue au Bureau des cartes perdues. Prêt pour ta première enquête ?');
    speech.lang=v?.lang||'fr-FR';if(v)speech.voice=v;speech.rate=.87;speech.pitch=.94;
    note.textContent=v?'À l’écoute : '+v.name+'.':'À l’écoute : voix automatique.';
@@ -59,20 +70,47 @@
   fill();anchor.append(panel);
   if(!document.getElementById('bureau-voice-css')){
    const css=document.createElement('style');css.id='bureau-voice-css';
-   css.textContent='.bureau-voice-choice{max-width:100%;margin-top:.62rem;font:600 .85rem/1.35 system-ui;color:#254740}.bureau-voice-choice summary{cursor:pointer;width:fit-content;padding:.36rem .62rem;border:1px solid #a48b5d;border-radius:.5rem;background:#fff8e6;color:#294a3f}.bureau-voice-fields{display:flex;align-items:end;gap:.45rem;flex-wrap:wrap;margin-top:.44rem}.bureau-voice-fields label{min-width:0;display:grid;gap:.22rem}.bureau-voice-fields select,.bureau-voice-fields button{max-width:100%;min-height:44px;padding:.32rem .55rem;border:1px solid #a48b5d;border-radius:.5rem;background:#fff8e6;color:#173c35;font:inherit}.bureau-voice-fields button{cursor:pointer}.bureau-voice-choice .bureau-voice-note{font-size:.77rem;margin:.35rem 0 0}.bureau-voice-note:empty{display:none}';
+   css.textContent=`
+    .home-bureau.field-page .studio-cover .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.55rem;max-width:29rem}
+    .home-bureau.field-page .studio-cover .hero-actions>.quest-call{grid-column:1/-1;justify-self:start;margin:0}
+    .home-bureau .hero-actions>.narration{grid-column:1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;margin:0}
+    .home-bureau .hero-actions>.bureau-voice-choice{grid-column:2;grid-row:2;min-width:0;margin:0;color:#254740}
+    .home-bureau.field-page .studio-cover .hero-actions .narration-btn,.home-bureau .hero-actions .bureau-voice-choice summary{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;min-width:0;white-space:normal;min-height:48px;padding:.42rem .45rem;border:1px solid #9fa894;border-radius:.58rem;background:#fff9e9;color:#294a3f;font:750 .82rem/1.2 system-ui,sans-serif;cursor:pointer}
+    .bureau-voice-choice summary::-webkit-details-marker{display:none}.bureau-voice-choice summary::marker{content:''}
+    .bureau-voice-choice summary::before{content:'▸';font-size:.92em}.bureau-voice-choice[open] summary::before{content:'▾'}
+    .bureau-voice-fields{display:grid;gap:.4rem;margin-top:.42rem}.bureau-voice-fields label{min-width:0;display:grid;gap:.2rem;font-size:.81rem}.bureau-voice-fields label[hidden]{display:none}
+    .bureau-voice-fields select,.bureau-voice-fields button{max-width:100%;min-height:44px;padding:.32rem .48rem;border:1px solid #a48b5d;border-radius:.48rem;background:#fff8e6;color:#173c35;font:inherit;font-size:.81rem}
+    .bureau-voice-fields button{cursor:pointer}.bureau-voice-choice .bureau-voice-note{font-size:.77rem;line-height:1.35;margin:.35rem 0 0}.bureau-voice-note:empty{display:none}
+    .home-bureau .hero-actions .narration-status:empty{display:none}
+    @media(max-width:360px){.home-bureau.field-page .studio-cover .hero-actions{grid-template-columns:1fr}.home-bureau .hero-actions>.bureau-voice-choice{grid-column:1;grid-row:3}.home-bureau.field-page .studio-cover .hero-actions>.quest-call{justify-self:stretch}}
+   `;
    document.head.append(css);
   }
  }
+ function notifyClip(active){try{if(parent!==window)parent.dispatchEvent(new parent.CustomEvent('bureau-recording',{detail:active}));}catch{}}
+ function playClip(name,ended,failed){
+  const audio=new Audio('./audio/voix-'+name+'.mp3');
+  clip=audio;audio.preload='auto';notifyClip(true);
+  const finish=cb=>{if(clip!==audio)return;clip=null;notifyClip(false);cb()};
+  audio.onended=()=>finish(ended);audio.onerror=()=>finish(failed);
+  try{const req=audio.play();if(req)req.catch(()=>finish(failed));}catch{finish(failed);}
+ }
  function reset(cancel=true){
   clearTimeout(startTimer);startTimer=null;
+  if(clip){const audio=clip;clip=null;audio.pause();notifyClip(false);}
   const old=playing;playing=null;current=null;
   if(old){old.button.setAttribute('aria-pressed','false');old.text.textContent=old.label;}
   if(cancel && synth)try{synth.cancel()}catch{}
  }
  function listen(config){
   if(playing===config){reset();return;}
-  if(playing)reset();else if(synth?.speaking)reset();
+  if(playing||clip)reset();else if(synth?.speaking)reset();
   config.status.textContent='';
+  const track=(config.finalLine?'finale':tracks[page]?.[config.anchor]);
+  if(track&&(phone||!synth||!window.SpeechSynthesisUtterance)){
+   reset();playing=config;config.button.setAttribute('aria-pressed','true');config.text.textContent='Arrêter la lecture';
+   playClip(track,()=>reset(false),()=>{reset(false);config.status.textContent='L’enregistrement ne se lance pas. Réessaie ou lis le briefing.';});return;
+  }
   if(!synth||!window.SpeechSynthesisUtterance){config.status.textContent='Ce navigateur ne peut pas lire à voix haute. Le texte reste affiché.';return;}
   // iOS requires the first utterance directly in the trusted click.
   const v=voice();
@@ -118,7 +156,7 @@
  if(!options.length)return;
  sync();
  new MutationObserver(sync).observe(document.querySelector('main')??document.body,{childList:true,subtree:true});
- window.addEventListener('hashchange',()=>{if(playing)reset()});
- window.addEventListener('pagehide',()=>{if(playing)reset()});
+ window.addEventListener('hashchange',()=>{if(playing||clip)reset()});
+ window.addEventListener('pagehide',()=>{if(playing||clip)reset()});
  for(const name of ['#lessons','#controls','#quest'])document.querySelector(name)?.addEventListener('click',e=>{if(playing && e.target.closest('button:not(.narration-btn)'))reset()});
 })();

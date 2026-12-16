@@ -3,7 +3,7 @@
 #ambient-bar{display:flex;justify-content:center;align-items:center;min-height:42px;padding:2px 8px;box-sizing:border-box;background:#132826;border-top:1px solid #62563d}
 #ambient-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:36px;border:1px solid #937d53;border-radius:7px;background:transparent;color:#ffe7bd;padding:.25rem .65rem;font:700 .82rem/1.2 system-ui,sans-serif;cursor:pointer}
 #ambient-toggle:focus-visible{outline:2px solid #ffdb95;outline-offset:3px}#ambient-toggle svg{width:16px;height:16px;flex:none}</style></head>
-<body><noscript>Active JavaScript dans ton navigateur pour jouer.</noscript><iframe id="board" title="Le Bureau des cartes perdues" allow="microphone *"></iframe><div id="ambient-bar"><button type="button" id="ambient-toggle" aria-pressed="false" title="Lampe de veille · composition originale CC0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 17V6l12-3v11M8 17c0 3-6 4-6 1s6-4 6-1m12-3c0 3-6 4-6 1s6-4 6-1"/></svg><span>Musique douce</span></button></div><audio id="ambient" preload="none" loop></audio>
+<body><noscript>Active JavaScript dans ton navigateur pour jouer.</noscript><iframe id="board" title="Le Bureau des cartes perdues" allow="microphone *; autoplay 'self'"></iframe><div id="ambient-bar"><button type="button" id="ambient-toggle" aria-pressed="false" title="Lampe de veille · composition originale CC0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 17V6l12-3v11M8 17c0 3-6 4-6 1s6-4 6-1m12-3c0 3-6 4-6 1s6-4 6-1"/></svg><span>Musique douce</span></button></div><audio id="ambient" preload="none" loop></audio>
 
 <script>
 (()=>{
@@ -40,11 +40,13 @@ toggle.onclick=()=>{
  if(enabled&&!bed.paused){enabled=false;bridge.setItem(musicKey,'off');bed.pause();gain();label();}
  else{enabled=true;bridge.setItem(musicKey,'on');if(roomSilence()){pref.textContent='Musique douce au retour au Bureau';return;}engage();}
 };
+let recording=false;
+window.addEventListener('bureau-recording',event=>{recording=event.detail===true;clearTimeout(duckTimer);duck=recording;gain();});
 function gesture(ev){
  if(!ev.isTrusted||ev.type==='keydown'&&ev.key!=='Enter'&&ev.key!==' ')return;
  hadGesture=true;
  const say=ev.target.closest?.('button');
- if(say?.matches('.narration-btn')){duck=true;clearTimeout(duckTimer);duckTimer=setTimeout(()=>{duck=false;gain()},8500);}
+ if(say?.matches('.narration-btn')){if(!recording){duck=true;clearTimeout(duckTimer);duckTimer=setTimeout(()=>{duck=false;gain()},8500);}gain();return;}
  engage();
 }
 
@@ -73,7 +75,7 @@ function show(page,sub){
  if(page===shown){fragment=sub;scrollHash(sub);return;}
  shown=page;fragment=sub;engage();
  const request=++ticket;
- f.src='./'+(page==='index'?'bureau':page)+'.html?v=archives-7';
+ f.src='./'+(page==='index'?'bureau':page)+'.html?v=archives-8';
  f.onload=()=>{
   if(request!==ticket)return;
   const w=f.contentWindow,d=f.contentDocument;
