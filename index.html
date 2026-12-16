@@ -8,7 +8,7 @@
 <script>
 (()=>{
 const f=document.querySelector('#board');
-const pages=new Set('index quete physique clavier monde anglais chrono new-york piano formes phare musique'.split(' '));
+const pages=new Set('index quete physique clavier monde anglais chrono capitales piano formes phare musique carnet credits'.split(' '));
 const bridge={getItem:k=>{try{return localStorage.getItem(k)}catch{return null}},setItem:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 let shown='',fragment='',askedFocus=false,ticket=0;
 const bed=document.getElementById('ambient'),toggle=document.getElementById('ambient-toggle'),pref=toggle.querySelector('span');
@@ -50,7 +50,7 @@ function gesture(ev){
 
 const parse=()=>{
  const mark=decodeURIComponent(location.hash.slice(1));
- if(mark.startsWith('page/')){const page=mark.slice(5); if(pages.has(page))return [page,''];}
+ if(mark.startsWith('page/')){const page=mark.slice(5); if(page==='new-york')return ['capitales','']; if(pages.has(page))return [page,''];}
  if(mark.startsWith('dossier/'))return ['index',mark.slice(8)];
  return ['index',mark];
 };
@@ -73,7 +73,7 @@ function show(page,sub){
  if(page===shown){fragment=sub;scrollHash(sub);return;}
  shown=page;fragment=sub;engage();
  const request=++ticket;
- f.src='./'+(page==='index'?'bureau':page)+'.html?v=dossiers-1';
+ f.src='./'+(page==='index'?'bureau':page)+'.html?v=archives-2';
  f.onload=()=>{
   if(request!==ticket)return;
   const w=f.contentWindow,d=f.contentDocument;

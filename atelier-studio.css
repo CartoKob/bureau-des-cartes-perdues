@@ -1,0 +1,74 @@
+/* Le Bureau — Archives cartographiques · cinq ateliers. Couche additive. */
+body.studio-atelier{--studio-paper:#fff9ee;--studio-deck:#eee4cd;--studio-petrol:#173a40;--studio-wax:#9e4f3a;--studio-brass:#e5ba79;--studio-pine:#375c4d;--studio-rule:#c9b896;--studio-accent:#375c4d;--studio-soft:#e6ede1;--studio-shadow:0 3px 0 #cab68f48,0 13px 36px #45362312;background-color:var(--studio-deck);background-image:linear-gradient(125deg,#fff9ee6e,#eee4cd40),url("./art/relief-papier.svg");background-size:auto,620px auto;background-attachment:scroll;color:var(--studio-petrol);accent-color:var(--studio-accent)}
+body.studio-piano{--studio-accent:#6c5475;--studio-soft:#eee7ef}body.studio-formes{--studio-accent:#375c4d;--studio-soft:#e6eee2}body.studio-chrono{--studio-accent:#9e4f3a;--studio-soft:#f7e9df}body.studio-clavier{--studio-accent:#28596a;--studio-soft:#e4edf0}body.studio-musique{--studio-accent:#8f5c2e;--studio-soft:#f7edd6}
+body.studio-atelier *,body.studio-atelier *::before,body.studio-atelier *::after{box-sizing:border-box}
+body.studio-atelier h1,body.studio-atelier h2,body.studio-atelier h3{font-family:var(--heading,Fraunces,Georgia,serif);letter-spacing:-.028em}
+body.studio-atelier>header.field-header{border-bottom:1px solid #aa956a;background:radial-gradient(ellipse at 92% 70%,#2d5550 0,transparent 58%),var(--studio-petrol);color:#fff7e5;box-shadow:0 5px 16px #30362623}
+body.studio-atelier>header.field-header h1{color:#fff7e5;font-size:clamp(2rem,4.6vw,4.5rem);line-height:1.04}
+body.studio-atelier>header.field-header p:not(.eyebrow){color:#ebecda}
+body.studio-atelier>header.field-header :is(.eyebrow,.kicker){color:#e8c486}
+body.studio-atelier>main{width:min(calc(100% - 38px),1120px);margin-inline:auto;padding-top:clamp(17px,2.1vw,30px);padding-bottom:30px}
+body.studio-atelier .studio-ticket{display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;margin:0 0 11px;padding:4px 11px 4px 5px;border:1px solid #cbbb99;border-radius:4px 9px 5px 7px;background:#fff9e7;color:#314849;letter-spacing:.085em;text-transform:uppercase;font-size:.73rem;font-weight:850;box-shadow:0 2px 0 #c5b18c4f}
+body.studio-atelier .studio-ticket b{display:grid;place-items:center;min-width:31px;height:24px;padding:0 4px;border-radius:4px;background:var(--studio-accent);color:#fffaf0;letter-spacing:.005em;font-size:.73rem;font-variant-numeric:tabular-nums}
+body.studio-atelier main>.hero{background:var(--studio-paper);color:var(--studio-petrol);border:1px solid var(--studio-rule);border-left:4px solid var(--studio-accent);border-radius:11px 17px 11px 14px;box-shadow:var(--studio-shadow);padding:clamp(14px,2.2vw,27px);margin-bottom:clamp(13px,1.8vw,22px);min-height:0}
+body.studio-atelier main>.hero :is(h1,h2){color:var(--studio-petrol);font-size:clamp(2rem,4.6vw,4.15rem);line-height:1.08}
+body.studio-atelier main>.hero p{color:#345045}
+body.studio-atelier main>.hero :is(.eyebrow,.mark,.k){color:var(--studio-accent);background:var(--studio-soft);border-color:#bfae90;padding:.25rem .55rem;width:fit-content;border-radius:4px}
+body.studio-atelier main>.hero img{filter:saturate(.87) sepia(.06)}
+body.studio-atelier :is(.piano-area,.game,.lesson,.tracker,.card,.sheet,main>details){min-width:0;background:var(--studio-paper);color:var(--studio-petrol);border:1px solid var(--studio-rule);border-radius:13px 16px 12px 15px;box-shadow:var(--studio-shadow);padding:clamp(13px,2.2vw,23px)}
+body.studio-atelier :is(.piano-area,.game,.lesson,.sheet,.stage){border-top:3px solid var(--studio-accent)}
+body.studio-atelier :is(.tracker,.record){background:#fbf2df}
+body.studio-atelier :is(.question,.picture,.inputs,.game .prompt,.sheet .prompt){color:var(--studio-petrol)}
+body.studio-formes .picture{background:#fffcf2;border-color:#c5b790}
+body.studio-formes .inputs{background:#fbf6e8;border-color:#d1c09b;border-radius:9px}
+body.studio-atelier :is(.prompt,.hud,.data){background:var(--studio-soft);border-color:#bfbaa2}
+body.studio-atelier :is(.pill,.chip,.tag,.score,.clock){font-variant-numeric:tabular-nums}
+body.studio-atelier :is(.eyebrow,.kicker,.mark,.k){letter-spacing:.105em}
+body.studio-atelier :is(.lesson h2,.game h2,.sheet h2,.card h2){line-height:1.18}
+body.studio-atelier .feedback{line-height:1.45}
+body.studio-atelier :is(.action,.btn,.primary,.secondary,.main,.go,.options button){border-radius:8px;min-height:44px}
+body.studio-atelier :is(.primary,.main,.go,.action.gold){position:relative;background:var(--studio-petrol);color:#fff7e5;border:1px solid #224550;box-shadow:0 3px 0 #0f292d,0 5px 13px #122e3923;font-weight:850;text-decoration:none}
+body.studio-atelier :is(.primary,.main,.go,.action.gold):not(:disabled):hover{background:#2b5354}
+body.studio-atelier :is(.primary,.main,.go,.action.gold):not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #0f292d}
+body.studio-atelier :is(button,input,select,a):focus-visible{outline:2px solid #91452f;outline-offset:3px}
+body.studio-atelier input[type=range]{accent-color:var(--studio-accent)}
+body.studio-atelier :is(.secondary,.action:not(.primary):not(.gold),.btn.alt){background:#fffaf0;color:var(--studio-petrol);border-color:#b7a481}
+body.studio-piano nav.track{min-width:0;background:#f9f0db;border:1px solid var(--studio-rule);border-radius:10px 14px 12px 14px;padding:14px;box-shadow:var(--studio-shadow)}
+body.studio-piano .layout{gap:16px;grid-template-columns:clamp(172px,19vw,221px) minmax(0,1fr)}
+body.studio-piano nav.track button{background:#fff9ee;border:1px solid #dfcfad;color:#28474a}
+body.studio-piano nav.track button[aria-current]{background:var(--studio-accent);border-color:#503d55;color:#fff9ee}
+body.studio-piano nav.track button[aria-current] .ordinal{color:#553e5c;background:#f8e9c6}
+body.studio-piano .piano-area .keys{border-color:#213435;box-shadow:0 3px 0 #322b33}
+body.studio-chrono .equation,body.studio-clavier .prompt strong{color:var(--studio-petrol);font-variant-numeric:tabular-nums}
+body.studio-clavier .modes label:has(input:checked){background:var(--studio-soft);border-color:var(--studio-accent)}
+body.studio-musique .options button{background:#fffdf6;border-color:#bcae8c;color:var(--studio-petrol)}
+body.studio-musique .options button:is(.good,.correct,[aria-pressed=true]){background:#e2edde;border-color:#375c4d}
+body.studio-musique main>details{margin-top:14px}
+@media(max-width:720px){
+ body.studio-atelier>main{width:calc(100% - 22px);padding-top:13px}
+ body.studio-piano .layout{grid-template-columns:minmax(0,1fr);gap:10px}
+ body.studio-piano nav.track ol{display:flex;flex-flow:row wrap;overflow:visible}
+ body.studio-piano nav.track li{max-width:100%;flex-shrink:1}
+ body.studio-piano nav.track button{white-space:normal;min-height:38px}
+ body.studio-atelier main>.hero{border-left-width:3px}
+}
+@media(max-width:390px){
+ body.studio-atelier>main{width:calc(100% - 18px)}
+ body.studio-piano nav.track{padding:9px}
+ body.studio-piano nav.track button{font-size:.77rem;padding:5px 6px}
+ body.studio-piano .piano-area,body.studio-clavier .sheet{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.studio-atelier :is(.primary,.main,.go,.action.gold):not(:disabled):active{transform:none}
+}
+/* Release the old overlap rail: the archive tag remains fully visible. */
+body.studio-formes main>.tracker{margin-top:0}
+body.studio-atelier{background-image:linear-gradient(125deg,#fff9eec7,#eee4cdb0),url("./art/relief-papier.svg")}
+@media(max-width:720px){
+ body.studio-piano .intro .side-art,body.studio-formes .header-content .side-art{
+  position:absolute;right:0;bottom:9px;top:auto;width:min(34vw,118px);height:auto;max-height:85px;object-fit:contain;opacity:.82
+ }
+ body.studio-piano .intro,body.studio-formes .header-content{padding-right:min(37vw,130px);min-height:0}
+ body.studio-musique main>.hero{grid-template-columns:minmax(0,1fr) min(27vw,84px)}
+ body.studio-musique main>.hero img{max-width:100%;margin:0}
+}

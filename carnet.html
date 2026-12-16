@@ -1,0 +1,152 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fiche de mission · Le Bureau</title>
+<link rel="stylesheet" href="./polish.css?v=6"><style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#1d3a33;--soft:#51665a;--petrol:#183a33;--gold:#eabf77;--paper:#fffbef;--cream:#f2ecdd;--outline:#dbccad;--green:#31644c;--green-tint:#e7f0e2;--ochre:#906023;--ochre-tint:#fff0d0;--rust:#9c4a39}
+html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 68% 0%,#fbf2d9 0,transparent 58%),var(--cream);color:var(--ink);font:500 1rem/1.45 var(--text,system-ui)}
+button,a{font:inherit}button{cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid #536a45;outline-offset:3px}
+.top{background:#102e28;color:#fff4d8}.wrap{max-width:1260px;padding-inline:clamp(.65rem,3vw,1.7rem);margin-inline:auto}
+.top .wrap{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:.45rem}.top a{text-underline-offset:.2em;font-size:.87rem;font-weight:770}
+.print{padding:.37rem .67rem;background:transparent;color:inherit;border:1px solid #a48e62;border-radius:8px;font-size:.8rem;font-weight:760;min-height:38px}
+main.wrap{padding-block:clamp(.72rem,2.4vw,1.3rem)}
+.hero{display:grid;grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch;background:#183830;color:#fff2d6;border-radius:21px;overflow:hidden;border:1px solid #6b7155}
+.hero-copy{padding:clamp(1.05rem,3.8vw,2.4rem);display:grid;align-content:center;justify-items:start;gap:.47rem}
+.folio{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;color:#f0c484;font-weight:800;display:inline-flex;align-items:center;gap:.5rem}.folio::before{content:"";width:20px;height:1px;background:#d3b075}
+.hero h1{font-size:clamp(2.3rem,4.7vw,4.25rem);line-height:1.04;letter-spacing:-.043em;margin:0}.hero p{margin:0;color:#eadfc9;max-width:42ch;font-size:.91rem}
+.hero img{width:100%;height:100%;min-height:170px;max-height:249px;object-fit:cover;display:block}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:.9rem 0 1.18rem}
+.summary a{display:block;color:inherit;text-decoration:none}.summary a:hover strong{text-decoration:underline;text-underline-offset:.14em}.summary article{background:#fffaf0;border:1px solid var(--outline);border-radius:11px;padding:.62rem .73rem;min-width:0;position:relative}
+.summary strong{font:700 clamp(1.22rem,2.55vw,1.85rem)/1.07 var(--heading,Georgia);white-space:nowrap;display:block;margin-bottom:.16rem}.summary span{font-size:.76rem;font-weight:790;color:var(--soft)}
+.segment{display:flex;gap:3px;margin-top:.54rem}.segment i{height:5px;border-radius:2px;flex:1;background:#e2d9bf}.segment i.is-done{background:#3d7958}.segment i.is-started{background:#bd913d}
+.columns{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);align-items:stretch;gap:1rem}
+.sheet{min-width:0;background:var(--paper);border:1px solid var(--outline);border-radius:16px;padding:clamp(.7rem,1.75vw,1.18rem);box-shadow:0 6px 16px #30311d08}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;margin-bottom:.65rem}
+.sheet-head h2{color:var(--ink);font-size:clamp(1.27rem,2.5vw,1.95rem);line-height:1.08;margin:.16rem 0 0}
+.sheet-head a{font-size:.75rem;line-height:1.24;color:#476049;text-align:right;text-underline-offset:.18em;font-weight:800;padding-top:.29rem}
+.sticker-label{display:block;color:#885e36;font-size:.65rem;letter-spacing:.125em;text-transform:uppercase;font-weight:850}
+.checks{margin:0;padding:0;list-style:none;display:grid;gap:.47rem;min-width:0}
+.check{min-width:0;--row:#fffdf6;--row-border:#dfd3b6;--mark:#6e7d65;--pale:#f0ead8;--solid:#fbf6e8}
+.check[data-state="done"]{--row:var(--green-tint);--row-border:#a6c1aa;--mark:#2d654a;--pale:#d3e6d3;--solid:#e6f0e0}
+.check[data-state="started"]{--row:var(--ochre-tint);--row-border:#d8b672;--mark:#9b6b2b;--pale:#f4dfae;--solid:#ffefcf}
+.check-link{display:grid;min-width:0;align-items:center;gap:.57rem;padding:.38rem .55rem;min-height:48px;text-decoration:none;background:var(--row);border:1px solid var(--row-border);border-radius:9px;color:var(--ink);transition:border-color .15s,background .15s}
+.check-link:hover{border-color:var(--mark);background:var(--solid)}
+.detail{min-width:0}.detail b{font-size:.83rem;line-height:1.23;display:block;overflow-wrap:break-word}.sub{display:block;color:var(--soft);font-size:.71rem;line-height:1.17;margin-top:.17rem}
+.status{color:var(--mark);font-weight:770;white-space:normal;font-size:.68rem}
+.dossier-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.dossier-grid .check-link{height:100%;min-height:86px;grid-template-columns:42px minmax(0,1fr);grid-template-areas:"badge detail" "badge status";align-content:center;gap:.14rem .45rem;border-radius:10px}
+.dossier-grid .detail{grid-area:detail}.dossier-grid .status{grid-area:status}.dossier-grid .sub{display:none}
+.stamp-medal{grid-area:badge;width:42px;height:42px;position:relative;display:grid;place-items:center;isolation:isolate;color:var(--mark)}
+.stamp-medal svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stamp-medal i{font:730 .87rem/1 var(--heading,Georgia);font-style:normal;z-index:1}
+.stamp-medal .seal-status{width:15px;height:15px;position:absolute;right:-1px;bottom:-1px;inset:auto -1px -1px auto;background:var(--mark);color:#fff7e0;border-radius:50%;border:1px solid #fff9e6}
+.stamp-medal .seal-status svg{inset:1px;width:11px;height:11px}
+.legend{display:flex;gap:.4rem .8rem;flex-wrap:wrap;margin:.1rem 0 .58rem;color:var(--soft);font-size:.72rem}.legend span{display:inline-flex;align-items:center;gap:.24rem}.legend i{width:10px;height:10px;border-radius:50%;border:1px solid #9a9e85;display:inline-block;background:#fffcf0}.legend .complete{background:#31664a;border-color:#31664a}.legend .ongoing{background:#d5a45c;border-color:#ac7935}
+.power-panel{background:#f8f2e4}.powers .check-link{grid-template-columns:42px minmax(0,1fr) auto;min-height:48px;padding:.31rem .52rem}.powers .status{text-align:right}
+.object-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:var(--pale);color:var(--mark);border:1px solid var(--row-border)}.object-icon svg{width:25px;height:25px;display:block}
+.mini-mark{width:15px;height:15px;border-radius:4px;display:inline-grid;place-items:center;border:1px solid var(--row-border);color:var(--mark);vertical-align:-3px;margin-right:.19rem}.mini-mark svg{width:11px;height:11px}
+[data-state=done] .mini-mark{background:var(--mark);border-color:var(--mark);color:#fffae9}
+.route-panel,.bonus-panel{margin-top:1rem}.route-panel{background:#f9f2df}
+.route-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.42rem}
+.route-grid .check-link{display:grid;grid-template-columns:minmax(0,1fr);min-height:100px;height:100%;justify-items:center;text-align:center;align-content:center;gap:.26rem;position:relative;isolation:isolate}
+.route-grid .check-link:after{content:"";z-index:-1;position:absolute;width:60%;left:20%;top:33px;border-top:1px dashed var(--row-border)}
+.route-pin{background:var(--pale);border:1px solid var(--row-border);border-radius:50%;width:33px;height:33px;color:var(--mark);display:grid;place-items:center;font:700 .88rem/1 var(--heading,Georgia)}.route-pin svg{width:17px;height:17px}[data-state=done] .route-pin{color:#fff9e6;background:var(--mark)}
+.route-grid .detail b{font-size:.77rem}
+.bonus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bonus-grid .check-link{grid-template-columns:36px minmax(0,1fr) auto}
+@media(max-width:900px){.dossier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){.columns{grid-template-columns:minmax(0,1fr)}.dossier-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.route-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:515px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{height:111px;min-height:0;object-position:center 61%}.summary{gap:.32rem}.summary article{padding:.44rem .41rem}.summary span{font-size:.66rem}.dossier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dossier-grid .check-link{min-height:76px;grid-template-columns:34px minmax(0,1fr);gap:.12rem .34rem;padding:.35rem .36rem}.stamp-medal{width:33px;height:33px}.stamp-medal i{font-size:.74rem}.detail b{font-size:.76rem}.dossier-grid .status{font-size:.64rem}.route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bonus-grid{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4 portrait;margin:11mm}
+ html{scroll-behavior:auto}body{background:white;color:#203b33;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:8pt}
+ .top,.hero img,.sheet-head a,.legend{display:none!important}
+ main.wrap{margin:0;width:100%;max-width:none;padding:0}.hero{grid-template-columns:1fr;background:#fff9e8;color:#203b33;min-height:0}.hero-copy{padding:6pt}.hero p{color:#344a3c}.hero h1{font-size:20pt}.folio{color:#7d582e}
+ .summary{margin:5pt 0;gap:4pt}.summary article{padding:3pt 5pt}.columns{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:5pt}
+ .sheet{padding:5pt;break-inside:avoid}.sheet-head{margin-bottom:4pt}.sheet-head h2{font-size:13pt}.checks{gap:3pt}.dossier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .powers .check-link,.check-link,.dossier-grid .check-link,.route-grid .check-link{min-height:0;padding:2pt 3pt;gap:2pt}.detail b,.dossier-grid .detail b{font-size:7.45pt}.sub,.status{font-size:6.4pt}.dossier-grid .check-link{grid-template-columns:26px minmax(0,1fr)}.stamp-medal{width:24px;height:24px}.stamp-medal i{font-size:6.8pt}.stamp-medal .seal-status{width:11px;height:11px}.stamp-medal .seal-status svg{width:8px;height:8px}.powers .check-link{grid-template-columns:24px minmax(0,1fr) auto}.object-icon{width:22px;height:22px}.object-icon svg{width:16px;height:16px}.route-panel,.bonus-panel{margin-top:5pt}.route-pin{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.check-link{transition:none}}
+</style><link rel="stylesheet" href="./expedition.css?v=1"><link rel="stylesheet" href="./atelier-common.css?v=1"><link rel="stylesheet" href="./mission-design.css?v=archive-1"></head>
+<body class="field-page mission-archives archives-carnet"><header class="top field-header"><div class="wrap"><a class="field-return" href="./"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.1" fill="#ead2a1" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#9e7c4a" stroke-width=".76" stroke-dasharray="1 2"/><path d="m19.4 9.4-1.6 8.4-8.4 1.6 5-5z" fill="#a66445" stroke="currentColor" stroke-width="1.24" stroke-linejoin="round"/><circle cx="15.99" cy="16.01" r="1.1" fill="#fff5c9" stroke="currentColor" stroke-width=".72"/></svg><span>Retour au Bureau</span></a><button type="button" class="print" id="print">Imprimer la fiche</button></div></header>
+<main class="wrap">
+<section class="hero"><div class="hero-copy"><span class="folio">Carnet d’enquête</span><h1>Fiche de mission</h1><p>Tes sceaux, tes pouvoirs et le chemin qu’il te reste à parcourir.</p></div><img src="./art/atlas-open.webp" alt="" decoding="async"></section>
+<div class="summary" id="summary" aria-label="Progression"></div>
+<div class="columns">
+<section class="sheet" aria-labelledby="dossiers-title"><div class="sheet-head"><div><span class="sticker-label">Cachets du Bureau</span><h2 id="dossiers-title">Les douze sceaux</h2></div><a href="./">Voir les dossiers →</a></div><div class="legend" id="legend"></div><ol class="checks dossier-grid" id="dossiers"></ol></section>
+<section class="sheet power-panel" aria-labelledby="pouvoirs-title"><div class="sheet-head"><div><span class="sticker-label">Objets de terrain</span><h2 id="pouvoirs-title">Les sept pouvoirs</h2></div><a href="./#ateliers-competences">Voir les ateliers →</a></div><ul class="checks powers" id="pouvoirs"></ul></section>
+</div>
+<section class="sheet route-panel" aria-labelledby="quete-title"><div class="sheet-head"><div><span class="sticker-label">Piste principale</span><h2 id="quete-title">L’Atlas de minuit</h2></div><a href="./quete.html">Reprendre la quête →</a></div><ol class="checks route-grid" id="quete"></ol></section>
+</main>
+<script src="./pouvoirs.js?v=expedition-1"></script><script>
+ const D=[{"id": "calcul", "title": "Le coffre de l’inventrice"}, {"id": "geographie", "title": "L’atlas du messager"}, {"id": "anglais", "title": "L’enveloppe de Londres"}, {"id": "francais", "title": "Le journal aux pages volées"}, {"id": "histoire", "title": "La malle des dates perdues"}, {"id": "belvedere", "title": "Le belvédère sans nord"}, {"id": "jardin", "title": "Le jardin des courbes secrètes"}, {"id": "passerelle", "title": "Les traces de la passerelle"}, {"id": "halle", "title": "La halle à trois entrées"}, {"id": "observatoire", "title": "La veille à l’observatoire"}, {"id": "imprimerie", "title": "La presse aux reflets"}, {"id": "capitales", "title": "Le défi des capitales"}];
+ const $=id=>document.getElementById(id);
+ const raw=k=>{try{return localStorage.getItem(k)}catch{return null}};
+ const get=k=>{try{return JSON.parse(raw(k)||'null')}catch{return null}};
+ const icon=(state)=>{
+   const p={done:'<path d="m4 8.5 2.7 2.7L13 5"/>',started:'<path d="M4.6 8.5h7.8"/>',idle:''}[state];
+   return p?'<svg viewBox="0 0 17 17" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+p+'</g></svg>':'';
+ };
+ const elem=(tag,cls,t)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
+ const drawings={
+  physique:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 6 6M8 11a2.8 2.8 0 0 1 3-3"/>',
+  clavier:'<path d="M22 3c-7 0-12 3-14 8l-1 6 7-1c4-3 7-8 8-13ZM3 22 17 8m-7 10 5 1m1-8 5-1"/>',
+  monde:'<circle cx="12" cy="12" r="9"/><path d="m15 8-2 5-5 2 2-5 5-2Z" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+  anglais:'<path d="M6 11a6 6 0 1 1 12 0c0 3-2.7 3.9-4.1 5.5-1 1.05-.9 3.5-3.1 3.5-2 0-2.8-1.6-2.8-2.4m1-7.4a3 3 0 0 1 6 0c0 1.35-1.2 2-2.45 3m-2.5 2 .3.2"/>',
+  chrono:'<path d="M6 4h12M6 20h12M7 4v3c0 2.5 2 3.5 5 5-3 1.5-5 2.5-5 5v3m10-16v3c0 2.5-2 3.5-5 5 3 1.5 5 2.5 5 5v3m-7-2 2-2 2 2"/>',
+  piano:'<path d="M8 3v6a4 4 0 0 0 8 0V3m-4 10v8M9 21h6m-11-11 1.4 1.4m14.6-1.4-1.4 1.4"/>',
+  formes:'<path d="M4 4h16v16H4zm0 8h16m-8-8v16m0-16 8 8M4 20l8-8"/>',
+  escales:'<path d="m4 6 5-2 6 3 5-2v14l-5 2-6-3-5 2zM9 4v14m6-11v14"/>'
+ };
+ const emblem=(k)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(drawings[k]||drawings.escales)+'</svg>';
+ function medal(i,st){
+  const m=elem('span','stamp-medal');m.setAttribute('aria-hidden','true');
+  m.innerHTML='<svg viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="m26 2 5 3 6-.4 3.3 4.6 5.5 2 1.1 5.7 3 4.8-1.7 5.5 1.4 5.8-3.8 4.2-2 5.5-5.7 1.1-4.5 3.8-5.6-1-5.3 2-4.9-3-5.8-.2-3-4.7-5.3-2.5-.8-5.7L2 27.1l1.7-5.4-1.1-5.8 4.1-4 2.4-5.2 5.7-.7 4.7-3.7 5.7 1.4Z" fill="var(--pale)" stroke="currentColor" stroke-width="1.2"/><circle cx="26" cy="26" r="16.5" stroke="currentColor" stroke-width="1.05" stroke-dasharray="1 3"/><circle cx="26" cy="26" r="13.8" stroke="currentColor" opacity=".45"/></svg>';
+  m.append(elem('i','',String(i+1).padStart(2,'0')));
+  if(st!=='idle'){const badge=elem('b','seal-status');badge.innerHTML=icon(st);m.append(badge);}
+  return m;
+ }
+ const drawRows=(id,rows)=>{
+  const root=$(id);
+  root.replaceChildren(...rows.map(([t,h,st,detail,label,marker],index)=>{
+   const li=elem('li','check');li.dataset.state=st;
+   const a=elem('a','check-link');a.href=h;
+   const desc=elem('span','detail');desc.append(elem('b','',t));if(detail)desc.append(elem('small','sub',detail));
+   const b=elem('span','status',label||({done:'Terminé',started:'En cours',idle:'À faire'})[st]);
+   if(id==='dossiers'){a.append(medal(index,st),desc,b);}
+   else if(id==='quete'){
+    const pin=elem('span','route-pin');pin.setAttribute('aria-hidden','true');
+    if(st==='done')pin.innerHTML=icon(st);else pin.textContent=String(index+1);
+    a.append(pin,desc,b);
+   } else{
+    const object=elem('span',id==='pouvoirs'?'carnet-artifact':'object-icon');object.innerHTML=id==='pouvoirs'?BureauPowers.object(marker):emblem(marker||'escales');
+    const tick=elem('i','mini-mark');tick.setAttribute('aria-hidden','true');tick.innerHTML=icon(st);b.prepend(tick);
+    a.append(object,desc,b);
+   }
+   li.append(a);return li
+  }));
+ };
+ const clamp=(n,m)=>Math.min(m,Math.max(0,+n||0));
+ const stepState=(value,total)=>value>=total?'done':value>0?'started':'idle';
+ function render(){
+  const rawCases=get('bureau-cartes-cm2-v2')||{},nyPartial=clamp(get('bureau-dossier-capitales-v1'),20);
+  const dossier=D.map(({id,title},i)=>{
+   const n=id==='capitales'?(rawCases[id]===6?20:nyPartial):clamp(rawCases[id],6),last=id==='capitales'?20:6;
+   const mark=stepState(n,last),desc='Dossier '+String(i+1).padStart(2,'0');
+   const label=mark==='done'?'Sceau obtenu':n?(id==='capitales'?n+' / 20 questions':n+' / 5 indices'):'À faire';
+   return [title,id==='capitales'?'./capitales.html':'./#'+id,mark,desc,label]
+  });
+  const n=clamp(get('bureau-cartes-quete-minuit-v1'),5);
+  const quete=['Le mot du passeur','Le bon bateau','Le billet chiffonné','La carte du souterrain','L’ouverture de l’Atlas'].map((t,i)=>[t,'./quete.html',i<n?'done':i===n&&n>0?'started':'idle','',i<n?'Validé':i===n&&n>0?'En cours':'À faire']);
+  const powers=BureauPowers.status().map(w=>[w.power,'./'+w.id+'.html',w.earned?'done':'idle',w.title,w.earned?'Acquis':'À gagner',w.id]);
+  const summary=$('summary');summary.replaceChildren();
+  for(const [name,items,dest] of [['Sceaux obtenus',dossier,'dossiers-title'],['Étapes validées',quete,'quete-title'],['Pouvoirs acquis',powers,'pouvoirs-title']]){
+   const b=elem('article'),link=elem('a'),done=items.filter(x=>x[2]==='done').length;link.href='#'+dest;link.setAttribute('aria-label',name+' : '+done+' sur '+items.length+' ; aller à la liste');
+   link.append(elem('strong','',done+' / '+items.length),elem('span','',name));
+   const segments=elem('div','segment');segments.setAttribute('aria-hidden','true');
+   items.forEach(el=>segments.append(elem('i','is-'+el[2])));link.append(segments);b.append(link);summary.append(b);
+  }
+  drawRows('dossiers',dossier);drawRows('quete',quete);drawRows('pouvoirs',powers);
+ }
+ $('legend').innerHTML='<span><i class="complete" aria-hidden="true"></i> Terminé</span><span><i class="ongoing" aria-hidden="true"></i> En cours</span><span><i aria-hidden="true"></i> À faire</span>';
+ $('print').onclick=()=>window.print();
+ render();window.addEventListener('pageshow',render);window.addEventListener('storage',render);
+</script></body></html>

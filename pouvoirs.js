@@ -62,5 +62,5 @@ window.BureauPowers=(()=>{
   const draw=()=>{badge.classList.toggle('earned',earned(p));badge.querySelector('strong').textContent=earned(p)?'Pouvoir obtenu : '+p.power:'À gagner : '+p.power;badge.querySelector('.power-banner-copy > span').textContent=earned(p)?'Disponible devant la dernière serrure de l’Atlas.':p.goal;};
   draw();document.addEventListener('bureau-power-earned',draw);return draw;
  }
- return {shelf,cabinet,bindCabinet,paintAtelier,object:id=>{const p=all.find(p=>p.id===id);return p?mark(p):'';}};
+ return {shelf,cabinet,bindCabinet,paintAtelier,status:()=>all.map(p=>({id:p.id,title:p.title,power:p.power,earned:earned(p)})),object:id=>{const p=all.find(p=>p.id===id);return p?mark(p):'';}};
 })();

@@ -1,0 +1,64 @@
+/* Archives cartographiques · feuilles de terrain */
+body.terrain-studio{--terrain-paper:#fff9ee;--terrain-parchment:#eee4cd;--terrain-petrol:#173a40;--terrain-pine:#375c4d;--terrain-brass:#e5ba79;--terrain-wax:#9e4f3a;--terrain-rule:#c7b697;background:radial-gradient(ellipse at 63% 0,#fcf4e3,transparent 58rem),var(--terrain-parchment);color:#213b39;font-family:Manrope,system-ui,sans-serif}
+.terrain-studio :is(h1,h2,h3){font-family:Fraunces,Georgia,serif}
+.terrain-studio :is(header.field-header,header.top,header:first-child){background-color:var(--terrain-petrol);color:#fff9ee;border-bottom:1px solid #a48a61}
+.terrain-studio a:not(.field-return){color:#275647;text-decoration-thickness:.095em;text-underline-offset:.2em}
+.terrain-studio header a:not(.field-return){color:#fff5da}
+.terrain-studio :is(button,a,summary):focus-visible{outline:3px solid #923e29;outline-offset:3px}
+.terrain-studio header :is(button,a):focus-visible{outline-color:#ffdb90}
+.terrain-studio :is(.pane,.panel,.sheet,.passport,.answers,.map){border-color:var(--terrain-rule);box-shadow:none}
+.terrain-studio :is(.pane,.panel,.sheet,.passport){background:var(--terrain-paper);color:#213b39;border-radius:12px}
+.terrain-studio :is(.kicker,.eyebrow){letter-spacing:.135em}
+.terrain-studio :is(.hero,.brief){background:#173a40;color:#fff9ee;border-radius:14px;border:1px solid #77674a}
+.terrain-studio :is(.hero,.brief) :is(.kicker,.eyebrow){color:#f0ca8e}
+.terrain-studio :is(.hero,.brief) p{color:#f6ead1}
+.terrain-studio :is(.maps figcaption,.mapfoot){padding:.55rem .7rem;border-left:3px solid var(--terrain-brass);background:#f2ead8;color:#354b44}
+.terrain-studio .maps svg{display:block;width:100%;height:auto}
+.terrain-studio .maps svg text{stroke-width:2.6px}
+.terrain-studio .maps .controls{justify-content:flex-start}
+.terrain-studio .maps #zoom{margin-inline-start:auto}
+.terrain-studio #figure{min-width:0}
+.terrain-studio :is(.routes,.track) button[aria-pressed=true]{border-color:#375c4d;background:#e4ebdc}
+.terrain-studio :is(.routes,.trail){min-width:0}
+.terrain-studio button.primary{background:#375c4d;color:#fffaf0;border-color:#264c40}
+.terrain-studio .source a,.terrain-studio .sources a{overflow-wrap:anywhere}
+
+/* Carte du monde : marge d’atlas autour du dessin original */
+.terrain-monde header.field-header{background:linear-gradient(104deg,#173a40 44%,#254c4f)}
+.terrain-monde .header-content{position:relative;isolation:isolate;padding-block:clamp(1rem,3vw,2.1rem)}
+.terrain-monde .header-content::after{content:"";position:absolute;inset:0 1rem 0 auto;width:42%;background:url("./art/world.svg") center right/contain no-repeat;opacity:.38;z-index:-1;pointer-events:none}
+.terrain-monde .header-content h1{max-width:12ch;font-size:clamp(2rem,4.7vw,3.8rem);line-height:1}
+.terrain-monde .work{grid-template-columns:minmax(0,1.76fr) minmax(0,.82fr);gap:clamp(.65rem,2vw,1.4rem)}
+.terrain-monde .map{padding:.35rem;background:#fff9ee}
+.terrain-monde .map svg{width:100%;height:auto}
+.terrain-monde .map-bar{background:#fff9ee}
+.terrain-monde .work>.answers{background:#fff9ee}
+
+/* NYC et Savannah/DC : la carte prend un peu plus de place que le questionnaire */
+.terrain-new-york .row{grid-template-columns:minmax(0,.86fr) minmax(0,1.15fr)}
+.terrain-escales-usa .row{grid-template-columns:minmax(0,1.15fr) minmax(0,.86fr)}
+.terrain-new-york .hero .ny-cover{object-fit:cover;object-position:center 58%}
+.terrain-new-york .maps figure,.terrain-escales-usa .maps figure{background:#f5e9d2;padding:.38rem;border:1px solid #c5b28d;border-radius:9px}
+.terrain-new-york .row :is(aside,section),.terrain-escales-usa .row :is(aside,section){min-width:0}
+.terrain-new-york .routes .route[data-active=true]{border-color:#375c4d;background:#e5ecdf}
+
+/* Cours de terrain : sommaire de leçon et fiche de prononciation */
+.terrain-anglais .intro{padding-inline:clamp(.3rem,2vw,1.4rem);background:repeating-linear-gradient(161deg,transparent 0 19px,#e6be7c0a 19px 20px)}
+.terrain-anglais .intro h1{font-size:clamp(2rem,5vw,4.1rem);line-height:1}
+.terrain-anglais .track{border-top:3px solid var(--terrain-brass)}
+.terrain-anglais .spoken{border-left:4px solid var(--terrain-pine)}
+.terrain-anglais #options{min-width:0}
+
+/* Île du phare : conserver le ratio de la grille et du dessin */
+.terrain-phare .desk{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}
+.terrain-phare .map-panel #map{aspect-ratio:6/5}
+.terrain-phare .map-panel #map svg{width:100%;height:100%}
+.terrain-phare .map-panel .cap{background:#e8dfc7;color:#213b39;border-bottom:1px solid #ae9a72}
+.terrain-phare .brief svg{max-width:100%;height:auto}
+@media(max-width:820px){
+.terrain-monde .work,.terrain-new-york .row,.terrain-escales-usa .row,.terrain-phare .desk{grid-template-columns:minmax(0,1fr)}
+.terrain-new-york .row .maps{grid-row:1}
+.terrain-monde .header-content::after{opacity:.17;width:52%}
+}
+.terrain-phare .brief{background:linear-gradient(90deg,#173a40 44%,#173a40ba),url("./art/island.svg") right 13% center/auto 132% no-repeat,#173a40}
+@media(max-width:600px){.terrain-phare .brief{background:linear-gradient(90deg,#173a40 10%,#173a40da),url("./art/island.svg") right center/auto 100% no-repeat,#173a40}}
