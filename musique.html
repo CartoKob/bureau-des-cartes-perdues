@@ -1,30 +1,72 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>La salle des disques · Le Bureau</title><link rel="stylesheet" href="./polish.css?v=6"><style>
 *{box-sizing:border-box}body{margin:0;background:#f1ece0;color:#233c34}.wrap{max-width:970px;margin:auto;padding:1rem}header{background:#152c28;color:#fff4dc}header a{color:inherit;text-underline-offset:.2em}.hero{background:#243c37;color:#fff4db;display:grid;grid-template-columns:1fr minmax(0,32%);gap:.8rem;align-items:center;padding:clamp(1rem,3vw,2rem);border-radius:16px}.hero h1{font-size:clamp(2rem,4.7vw,3.8rem);margin:.3rem 0}.hero p{margin:0;max-width:47ch}.hero img{width:100%;border-radius:8px}.k{font-weight:770;letter-spacing:.11em;text-transform:uppercase;font-size:.74rem;color:#dbb67d}.game{margin-top:1rem;background:#fff9eb;padding:clamp(.85rem,3vw,1.4rem);border:1px solid #d6c6a5;border-radius:13px}.game h2{margin:.35rem 0 1rem;font-size:clamp(1.4rem,3vw,2rem)}.game p{margin:.58rem 0}.options{display:flex;flex-wrap:wrap;gap:.45rem}.game button{min-height:44px;background:#fff9ec;color:#294a3f;border:1px solid #759789;border-radius:8px;padding:.42rem .66rem;cursor:pointer;font-weight:770}.game button:hover,.game button[aria-pressed=true]{background:#e8e4ce}.game .go{background:#26473d;color:#fff8e6;border-color:#26473d}progress{width:100%;height:.55rem;accent-color:#4b745e}#feedback{min-height:1.55rem;font-weight:740}details{margin-top:1rem;line-height:1.55}summary{cursor:pointer;font-weight:800}.strip{display:flex;gap:.44rem;flex-wrap:wrap}a{color:#31564b}.game [hidden]{display:none}
 @media(max-width:540px){.hero{grid-template-columns:1fr}.hero img{width:min(100%,240px)}.options button{flex:1 1 11rem}}
-</style><link rel="stylesheet" href="./expedition.css?v=1"><link rel="stylesheet" href="./atelier-common.css?v=1"><link rel="stylesheet" href="./atelier-studio.css?v=1"></head>
-<body class="field-page studio-atelier studio-musique"><header class="field-header"><div class="wrap"><a class="field-return" href="./"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.1" fill="#ead2a1" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#9e7c4a" stroke-width=".76" stroke-dasharray="1 2"/><path d="m19.4 9.4-1.6 8.4-8.4 1.6 5-5z" fill="#a66445" stroke="currentColor" stroke-width="1.24" stroke-linejoin="round"/><circle cx="15.99" cy="16.01" r="1.1" fill="#fff5c9" stroke="currentColor" stroke-width=".72"/></svg><span>Retour au Bureau</span></a></div></header><main class="wrap"><div class="studio-ticket"><b>05</b> Enquête sonore</div><section class="hero"><div><div class="k">Entracte · Enquête musicale</div><h1>La salle des disques</h1><p>Le DJ a mélangé les pochettes. Retrouve les artistes et décrypte les titres.</p></div><img src="./art/piano.svg" alt="" decoding="async"></section><section class="game" aria-label="Quiz musical"><div aria-live="polite" id="status"></div><progress id="progress" max="8" value="0" aria-label="Questions réussies"></progress><h2 id="q" tabindex="-1"></h2><p id="prompt"></p><div class="options" id="answers"></div><p id="feedback" aria-live="polite"></p><div class="strip"><button type="button" id="hint">Un indice</button><button type="button" class="go" id="next" hidden>Question suivante</button><button type="button" id="again" hidden>Rejouer</button></div></section><details><summary>Défi d’écoute, à faire avec un adulte</summary><p>Mets un morceau dans l’app Musique, puis coupe le son. Quel mot ou quelle idée revient le plus ? Quel instrument ou quel bruit entends-tu en premier ? Note ton impression et compare-la avec celle d’un adulte. Il n’y a pas de réponse à taper ici.</p><p><a href="https://music.apple.com/us/song/1625326677" target="_blank" rel="noopener noreferrer">Ouvrir Dingue dans Apple Music</a></p></details></main>
+.sound-tools{display:flex;align-items:flex-start;gap:.7rem;flex-wrap:wrap;margin:.8rem 0 1rem}.sound-tools details{margin:0;max-width:100%}.sound-tools summary{padding:.52rem .6rem;color:#31564b}.sound-tools details p{padding:0 .6rem}.sound-credits{padding:0 .15rem}.options button{text-align:left}</style><link rel="stylesheet" href="./expedition.css?v=2"><link rel="stylesheet" href="./atelier-common.css?v=1"><link rel="stylesheet" href="./atelier-studio.css?v=1"></head>
+<body class="field-page studio-atelier studio-musique"><header class="field-header"><div class="wrap"><a class="field-return" href="./"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13.1" fill="#ead2a1" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#9e7c4a" stroke-width=".76" stroke-dasharray="1 2"/><path d="m19.4 9.4-1.6 8.4-8.4 1.6 5-5z" fill="#a66445" stroke="currentColor" stroke-width="1.24" stroke-linejoin="round"/><circle cx="15.99" cy="16.01" r="1.1" fill="#fff5c9" stroke="currentColor" stroke-width=".72"/></svg><span>Retour au Bureau</span></a></div></header><main class="wrap"><div class="studio-ticket"><b>05</b> Enquête sonore</div><section class="hero"><div><div class="k">Entracte · Enquête musicale</div><h1>La salle des disques</h1><p>Huit indices sonores t’attendent. Reconnais des mélodies, repère un rythme et découvre les secrets de quelques morceaux.</p></div><img src="./art/piano.svg" alt="" decoding="async"></section><section class="game" aria-label="Quiz musical"><div aria-live="polite" id="status"></div><progress id="progress" max="8" value="0" aria-label="Questions réussies"></progress><h2 id="q" tabindex="-1"></h2><p id="prompt"></p><div class="sound-tools"><button type="button" class="go" id="listen" aria-pressed="false">Écouter l’extrait</button><details id="transcript"><summary>Lire l’extrait sans le son</summary><p id="notation"></p></details></div><div class="options" id="answers"></div><p id="feedback" aria-live="polite"></p><div class="strip"><button type="button" id="hint">Un indice</button><button type="button" class="go" id="next" hidden>Question suivante</button><button type="button" id="again" hidden>Rejouer</button></div></section><details class="sound-credits"><summary>À propos des extraits</summary><p>Comptines traditionnelles et thèmes de Beethoven, rejoués note par note par le Bureau. Aucun enregistrement commercial ni compte musical n’est utilisé.</p></details></main>
 <script>
 const $=id=>document.getElementById(id);
+const tunes={
+ jacques:[[60,1],[62,1],[64,1],[60,1],[60,1],[62,1],[64,1],[60,1]],
+ lune:[[60,1],[60,1],[60,1],[62,1],[64,2],[62,2],[60,1],[64,1],[62,1],[62,1],[60,3]],
+ etoile:[[60,1],[60,1],[67,1],[67,1],[69,1],[69,1],[67,2],[65,1],[65,1],[64,1],[64,1],[62,1],[62,1],[60,2]],
+ joie:[[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2]],
+ cinquieme:[[67,.55],[67,.55],[67,.55],[63,3.8],[null,.8],[65,.55],[65,.55],[65,.55],[62,4.2]],
+ pont:[[60,1],[60,1],[60,1],[62,1],[64,1],[60,1],[62,1],[62,1],[62,1],[64,1],[65,1],[62,1]]
+};
 const items=[
- ['Un nom dans les étoiles','Qui interprète « Dingue » ?',['Soprano','Yamê','Sopico'],0,'Son album s’appelle Chasseur d’étoiles.','C’est Soprano. Un soprano est aussi le nom d’un registre de voix aigu.'],
- ['Le code de la cagoule','Quel groupe interprète « Fous ta cagoule » ?',['13 Organisé','Fatal Bazooka','Bigflo & Oli'],1,'Son nom finit par Bazooka.','C’est Fatal Bazooka. La cagoule est un vêtement qui couvre la tête et parfois une partie du visage.'],
- ['Le garage du DJ','Qui interprète « Bécane » dans sa session COLORS ?',['Sopico','Soprano','Yamê'],2,'Le nom commence par Y.','C’est Yamê. Le mot « bécane » peut désigner familièrement une moto ou un vélo.'],
- ['Le mot sous le néon','Le titre « Slide » peut vouloir dire quoi en anglais ?',['Sauter','Glisser','Siffler'],1,'Imagine un toboggan.','« To slide » signifie glisser. Le titre figure ici dans la version de Sopico.'],
- ['Une pochette mal rangée','Quel titre de cette sélection est crédité à Jul ?',['Poussette','Bécane','Dingue'],0,'Le mot désigne un objet qu’on pousse.','« Poussette » est un morceau de Jul.'],
- ['Deux noms au générique','Sur « HOT », qui figure avec Tim Dian ?',['Yamê','Soprano','ishoom'],2,'Le deuxième nom commence par i.','Tim Dian et ishoom sont crédités sur ce titre.'],
- ['Le titre en équipe','« Bande organisée » est ici crédité à quel collectif ?',['13 Organisé','Fatal Bazooka','TTC'],0,'Le nombre est celui des Bouches-du-Rhône.','« Bande organisée » est crédité à 13 Organisé sur la fiche du morceau.'],
- ['Le refrain invisible','Dans une chanson, comment s’appelle la partie qui revient le plus souvent ?',['Le refrain','Le titre','La pochette'],0,'On le reconnaît souvent après l’avoir entendu une première fois.','Le refrain est une partie qui revient au cours d’une chanson. Il n’y en a pas forcément dans toutes.']
+ ['jacques','Une comptine qui tourne','Quel air ouvre l’enquête ?',['Frère Jacques','Au clair de la lune','Sur le pont d’Avignon'],0,'Son titre contient un prénom.','C’est Frère Jacques. On peut le chanter en canon : un deuxième groupe démarre la même mélodie avec un peu de retard.','Do, ré, mi, do. La même phrase revient aussitôt.'],
+ ['lune','Un indice dans le ciel','Quel air entends-tu ?',['Frère Jacques','Au clair de la lune','L’Hymne à la joie'],1,'Le titre évoque un astre qu’on voit la nuit.','C’est Au clair de la lune. Trois notes identiques ouvrent la mélodie.','Do, do, do, ré, mi, ré.'],
+ ['etoile','Le grand saut','Dans « Ah ! vous dirai-je, maman », que font les notes après les deux premières, jouées à la même hauteur ?',['Elles descendent','Elles ne bougent pas','Elles montent d’un grand saut'],2,'Compare la deuxième et la troisième note.','Elles montent d’un grand saut : de do à sol. Cet écart de hauteur s’appelle une quinte.','Les deux premières notes sont des do. Les deux suivantes sont des sol, bien plus aigus.'],
+ ['pont','Un air pour danser','Dans quelle ville se trouve le pont de cette chanson ?',['Avignon','Lyon','Bordeaux'],0,'Son nom commence par A.','C’est Sur le pont d’Avignon. La chanson porte le nom de la ville.','Le titre commence par « Sur le pont d’A… ».'],
+ ['joie','Un message de joie','Qui a composé la symphonie dont vient cette mélodie ?',['Mozart','Beethoven','Vivaldi'],1,'C’est aussi le compositeur des quatre notes célèbres du prochain défi. Son nom commence par B.','Beethoven : tu viens d’écouter le thème de L’Hymne à la joie, dans sa 9ᵉ symphonie.','Il s’agit de L’Hymne à la joie, le thème du dernier mouvement de la 9ᵉ symphonie.'],
+ ['cinquieme','Quatre coups à la porte','Quel est le rythme du tout premier motif de la Cinquième de Beethoven ?',['Une longue puis trois courtes','Quatre longues','Trois courtes puis une longue'],2,'Tape le rythme du bout du doigt en écoutant.','Trois courtes, une longue. Essaie de faire deviner le morceau à quelqu’un en tapant seulement ce rythme.','Le motif commence par trois frappes rapprochées, puis la dernière note est tenue.'],
+ ['lune','La piste des notes jumelles','Combien de fois la première note est-elle jouée avant que la mélodie change de hauteur ?',['Deux fois','Trois fois','Quatre fois'],1,'Compte aussi la toute première note.','Trois fois : do, do, do, puis ré. C’est le début d’Au clair de la lune.','Les premières notes sont do, do, do, ré, mi.'],
+ ['jacques','La preuve par deux','Que fait la deuxième petite phrase, juste après la première ?',['Elle répète exactement la première','Elle joue deux fois plus vite','Elle inverse l’ordre des notes'],0,'Compare les deux groupes de quatre notes.','Do, ré, mi, do revient à l’identique. Tu as retrouvé les huit indices sonores !','Première phrase : do, ré, mi, do. Deuxième phrase : do, ré, mi, do.']
 ];
-let i=0,good=false;
-try{i=Math.min(items.length,Math.max(0,+localStorage.getItem('bureau-radio-v1')||0))}catch{}
-const save=()=>{try{localStorage.setItem('bureau-radio-v1',i)}catch{}};
+const key='bureau-ecoute-archives-v1';
+let i=0,good=false,ctx,timer,nodes=[],turn=0;
+try{i=Math.min(items.length,Math.max(0,parseInt(localStorage.getItem(key),10)||0))}catch{}
+const save=()=>{try{localStorage.setItem(key,i)}catch{}};
+function stop(){
+ turn++; clearTimeout(timer);
+ for(const osc of nodes){try{osc.stop()}catch{}}
+ nodes=[];$('listen').textContent='Écouter l’extrait';$('listen').setAttribute('aria-pressed','false');
+}
+async function listen(){
+ if($('listen').getAttribute('aria-pressed')==='true'){stop();return;}
+ const ticket=++turn;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)throw Error();
+  ctx??=new Audio();await ctx.resume();
+  if(ticket!==turn||i>=items.length)return;
+  let t=ctx.currentTime+.05;
+  for(const [pitch,beats] of tunes[items[i][0]]){
+   const dur=beats*.28;
+   if(pitch!==null){
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type='sine';osc.frequency.value=440*2**((pitch-69)/12);
+    gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.24,t+.019);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.055,dur*.88));
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+dur);nodes.push(osc);
+   }
+   t+=dur;
+  }
+  $('listen').textContent='Arrêter l’extrait';$('listen').setAttribute('aria-pressed','true');
+  timer=setTimeout(()=>{if(ticket===turn)stop()},Math.ceil((t-ctx.currentTime)*1000)+20);
+ }catch{if(ticket===turn){stop();$('feedback').textContent='Son indisponible ici. Tu peux lire l’extrait à la place.';}}
+}
 function show(focus=false){
- $('progress').value=i;$('feedback').textContent='';$('answers').replaceChildren();$('next').hidden=true;$('again').hidden=i!==items.length;$('hint').hidden=i===items.length;good=false;
- $('status').textContent=i===items.length?'Quiz terminé':(i+1)+' / '+items.length;
- if(i===items.length){$('q').textContent='Pochettes retrouvées !';$('prompt').textContent='La salle des disques est en ordre.';if(focus)$('q').focus();return;}
- const x=items[i];$('q').textContent=x[0];$('prompt').textContent=x[1];x[2].forEach((a,j)=>{const b=document.createElement('button');b.type='button';b.textContent=a;b.setAttribute('aria-pressed','false');
- b.onclick=()=>{if(good)return;[...$('answers').children].forEach(y=>y.setAttribute('aria-pressed',String(y===b)));if(j!==x[3]){$('feedback').textContent='Pas celui-là. Tu peux refaire un essai.';return;}good=true;$('feedback').textContent=x[5];$('progress').value=i+1;$('next').textContent=i+1===items.length?'Terminer':'Question suivante';$('next').hidden=false;$('hint').hidden=true};$('answers').append(b);});
+ stop(); const done=i===items.length;
+ $('progress').value=i;$('feedback').textContent='';$('answers').replaceChildren();$('next').hidden=true;$('again').hidden=!done;$('hint').hidden=done;$('listen').hidden=done;$('transcript').hidden=done;$('transcript').open=false;good=false;
+ $('status').textContent=done?'8 indices sur 8':('Indice '+(i+1)+' sur '+items.length);
+ if(done){$('q').textContent='Dossier sonore résolu !';$('prompt').textContent='Tu as retrouvé les mélodies et déchiffré leurs rythmes.';if(focus)$('q').focus();return;}
+ const x=items[i];$('q').textContent=x[1];$('prompt').textContent=x[2];$('notation').textContent=x[7];
+ x[3].forEach((a,j)=>{const b=document.createElement('button');b.type='button';b.textContent=a;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{if(good)return;[...$('answers').children].forEach(y=>y.setAttribute('aria-pressed',String(y===b)));if(j!==x[4]){$('feedback').textContent='Pas celui-là. Tu peux réécouter et réessayer.';return;}good=true;$('feedback').textContent=x[6];$('progress').value=i+1;$('next').textContent=i+1===items.length?'Terminer':'Indice suivant';$('next').hidden=false;$('hint').hidden=true};$('answers').append(b);});
  if(focus)$('q').focus();
 }
-$('hint').onclick=()=>{$('feedback').textContent=items[i][4]};$('next').onclick=()=>{if(!good)return;i++;save();show(true)};$('again').onclick=()=>{i=0;save();show(true)};show();
+$('listen').onclick=listen;$('hint').onclick=()=>{$('feedback').textContent=items[i][5]};$('next').onclick=()=>{if(good){i++;save();show(true)}};$('again').onclick=()=>{i=0;save();show(true)};
+window.addEventListener('pagehide',stop);
+show();
 </script></body></html>
