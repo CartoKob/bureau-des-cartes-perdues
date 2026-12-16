@@ -1,10 +1,12 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex"><title>Le Bureau des cartes perdues</title>
 <style>
 :root{--ink:#172e31;--green:#153c3a;--blue:#245968;--paper:#f7f3e7;--wash:#fffdf6;--gold:#ffce72;--muted:#495f59;--line:#cbd5c7;--shadow:0 12px 30px #1a3e3918;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#e6ebe2;color:var(--ink);font:1rem/1.53 system-ui,sans-serif}button,input,a,summary{font:inherit}button,summary{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #006ab6;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.04;font-family:Georgia,serif}h1{font-size:clamp(2.42rem,5.3vw,4.7rem);letter-spacing:-.046em;overflow-wrap:anywhere}h2{font-size:clamp(1.7rem,2.7vw,2.65rem)}h3{font-size:1.28rem}.mast{background:var(--green);color:white}.mast>div,.wrap{max-width:1230px;margin:auto;padding:.75rem clamp(.85rem,3vw,2rem)}.mast>div{display:flex;justify-content:space-between;align-items:center;gap:.45rem}.brand{display:flex;align-items:center;gap:.55rem;color:inherit;text-decoration:none;font-weight:840}.stamp{display:grid;place-items:center;width:34px;height:34px;background:var(--gold);color:var(--ink);border-radius:50%;font-size:1.5rem;flex:none}.mast button{background:transparent;color:white;border:1px solid #adc5b5;border-radius:9px;padding:.44rem .64rem}.wrap{padding-top:1.2rem;padding-bottom:1.5rem}.hero{background:linear-gradient(112deg,#183d3b,#245968 66%,#366558);color:white;border-radius:24px;padding:clamp(1.25rem,3.8vw,3rem);display:grid;grid-template-columns:1fr minmax(160px,35%);gap:1.2rem;align-items:center;box-shadow:var(--shadow);overflow:hidden}.hero p{margin-top:.7rem;max-width:56ch}.hero .eyebrow{color:var(--gold)}.eyebrow{display:block;color:#734416;font-weight:850;font-size:.81rem;letter-spacing:.11em;text-transform:uppercase;margin-bottom:.62rem}.hero svg{display:block;width:100%;max-height:228px}.progress{margin:.85rem 0 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap;font-weight:750}.chip{background:#dce9d9;border:1px solid #b9d1bd;border-radius:999px;padding:.22rem .65rem;font-size:.9rem;font-weight:750}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}.card,.panel{background:var(--wash);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);min-width:0}.card{display:flex;flex-direction:column;overflow:hidden}.card:nth-child(4),.card:nth-child(5){grid-column:auto}.art{height:104px;background:var(--tint);display:grid;place-items:center;overflow:hidden;position:relative}.art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 13px,#fff4 13px 15px);opacity:.5}.art svg{position:relative;width:140px;height:90px}.cardbody{padding:.95rem;display:flex;gap:.65rem;flex-direction:column;height:100%}.cardbody .eyebrow{margin:0;color:var(--tone)}.cardbody p{color:var(--muted);font-size:.955rem;flex:1}.primary,.alt,.option{display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:44px;padding:.43rem .8rem;border-radius:9px;font-weight:800;text-decoration:none}.primary{background:var(--green);border:1px solid var(--green);color:white}.primary:hover{background:#2b5b51}.alt,.option{border:1px solid #789188;background:#fffdf6;color:var(--ink)}.alt:hover,.option:hover{background:#e2eee3}.card .primary{align-self:flex-start}.extras{margin-top:1rem;padding:.85rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.muted{color:var(--muted);font-size:.91rem}.crumb{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}.crumb a{color:var(--green);font-weight:770}.work{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.82fr);gap:1rem;align-items:start}.casehead{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.65rem;background:var(--tint);border-radius:16px 16px 0 0;padding:1rem 1.25rem}.casehead .eyebrow{color:var(--tone);margin-bottom:.35rem}.casehead svg{width:93px;height:66px}.in,.side{padding:clamp(1rem,2.8vw,1.4rem)}.in h3{font-size:1.55rem}.in p{margin-top:.68rem}.scene{border-left:4px solid #996f3e;border-radius:0 10px 10px 0;background:#f3e8c8;padding:.64rem .8rem}.prompt{font-weight:740}.options,.actions,.slots,.lineup{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}.option[aria-pressed=true]{background:#ffdf91;border-color:#805817}.option:disabled{opacity:.52}.stack{display:grid;gap:.5rem}.slot{min-width:38px;text-align:center;background:#e9ece0;color:#415b53;border-radius:8px;font-size:1rem;font-weight:800;padding:.26rem .46rem}.slot.on{background:#ffdc91;color:#422c16}.side .slots{margin-bottom:.8rem}.side p{margin:.6rem 0}.side ol{padding-left:1.3rem;margin-bottom:0}.side li{margin:.26rem 0}.side li.on{font-weight:850}.entry label{display:grid;gap:.25rem;font-weight:750;width:min(100%,360px)}input{width:100%;min-height:44px;padding:.55rem;border:1px solid #738e82;border-radius:8px;color:var(--ink);background:white}.feedback{color:#8e3524;font-weight:700;min-height:1.45rem}.feedback.good{color:#175b40}.hint{background:#fff0c8;padding:.6rem .8rem;border-radius:8px}.mapbox{position:relative;margin:.75rem 0;width:min(100%,470px);aspect-ratio:470/304;background:#b7dadd;border-radius:13px;border:1px solid #7fa8a7;overflow:hidden}.mapbox svg{position:absolute;width:100%;height:100%}.mapbox button{position:absolute;translate:-50% -50%;border:1px solid #45665d;background:#fff9df;padding:.16rem .32rem;border-radius:6px;min-height:30px;font-weight:800;font-size:clamp(.65rem,2.5vw,.9rem)}.mapbox button[aria-pressed=true]{background:#ffc962;outline:2px solid #6c461e}.lab{margin-top:.9rem}.lab summary{font-weight:850}.lab p{margin-top:.6rem}.split{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.75rem;text-align:center}.detector{border:1px solid var(--line);border-radius:10px;padding:.45rem;background:#e6f0dc}.detector:nth-child(2){background:#e2ecf6}.detector b{display:block;font-size:1.5rem}.detector.hit{outline:3px solid #c57016;outline-offset:-3px}.case-links{display:grid;gap:.6rem;margin-top:1rem}.case-links a{justify-self:start}.foot{padding:.85rem 0;color:var(--muted);font-size:.87rem}.foot a{color:var(--green)}dialog{width:min(92vw,460px);color:var(--ink);box-shadow:0 22px 65px #0e292c88;border:1px solid #9cad9d;border-radius:20px;padding:1.35rem;background:var(--wash)}dialog::backdrop{background:#173537a3;backdrop-filter:blur(3px)}dialog p{margin:.65rem 0}dialog label{font-weight:800;display:grid;gap:.32rem}button:disabled{cursor:default}[hidden]{display:none!important}.statusline{margin-top:.75rem}.finish .casehead{background:#e0eebf}.lineup{min-height:48px;background:#e9efe1;border-radius:9px;padding:.48rem}.lineup:empty:after{content:"Ton ordre apparaîtra ici.";color:var(--muted)}@media(max-width:850px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.work{grid-template-columns:minmax(0,1fr) minmax(0,.56fr)}}@media(max-width:650px){.work{display:flex;flex-direction:column;gap:.75rem}.work>*{width:100%}.hero{grid-template-columns:1fr minmax(86px,26%);gap:.5rem}.casehead svg{width:69px}.casehead{padding:.85rem 1rem}}@media(max-width:420px){.hero{grid-template-columns:1fr}.hero svg{display:none}.mast>div{padding-inline:.65rem}.brand{font-size:.85rem}.mast button{font-size:.84rem}.cardbody{padding:.73rem}.art{height:80px}.art svg{height:74px}.cardbody .primary{align-self:stretch}.progress{font-size:.9rem}.board{gap:.55rem}}
+ 
+.stamp svg{display:block;flex:none}.mast button{white-space:nowrap}.entry.actions{align-items:flex-end}.entry.actions button{min-height:44px;margin:0}.entry.actions label{flex:1 1 11rem;min-width:0}.hero .quest-call{background:#ffce72;color:#182f31;border-color:#ffce72;align-self:start;margin-top:1rem}.difficulty{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;font-weight:750}.difficulty input{width:128px;min-height:32px;padding:0;accent-color:#245968}.levelkey{font-size:.86rem;color:#495f59}.leveltag{display:inline-block;background:#e8e4f4;color:#46245f;font-size:.85rem;font-weight:800;border-radius:20px;padding:.2rem .55rem;margin:.5rem 0 0}.cardbody .eyebrow{white-space:normal}.avatars{display:flex;flex-wrap:wrap;gap:.38rem;margin:.4rem 0 .75rem}.avatars button{font-size:1.55rem;border:1px solid #789188;border-radius:10px;background:#fffdf6;width:45px;height:44px;cursor:pointer}.avatars button[aria-pressed=true]{background:#ffdf91;border-color:#785629}.avatar{display:inline-grid;place-items:center;min-width:34px;min-height:34px;background:#ffe6a9;border-radius:99px;color:#153c3a}.avatar:empty{display:none}.mast-tools{display:flex;gap:.4rem;align-items:center}.profile-local{margin-top:.7rem}.profile-local input[type=file]{padding:.4rem}.profile-local p{font-size:.92rem}.toolshelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1rem}.toolshelf a{justify-self:start}.toolshelf p{margin:.5rem 0}.seal-fragment{display:inline-block;color:#583717;background:#ffdea0;border-radius:7px;padding:.1rem .4rem;font-weight:850}dialog{max-height:90dvh;overflow:auto}@media(max-width:680px){.toolshelf{grid-template-columns:1fr}.difficulty input{width:112px}}@media(max-width:390px){.mast button{white-space:normal}}
 </style></head>
-<body><header class="mast"><div><a class="brand" href="#" aria-label="Accueil du Bureau"><span class="stamp" aria-hidden="true">⌖</span> Le Bureau des cartes perdues</a><button type="button" id="profile">Nom d’agent</button></div></header>
+<body><header class="mast"><div><a class="brand" href="#" aria-label="Accueil du Bureau"><span class="stamp" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 16h24M16 4v24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Le Bureau des cartes perdues</a><div class="mast-tools"><span id="avatar-badge" class="avatar" aria-hidden="true"></span><button type="button" id="profile">Nom et avatar</button></div></div></header>
 <main class="wrap" id="app"></main>
-<dialog id="welcome" aria-labelledby="welcome-title"><form id="profile-form"><span class="eyebrow">Le Bureau des cartes perdues</span><h2 id="welcome-title">Bienvenue, agent !</h2><p>Quel nom veux-tu sur ton carnet d’enquête ? Un prénom ou un pseudo suffit.</p><label for="agent">Ton nom d’agent</label><input id="agent" maxlength="24" autocomplete="off" placeholder="Par exemple : Boussole" autofocus><div class="actions"><button class="primary" type="submit">Entrer au Bureau</button><button class="alt" type="button" id="anon">Jouer sans nom</button></div><p class="muted">Ton nom et ta progression restent dans ce navigateur.</p></form></dialog>
+<dialog id="welcome" aria-labelledby="welcome-title"><form id="profile-form"><span class="eyebrow">Le Bureau des cartes perdues</span><h2 id="welcome-title">Bienvenue, agent !</h2><p>Quel nom veux-tu sur ton carnet d’enquête ? Un prénom ou un pseudo suffit.</p><label for="agent">Ton nom d’agent</label><input id="agent" maxlength="24" autocomplete="off" placeholder="Par exemple : Boussole" autofocus><strong>Choisis ton avatar</strong><div id="avatars" class="avatars" aria-label="Choisir un avatar"></div><div class="actions"><button class="primary" type="submit">Entrer au Bureau</button><button class="alt" type="button" id="anon">Jouer sans nom</button></div><p class="muted">Ton nom et ta progression restent dans ce navigateur.</p></form><details class="profile-local"><summary>Option famille · ajouter un message privé</summary><p>Un adulte peut importer une carte de bienvenue. Elle reste sur cet appareil, et le message n’apparaît que pour les prénoms indiqués dans la carte.</p><label for="local-file">Carte privée (.json)</label><input id="local-file" type="file" accept=".json,application/json"><div class="actions"><button type="button" id="erase-card" class="alt">Retirer la carte privée</button></div><p id="file-result" class="muted" aria-live="polite"></p></details></dialog><dialog id="greet" aria-labelledby="greet-title"><h2 id="greet-title">Message du Bureau</h2><p id="greet-text"></p><div class="actions"><button type="button" class="primary" id="voice">Écouter</button><button type="button" class="alt" id="greet-close">Continuer</button></div><p id="voice-note" class="muted" aria-live="polite"></p></dialog>
 <script>
 'use strict';
 const q=(type,title,scene,ask,answer,digit,hints,why,choices=null)=>({type,title,scene,ask,answer,digit,hints,why,choices});
@@ -45,11 +47,142 @@ q('choice','Un bulletin de vote','En 1944, une ordonnance reconnaît aux França
 q('order','La frise de la malle','Fiches : lois scolaires (1881–1882) ; armistice (1918) ; premier vote des Françaises (1945) ; signature des traités de Rome (1957).','Classe du plus ancien au plus récent.',['Lois scolaires','Armistice de 1918','Premier vote des Françaises','Traités de Rome'],'6',['Commence par le seul événement du XIXᵉ siècle.','Puis suis 1918, 1945 et 1957.'],'1881–1882, 1918, 1945, 1957 : les traités de Rome sont un jalon de la construction européenne.',['Traités de Rome','Premier vote des Françaises','Lois scolaires','Armistice de 1918'])
 ]}
 ];
+/* Dossiers mixtes du Cartographe, à insérer après la déclaration de dossiers. */
+{
+const Q=(level,...args)=>Object.assign(q(...args),{level});
+const cell=24;
+const grid=(width,height,points,desc)=>{
+ const w=width*cell,h=height*cell, path=points.map(([x,y])=>[x*cell+8,y*cell+8].join(',')).join(' ');
+ let lines='';
+ for(let x=0;x<=width;x++) lines+='<path d="M'+(x*cell+8)+' 8V'+(h+8)+'"/>';
+ for(let y=0;y<=height;y++) lines+='<path d="M8 '+(y*cell+8)+'H'+(w+8)+'"/>';
+ return '<svg viewBox="0 0 '+(w+16)+' '+(h+16)+'" role="img" aria-label="'+desc+'" style="display:block;width:min(100%,260px);margin:.6em 0"><polygon points="'+path+'" fill="#ffce72"/><g stroke="#748981" fill="none" stroke-width=".8">'+lines+'</g><polygon points="'+path+'" fill="none" stroke="#174643" stroke-width="2.8"/></svg>';
+};
+const disc=(parts,filled)=>{
+ const arc=(i)=>[50+40*Math.cos(-Math.PI/2+2*Math.PI*i/parts),50+40*Math.sin(-Math.PI/2+2*Math.PI*i/parts)].map(x=>x.toFixed(2)).join(' ');
+ let svg='';
+ for(let i=0;i<parts;i++)svg+='<path d="M50 50L'+arc(i)+'A40 40 0 0 1 '+arc(i+1)+'Z" fill="'+(i<filled?'#f4b64f':'#fffdf6')+'" stroke="#174643" stroke-width="2"/>';
+ return '<svg viewBox="0 0 100 100" role="img" aria-label="Disque en '+parts+' parts égales, dont '+filled+' colorées" style="display:block;width:min(100%,148px);margin:.6em 0">'+svg+'</svg>';
+};
+const rect=grid(5,3,[[0,0],[5,0],[5,3],[0,3]],'Rectangle de 5 cases sur 3');
+const shapeL=grid(6,5,[[0,0],[6,0],[6,2],[3,2],[3,5],[0,5]],'Un rectangle de 6 cases sur 2 prolongé en bas par un carré de 3 cases sur 3');
+const triangle=grid(6,4,[[0,4],[6,4],[0,0]],'Un triangle rectangle, base 6 et hauteur 4');
+const trap=grid(8,3,[[2,0],[6,0],[8,3],[0,3]],'Un trapèze de hauteur 3, avec bases 4 et 8');
+const terrace=grid(7,4,[[0,0],[7,0],[7,4],[4,4],[4,2],[0,2]],'Un rectangle de 7 cases sur 4 auquel il manque un rectangle de 4 cases sur 2 en bas à gauche');
+
+dossiers.push(
+{id:'belvedere',mat:'Dossier 06',title:'Le belvédère sans nord',relic:'BOUSSOLE',icon:'geo',tint:'#dcebe1',tone:'#185247',intro:'La première page de l’atlas permet de s’orienter. La Cartographe l’a rangée dans une boîte, au belvédère. Suis son carnet.',recap:'La page d’orientation est retrouvée. La boussole indique où reprendre l’enquête.',steps:[
+Q(2,'choice','Le carnet de Noé','Noé pose la boîte sous le banc. En revenant, il voit le bois trempé, mais la boîte est sèche. « Heureusement qu’elle était là », écrit-il.','Pourquoi la boîte est-elle probablement restée sèche ?','Le banc l’a abritée','5',['Elle était sous le banc.','Pense à ce qui a reçu la pluie à sa place.'],'Le texte ne le dit pas directement : le bois mouillé et la boîte sous le banc permettent de le déduire.',['Le banc l’a abritée','Noé l’a laissée au soleil','Elle se trouvait dans sa poche']),
+Q(1,'number','Les repères du chemin','Il y a 4 poteaux. La Cartographe a accroché 6 rubans à chacun.','Combien a-t-elle accroché de rubans ?','24','8',['Compte 4 groupes de 6.','Calcule 4 × 6.'],'6 + 6 + 6 + 6 = 24.'),
+Q(2,'choice','Le cadran tourné','Un disque peint indique la zone déjà relevée.'+disc(4,3),'Quelle fraction du disque est colorée ?','3/4','1',['Compte toutes les parts égales.','Compte les parts colorées pour trouver le numérateur.'],'3 des 4 parts égales sont colorées.',['1/4','3/4','4/3']),
+Q(2,'choice','La photo d’école','Une pochette contient deux étiquettes : « cahier d’école, 1883 » et « billet en euros, 2002 ». Sur la boîte : « Garder le plus ancien ».','Quel document faut-il garder ?','Le cahier d’école','6',['Regarde les deux années.','1883 vient avant 2002.'],'1883 est au XIXᵉ siècle, bien avant 2002.',['Le cahier d’école','Le billet en euros','Les deux ont le même âge']),
+Q(2,'number','La terrasse quadrillée','Chaque carreau vaut 1 m². La boîte a le même symbole que ce rectangle.'+rect,'Quelle est l’aire du rectangle, en m² ?','15','3',['Compte les carreaux du rectangle.','Il y a 3 rangées de 5.'],'5 × 3 = 15 m². Le bord seul ne donne pas l’aire.')
+]},
+{id:'jardin',mat:'Dossier 07',title:'Le jardin des courbes secrètes',relic:'ROSE',icon:'fr',tint:'#f8dfda',tone:'#863842',intro:'La deuxième page montre le plan des jardins. Une jardinière l’a protégée et laissé cinq indices entre la serre et les plantations.',recap:'Le plan des jardins reprend sa place. Une rose séchée marque la page.',steps:[
+Q(2,'choice','Un mot dans la serre','« Le vent couchait les jeunes plants. Nina a emporté tous les pots dans la serre avant de fermer les volets. »','Pour quelle raison Nina a-t-elle probablement déplacé les pots ?','Pour protéger les plants du vent','3',['Relis la première phrase.','Une serre est fermée : que bloque-t-elle ?'],'Le vent couchait les plants ; Nina les met à l’abri.',['Pour protéger les plants du vent','Pour remplacer les pots','Pour arroser la route']),
+Q(2,'number','Sachets de graines','Sept sachets contiennent chacun huit graines prêtes à planter.','Combien cela fait-il de graines ?','56','4',['Il faut multiplier le nombre de sachets par leur contenu.','7 × 8.'],'7 × 8 = 56.'),
+Q(2,'choice','Les six secteurs','La jardinière colorie les deux secteurs réservés aux tulipes.'+disc(6,2),'Quelle fraction correspond aux tulipes ?','2/6','2',['Il y a six parts égales en tout.','Deux sont colorées.'],'2/6 est l’écriture qui indique directement 2 parts sur 6.',['1/6','6/2','2/6']),
+Q(3,'number','L’allée en L','Le dessin coloré est une allée. Chaque carreau représente 1 m².'+shapeL,'Quelle est l’aire de toute l’allée, en m² ?','21','9',['Sépare la bande du haut et le carré du bas.','En haut : 6 × 2. En bas : 3 × 3.'],'12 + 9 = 21 m².'),
+Q(1,'choice','Le jardinier du château','Un document explique qu’au Moyen Âge, dans certains châteaux, la herse était une grille que l’on abaissait pour bloquer l’entrée.','À quoi servait la herse ?','À fermer l’entrée','7',['Le document dit ce qu’on faisait de la grille.','On l’abaissait pour bloquer le passage.'],'La herse était une grille de défense à l’entrée.',['À faire pousser les fleurs','À fermer l’entrée','À signaler midi'])
+]},
+{id:'passerelle',mat:'Dossier 08',title:'Les traces de la passerelle',relic:'RUBAN',icon:'calc',tint:'#e3ecf8',tone:'#234c77',intro:'La troisième page décrivait les chemins et les ponts. Des traces de peinture conduisent à la passerelle.',recap:'Les chemins et les ponts sont de nouveau lisibles. Un ruban bleu attache la page.',steps:[
+Q(2,'choice','Sur les planches','Aïcha lit : « Mardi, vérifiez les planches avant d’ouvrir la passerelle. » En arrivant, elle voit une barrière et une planche fendue.','Pourquoi est-il raisonnable de laisser la barrière fermée ?','Le passage peut être dangereux','9',['Une planche est fendue.','Imagine ce qui pourrait arriver si quelqu’un marchait dessus.'],'La fissure signale un danger possible ; la barrière évite de laisser passer les marcheurs.',['Le passage peut être dangereux','La passerelle est déjà peinte','La rivière a disparu']),
+Q(2,'number','Les paquets de clous','Six boîtes de neuf clous ont été livrées.','Combien de clous y a-t-il ?','54','1',['Il y a six groupes.','Calcule 6 × 9.'],'6 × 9 = 54.'),
+Q(3,'choice','Une roue de balisage','Les secteurs colorés indiquent les repères déjà posés.'+disc(8,4),'À quelle fraction la partie colorée est-elle égale ?','1/2','5',['Quatre secteurs sont colorés sur huit.','Quatre est la moitié de huit.'],'4/8 représente la moitié du disque, donc la même quantité que 1/2.',['1/4','3/4','1/2']),
+Q(4,'number','Le panneau triangulaire','Chaque carreau vaut 1 dm². Regarde le triangle puis imagine le rectangle de mêmes dimensions.'+triangle,'Quelle est l’aire du triangle, en dm² ?','12','2',['Le rectangle fait 6 carreaux sur 4.','Le triangle est la moitié de ce rectangle.'],'6 × 4 ÷ 2 = 12 dm².'),
+Q(2,'choice','La route ancienne','Sur une fiche : « Dans l’Antiquité, les Romains aménagent des routes pour faciliter notamment les déplacements des soldats et des voyageurs. »','Quelle partie de l’atlas irait le mieux avec cette fiche ?','Les itinéraires','8',['De quoi parle le texte ?','Un itinéraire indique un chemin à suivre.'],'Une carte des itinéraires représente les routes et les déplacements.',['Les saisons','Les itinéraires','Les étoiles'])
+]},
+{id:'halle',mat:'Dossier 09',title:'La halle à trois entrées',relic:'SCEAU',icon:'hist',tint:'#f6e8d1',tone:'#704b22',intro:'La quatrième page raconte l’histoire des bourgs. Elle a été mise à l’abri dans une halle transformée en salle d’archives.',recap:'La page des bourgs est sauvée. Le sceau de la halle garantit sa provenance.',steps:[
+Q(2,'choice','La livraison du soir','La conservatrice écrit : « Le toit goutte près des registres, mais le grand coffre à gauche est bien fermé. J’y ai placé la carte. »','Où faut-il chercher la carte ?','Dans le grand coffre à gauche','2',['Repère le mot « y ».','Il renvoie à l’endroit mentionné juste avant.'],'« J’y ai placé la carte » veut dire « je l’ai placée dans le grand coffre à gauche ».',['Dans le grand coffre à gauche','Sur le toit','Sous les registres']),
+Q(3,'number','Les rangées de casiers','Chaque rangée aligne 12 casiers. Il y a 8 rangées identiques.','Combien de casiers y a-t-il ?','96','6',['Découpe 12 en 10 + 2.','Calcule 8 × 10 puis 8 × 2 et additionne.'],'80 + 16 = 96 casiers.'),
+Q(1,'choice','Un atelier d’imprimeur','Vers le milieu du XVᵉ siècle, Gutenberg met au point en Europe un procédé d’impression à caractères mobiles. Il permet de fabriquer de nombreux exemplaires d’un même livre.','Quel objet illustre le mieux cet atelier ?','Un livre imprimé','0',['Le document parle d’impression.','Cherche ce que l’atelier peut fabriquer.'],'Un livre imprimé montre le résultat recherché par les imprimeurs.',['Un téléphone portable','Une valise à roulettes','Un livre imprimé']),
+Q(2,'choice','Les cases d’une rosace','La vitrine porte ce motif.'+disc(5,2),'Quelle fraction de la rosace n’est pas colorée ?','3/5','4',['Ne compte pas les parts jaunes.','Il reste trois parts blanches sur cinq.'],'La rosace a 5 parts égales, dont 3 non colorées.',['2/5','3/5','3/2']),
+Q(5,'number','La cour en trapèze','Chaque carreau vaut 1 m². La cour est un trapèze : ses côtés parallèles mesurent 4 m et 8 m, et sa hauteur est de 3 m.'+trap,'Quelle est l’aire de la cour, en m² ?','18','1',['Deux trapèzes identiques, assemblés par un côté incliné, font un parallélogramme de base 4 + 8.','Calcule (4 + 8) × 3, puis divise par 2.'],'(4 + 8) × 3 ÷ 2 = 18 m². On peut aussi additionner le rectangle central et les deux triangles.')
+]},
+{id:'observatoire',mat:'Dossier 10',title:'La veille à l’observatoire',relic:'ÉTOILE',icon:'eng',tint:'#e9e1f4',tone:'#574377',intro:'La cinquième page reliait la carte du pays à celle du ciel. La Cartographe l’avait laissée à l’observatoire avant la tombée du jour.',recap:'Le plan du ciel revient avec une étoile. Les cinq fragments de l’atlas sont retrouvés.',steps:[
+Q(2,'choice','Dernière note de la journée','« Zoé a éteint les lampes de la terrasse. Alors seulement, elle a aperçu de petites étoiles près de l’horizon. »','Pourquoi a-t-elle probablement éteint les lampes ?','Pour mieux distinguer les étoiles','4',['Les étoiles apparaissent après que les lampes sont éteintes.','Les lampes peuvent gêner quand on regarde le ciel.'],'Le texte suggère que l’obscurité aide à distinguer les étoiles moins brillantes.',['Pour fermer la terrasse','Pour mieux distinguer les étoiles','Pour faire lever le soleil']),
+Q(3,'number','Les cartes du ciel','L’observatoire reçoit 9 pochettes de 13 cartes du ciel.','Combien de cartes a-t-il reçues ?','117','7',['13 = 10 + 3.','9 × 10 puis 9 × 3.'],'90 + 27 = 117 cartes.'),
+Q(3,'choice','Le disque de contrôle','Ce disque représente les zones examinées par l’équipe.'+disc(8,6),'Quelle fraction représente la même part colorée ?','3/4','6',['Six parts sur huit sont colorées.','Groupe les secteurs par deux : combien de groupes sont colorés ?'],'6/8 et 3/4 occupent la même portion du disque.',['1/2','2/3','3/4']),
+Q(2,'choice','L’observation ancienne','En 1609, le savant Galilée utilise une lunette pour observer le ciel. Il peut distinguer des détails que l’œil seul ne voit pas.','Quel instrument le document recommande-t-il pour cette observation ?','Une lunette astronomique','0',['Le nom est dans la première phrase.','Cherche l’objet qui aide à voir loin dans le ciel.'],'Une lunette astronomique aide à observer des objets lointains dans le ciel.',['Une balance','Une lunette astronomique','Un thermomètre']),
+Q(4,'number','La plate-forme de nuit','Chaque carreau vaut 1 m². Le polygone peut se déduire d’un grand rectangle dont on retire une partie.'+terrace,'Quelle est l’aire de la plate-forme, en m² ?','20','8',['Imagine un rectangle complet de 7 × 4.','Enlève le petit rectangle de 4 × 2.'],'28 − 8 = 20 m². On peut aussi additionner la bande du haut de 14 m² et le bloc du bas de 6 m².')
+]}
+);
+const malle=dossiers.find(d=>d.id==='histoire');
+malle.mat='Dossier 05';
+malle.intro='Une malle arrive aux archives. Un cahier, des timbres et un plan ont été mélangés : aide le gardien à les ranger.';
+malle.recap='La malle peut rejoindre le musée du Bureau. Les objets ont été identifiés et rangés.';
+malle.steps=[
+Q(1,'choice','Le cahier retrouvé','Sur une étiquette les archives indiquent : « En 1881, l’école primaire publique devient gratuite. »','Quel objet correspond le mieux à cette fiche ?','Un cahier d’école','7',['Le thème de la fiche est l’école.','Choisis un objet que l’on utilise en classe.'],'Un cahier est lié à la scolarité, le sujet de la fiche.',['Une clef de voiture','Un cahier d’école','Une casserole']),
+Q(1,'number','Les timbres de la malle','Il y a trois enveloppes. Chacune contient cinq timbres.','Combien cela fait-il de timbres ?','15','2',['Il y a 3 groupes de 5.','5 + 5 + 5.'],'3 × 5 = 15.'),
+Q(1,'choice','La fiche au sec','« Le gardien a fermé la fenêtre avant l’averse pour que les papiers restent secs. »','Qu’a-t-il fermé ?','La fenêtre','8',['Cherche le mot après « fermé ».','Il n’a pas fermé la malle.'],'Le texte indique qu’il a fermé la fenêtre.',['La malle','La fenêtre','Le portail']),
+Q(2,'choice','Le premier partage','Deux parts d’un disque sont coloriées.'+disc(4,2),'Quelle fraction indique directement 2 parts sur 4 ?','2/4','3',['Il y a 4 parts égales.','Il y en a 2 de colorées.'],'On lit deux quarts : 2/4.',['1/4','2/4','4/2']),
+Q(2,'number','Le plan de rangement','Le tapis de la malle est représenté ci-dessous. Un carreau vaut 1 dm².'+rect,'Quelle est l’aire du tapis, en dm² ?','15','6',['Compte les carreaux.','Il y a 3 rangées de 5.'],'3 × 5 = 15 dm².')
+];
+}
+
+const difficultyNames=['','Facile','Accessible','Standard','Difficile','Super dur'];
+const fragments=['POUR','OUVRIR','L’ATLAS','LIS','TES','NOTES','DANS','L’ORDRE : SALLE','PONT','MOT DU PASSEUR'];
+const initialLevels=[[3,3,4,3,2],[1,3,2,2,1],[2,2,2,1,2],[2,3,2,2,3],[1,1,2,2,2]];
+const renameMat=(d,i)=>{d.label='Dossier '+String(i+1).padStart(2,'0'); d.relic ||= fragments[i];};
+dossiers.forEach((d,i)=>{renameMat(d,i);d.steps.forEach((a,j)=>{if(!a.level)a.level=initialLevels[i]?.[j]||3;});});
+const archivedSteps=dossiers.slice(0,5).map(d=>d.steps.slice());
+function cross(dst,slot,src,other){
+ const original=dossiers[dst].steps[slot];
+ dossiers[dst].steps[slot]={...archivedSteps[src][other],digit:original.digit,dispatch:true};
+}
+cross(0,3,2,0);cross(1,4,3,3);cross(2,2,4,0);cross(3,3,0,1);cross(4,3,1,0);
+const supply=[
+ [1,'Les gants de rechange','Deux patineurs ont chacun deux gants.','Combien de gants en tout ?',4,'Pense à 2 + 2.','2 × 2 = 4.'],
+ [1,'Un tour de cadran','Le cadran a quatre parts égales. La gardienne en colore une.','Combien de parts sont colorées ?',1,'Une seule part est colorée.','Une part sur quatre, c’est un quart.'],
+ [1,'Le carnet de route','Une enveloppe est cachée à la page huit.','Écris le numéro de la page en chiffres.',8,'Huit s’écrit avec un chiffre.','Le chiffre correspondant à huit est 8.'],
+ [4,'Réserve du Bureau','Huit boîtes contiennent chacune sept crayons. Le quart des crayons sont rouges.','Combien y a-t-il de crayons rouges ?',14,'Calcule le total, puis partage-le en quatre.','8 × 7 = 56 ; 56 ÷ 4 = 14.'],
+ [4,'Le trajet en deux cartes','Sur la première carte 1 cm vaut 3 km : le tracé mesure 7 cm. Sur la seconde carte 1 cm vaut 4 km : le tracé suivant mesure 5 cm.','Combien de kilomètres en tout ?',41,'Calcule les deux distances séparément.','7 × 3 + 5 × 4 = 41 km.'],
+ [5,'La dalle en L','Le plan part d’un rectangle de 12 m sur 9 m. On retire un rectangle de 5 m sur 4 m dans un coin.','Quelle est l’aire restante, en m² ?',88,'Calcule la grande aire et retire la petite.','12 × 9 − 5 × 4 = 88 m².'],
+ [5,'Le partage du coffre','Le coffre contient 72 billes. Le quart va au port, puis le tiers de ce qui reste est donné au moulin.','Combien de billes restent dans le coffre ?',36,'Après le port, il reste 54 billes. Calcule le tiers de 54.','72 − 18 − 18 = 36 billes.'],
+ [5,'Marée haute','La première balise clignote toutes les 6 secondes, la seconde toutes les 8. Elles clignotent ensemble maintenant.','Dans combien de secondes vont-elles clignoter ensemble à nouveau ?',24,'Écris les multiples de 6 et de 8 jusqu’à trouver le premier commun.','6, 12, 18, 24 et 8, 16, 24 : 24 secondes.']
+].map(([level,title,scene,ask,answer,hint,why])=>({...q('number',title,scene,ask,String(answer),'0',[hint],why),level}));
+const variants=[...dossiers.flatMap(d=>d.steps),...archivedSteps.flat(),...supply];
+
 const $=id=>document.getElementById(id);
 const read=(k,fallback)=>{try{return localStorage.getItem(k)??fallback}catch{return fallback}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const profileKey='bureau-cartes-agent',seenKey='bureau-cartes-bienvenue-v2',progressKey='bureau-cartes-cm2-v2';
-let agent=read(profileKey,'').slice(0,24),memory={};
+const avatars=[['🧭','Boussole'],['🦊','Renard'],['🦉','Chouette'],['🧪','Laboratoire'],['🎹','Piano'],['🗺️','Carte'],['🏒','Hockey']];
+const avatarKey='bureau-cartes-avatar',cardKey='bureau-cartes-carte-famille',levelKey='bureau-cartes-niveau-questions';
+let avatar=read(avatarKey,'🧭'),draftAvatar=avatar,preferred=Number(read(levelKey,'0')),agent=read(profileKey,'').slice(0,24),memory={};
+if(!avatars.some(x=>x[0]===avatar))avatar='🧭';
+if(!Number.isInteger(preferred)||preferred<0||preferred>5)preferred=0;
+function drawAvatar(){ $('avatar-badge').textContent=avatar; }
+const keyName=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+function privateCard(){try{return JSON.parse(read(cardKey,'null'))}catch{return null}}
+function greeting(){
+ const c=privateCard();
+ if(!$('greet').open&&agent&&c&&c.aliases.some(a=>keyName(a)===keyName(agent))){
+  $('greet-text').textContent=c.message;$('voice-note').textContent='';$('greet').showModal();
+ }
+}
+$('greet-close').onclick=()=>{$('greet').close();window.speechSynthesis?.cancel();};
+$('greet').addEventListener('close',()=>window.speechSynthesis?.cancel());
+$('voice').onclick=()=>{
+ const api=window.speechSynthesis, v=api?.getVoices().find(v=>v.localService&&/^fr([-_]|$)/i.test(v.lang));
+ if(!api||!v){$('voice-note').textContent='Aucune voix française hors ligne n’est disponible. Le message reste lisible ici.';return;}
+ const u=new SpeechSynthesisUtterance($('greet-text').textContent);u.voice=v;u.lang=v.lang;u.rate=.88;api.cancel();api.speak(u);
+};
+$('local-file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>8000)throw Error('format');
+  const c=JSON.parse(await f.text());
+  if(!Array.isArray(c.aliases)||!c.aliases.length||c.aliases.length>8||!c.aliases.every(x=>typeof x==='string'&&x.trim()&&x.length<=32)||typeof c.message!=='string'||!c.message.trim()||c.message.length>850)throw Error('format');
+  save(cardKey,JSON.stringify({aliases:c.aliases,message:c.message}));
+  if(!privateCard())throw Error('stockage');
+  $('file-result').textContent='Carte chargée sur cet appareil. Entre le prénom correspondant puis valide pour l’ouvrir.';
+ }catch{$('file-result').textContent='Cette carte n’a pas pu être lue. Utilise le fichier JSON de bienvenue fourni.'}
+ e.target.value='';
+};
+$('erase-card').onclick=()=>{save(cardKey,'null');$('file-result').textContent='Carte retirée de ce navigateur.';};
+drawAvatar();
+
 try{memory=JSON.parse(read(progressKey,'{}'))||{}}catch{}
 if(typeof memory!=='object'||Array.isArray(memory))memory={};
 const state=d=>Number.isInteger(memory[d.id])?Math.min(6,Math.max(0,memory[d.id])):0;
@@ -63,15 +196,17 @@ fr:'<path d="M29 19q22-4 41 9 20-13 41-9v52q-24-4-41 10-18-14-41-10z" fill="#fff
 hist:'<path d="M29 36 42 17h60l13 19v41H29Z" fill="#c18a51"/><path d="M29 36h86m-74-17v59m61-59v59" fill="none"/><path d="M63 43h19v15H63z" fill="#f2cb72"/><circle cx="72" cy="50" r="2" fill="#193e3a"/>'
 };
 function icon(kind){return '<svg viewBox="0 0 140 94" aria-hidden="true"><g stroke="#325449" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+art[kind]+'</g></svg>'}
-const compass='<svg viewBox="0 0 320 210" role="img" aria-label="Boussole du Bureau, au-dessus de cinq dossiers"><rect x="14" y="12" width="294" height="186" rx="22" fill="#133b3b" opacity=".56"/><path d="M35 42h250M35 72h250M35 102h250M35 132h250M35 162h250M62 25v159M102 25v159M142 25v159M182 25v159M222 25v159M262 25v159" stroke="#bce2cc" stroke-opacity=".23"/><path d="M47 148 87 101l37 28 39-48 47 28 56-46" fill="none" stroke="#fddc8d" stroke-width="3" stroke-dasharray="4 7"/><g transform="translate(165 100)"><circle r="65" fill="#d8c998" stroke="#f3e5b7" stroke-width="3"/><circle r="51" fill="#f8edc7" stroke="#546d61" stroke-width="2"/><path d="m0-46 12 40 33 6-33 10-12 36-11-36-34-10 34-6z" fill="#366e60"/><path d="M0-46v46h-11Z" fill="#a24e3d"/><circle r="5" fill="#e0b56c"/></g><path d="M48 173h224" stroke="#eecb7e" stroke-width="2" stroke-opacity=".65"/><g fill="#e8b95f"><circle cx="74" cy="173" r="7"/><circle cx="116" cy="173" r="7"/><circle cx="158" cy="173" r="7"/><circle cx="200" cy="173" r="7"/><circle cx="242" cy="173" r="7"/></g></svg>';
+const compass='<svg viewBox="0 0 320 210" role="img" aria-label="Boussole du Bureau, du Bureau"><rect x="14" y="12" width="294" height="186" rx="22" fill="#133b3b" opacity=".56"/><path d="M35 42h250M35 72h250M35 102h250M35 132h250M35 162h250M62 25v159M102 25v159M142 25v159M182 25v159M222 25v159M262 25v159" stroke="#bce2cc" stroke-opacity=".23"/><path d="M47 148 87 101l37 28 39-48 47 28 56-46" fill="none" stroke="#fddc8d" stroke-width="3" stroke-dasharray="4 7"/><g transform="translate(165 100)"><circle r="65" fill="#d8c998" stroke="#f3e5b7" stroke-width="3"/><circle r="51" fill="#f8edc7" stroke="#546d61" stroke-width="2"/><path d="m0-46 12 40 33 6-33 10-12 36-11-36-34-10 34-6z" fill="#366e60"/><path d="M0-46v46h-11Z" fill="#a24e3d"/><circle r="5" fill="#e0b56c"/></g><path d="M48 173h224" stroke="#eecb7e" stroke-width="2" stroke-opacity=".65"/><g fill="#e8b95f"><circle cx="74" cy="173" r="7"/><circle cx="116" cy="173" r="7"/><circle cx="158" cy="173" r="7"/><circle cx="200" cy="173" r="7"/><circle cx="242" cy="173" r="7"/></g></svg>';
 function dialog(first){
  const box=$('welcome');
  $('welcome-title').textContent=first?'Bienvenue, agent !':'Modifier ton nom d’agent';
- $('agent').value=agent;
- if(!box.open)box.showModal();
+ $('agent').value=agent;draftAvatar=avatar;
+ const draw=()=>{$('avatars').innerHTML=avatars.map(([i,l])=>'<button type="button" aria-label="'+l+'" aria-pressed="'+(i===draftAvatar)+'">'+i+'</button>').join('');
+ $('avatars').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{draftAvatar=avatars[j][0];draw();$('avatars').querySelectorAll('button')[j].focus()});};
+ draw();if(!box.open)box.showModal();
 }
 function updateProfile(name){
- agent=name.trim().slice(0,24);save(profileKey,agent);save(seenKey,'1');$('welcome').close();render(false);
+ agent=name.trim().slice(0,24);avatar=draftAvatar;drawAvatar();save(avatarKey,avatar);save(profileKey,agent);save(seenKey,'1');$('welcome').close();render(false);greeting();
 }
 $('profile-form').onsubmit=e=>{e.preventDefault();updateProfile($('agent').value);};
 $('anon').onclick=()=>updateProfile('');
@@ -83,9 +218,22 @@ function route(focus=true){
  const wanted=location.hash.slice(1).split(':')[0];current=dossiers.find(d=>d.id===wanted)||null;
  stage=current?Math.min(state(current),5):0;review=false;render(focus);
 }
+function difficulty(){
+ const n=preferred||3;
+ return '<div class="difficulty"><label for="difficulty">Difficulté</label><input id="difficulty" type="range" min="1" max="5" value="'+n+'" aria-label="Difficulté des questions" aria-valuetext="'+n+' sur 5, '+difficultyNames[n]+'"><output id="difficulty-value" for="difficulty">'+n+' / 5 · '+difficultyNames[n]+'</output><button type="button" class="alt" id="difficulty-story" '+(!preferred?'hidden':'')+'>Parcours original</button></div>';
+}
+function activeQuestion(d,i){
+ const base=d.steps[i];
+ if(!preferred||preferred===base.level)return base;
+ const alt=variants.filter(x=>x.level===preferred && x.type!=='map');
+ if(!alt.length)return base;
+ const selected=alt[(dossiers.indexOf(d)*5+i)%alt.length];
+ return {...selected,replace:true,digit:base.digit};
+}
+let wasAnswered=null;
 function home(){
  const n=dossiers.filter(d=>state(d)===6).length;
- return '<section class="hero"><div><span class="eyebrow">Carnet d’enquête · Niveau CM2</span><h1>'+ (agent?'À toi de jouer, '+escapeHTML(agent)+'.':'À toi de jouer, agent.')+'</h1><p>Cinq dossiers ont disparu du Bureau. À toi de les rouvrir, un indice à la fois. Choisis l’affaire qui te tente.</p></div>'+compass+'</section><div class="progress"><span>'+n+' / 5 dossiers résolus</span><span class="chip">'+(n===5?'Tous les dossiers sont classés !':'Pas de chrono · Indices à la demande')+'</span></div><section class="board" aria-label="Les cinq dossiers">'+dossiers.map((d,i)=>'<article class="card" style="--tint:'+d.tint+';--tone:'+d.tone+'"><div class="art">'+icon(d.icon)+'</div><div class="cardbody"><span class="eyebrow">'+d.mat+'</span><h3>'+d.title+'</h3><p>'+d.intro+'</p><a class="primary" href="#'+d.id+'" aria-label="'+(state(d)===6?'Revoir':state(d)>0?'Reprendre':'Ouvrir')+' le dossier '+d.mat+'">'+(state(d)===6?'Revoir le dossier':state(d)>0?'Reprendre':'Ouvrir le dossier')+'</a></div></article>').join('')+'</section><section class="panel extras"><div><strong>Le signal du port</strong><p class="muted">Une pause musicale avec le piano à l’écran ou un clavier MIDI.</p></div><a class="alt" href="./phare.html#music">Atelier musical</a></section><p class="foot">Sans compte de jeu. Cartes schématiques. <a href="https://eduscol.education.gouv.fr/4791/ressources-d-accompagnement-du-programme-d-histoire-et-geographie-au-cycle-3">Repères histoire-géographie : Éduscol</a>.</p>';
+ return '<section class="hero"><div><span class="eyebrow">Carnet d’enquête · Niveau CM2</span><h1>'+ (agent?'À toi de jouer, '+escapeHTML(agent)+'.':'À toi de jouer, agent.')+'</h1><p>Dix dossiers, des indices à relier et un atlas à retrouver. Choisis une affaire ou commence à préparer ton carnet.</p><a class="primary quest-call" href="./quete.html">Commencer la grande quête</a></div>'+compass+'</section><div class="progress"><span>'+n+' / 10 dossiers résolus</span><span class="chip">'+(n===10?'Tous les dossiers sont classés !':'Pas de chrono dans les dossiers · Indices à la demande')+'</span>'+difficulty()+'</div><section class="board" aria-label="Les dix dossiers">'+dossiers.map((d,i)=>'<article class="card" style="--tint:'+d.tint+';--tone:'+d.tone+'"><div class="art">'+icon(d.icon)+'</div><div class="cardbody"><span class="eyebrow">'+d.label+'</span><h3>'+d.title+'</h3><p>'+d.intro+'</p><a class="primary" href="#'+d.id+'" aria-label="'+(state(d)===6?'Revoir':state(d)>0?'Reprendre':'Ouvrir')+' : '+d.title+'">'+(state(d)===6?'Revoir le dossier':state(d)>0?'Reprendre':'Ouvrir le dossier')+'</a></div></article>').join('')+'</section><div class="toolshelf"><section class="panel side"><h3>Épreuves et records</h3><p class="muted">Tables de multiplication, entraînement et défis contre le chrono.</p><a class="alt" href="./chrono.html">Aller aux épreuves</a></section><section class="panel side"><h3>L’atelier de piano</h3><p class="muted">Des cours et des exercices à jouer à l’écran ou sur un clavier MIDI.</p><a class="alt" href="./piano.html">Ouvrir les cours</a></section><section class="panel side"><h3>Le labo des formes</h3><p class="muted">Fractions en disques et surfaces de polygones.</p><a class="alt" href="./formes.html">Manipuler les formes</a></section></div><p class="foot">Sans compte de jeu. Cartes schématiques. <a href="https://eduscol.education.gouv.fr/4791/ressources-d-accompagnement-du-programme-d-histoire-et-geographie-au-cycle-3">Repères histoire-géographie : Éduscol</a>.</p>';
 }
 const points=[['Brest',16,38],['Nantes',31,56],['Paris',56,31],['Lyon',70,65],['Marseille',73,84]];
 function map(){
@@ -97,13 +245,13 @@ function lab(){
 function zone(d){
  const n=state(d),finish=n===6&&!review,f=stage===5;
  let body='';
- if(finish){body='<span class="eyebrow">Cachet délivré · '+d.mat+'</span><h3 id="focus-title" tabindex="-1">Dossier résolu !</h3><p>'+d.recap+'</p><div class="actions"><a class="primary" href="#">Retour au Bureau</a><button type="button" class="alt" id="review">Revoir les indices</button><button type="button" class="alt" id="replay">Rejouer ce dossier</button></div>';}
- else if(stage<n){const data=d.steps[stage];body='<span class="eyebrow">Indice '+(stage+1)+' · retrouvé</span><h3 id="focus-title" tabindex="-1">'+data.title+'</h3><p class="scene">'+data.why+'</p><div class="actions"><button type="button" class="primary" id="next">Indice suivant</button></div>';}
+ if(finish){body='<span class="eyebrow">Cachet délivré · '+d.label+'</span><h3 id="focus-title" tabindex="-1">Dossier résolu !</h3><p>'+d.recap+'</p><p>Pour la grande quête, note le fragment <strong class="seal-fragment">'+fragments[dossiers.indexOf(d)]+'</strong> à la ligne '+(dossiers.indexOf(d)+1)+' de ton carnet.</p><div class="actions"><a class="primary" href="#">Retour au Bureau</a><button type="button" class="alt" id="review">Revoir les indices</button><button type="button" class="alt" id="replay">Rejouer ce dossier</button></div>';}
+ else if(stage<n){const data=wasAnswered?.id===d.id&&wasAnswered?.stage===stage?wasAnswered.q:d.steps[stage];body='<span class="eyebrow">Indice '+(stage+1)+' · retrouvé</span><h3 id="focus-title" tabindex="-1">'+data.title+'</h3><p class="scene">'+data.why+'</p><div class="actions"><button type="button" class="primary" id="next">Indice suivant</button></div>';}
  else if(f){body='<span class="eyebrow">Dernière étape</span><h3 id="focus-title" tabindex="-1">La combinaison</h3><p class="scene">Les chiffres se lisent de l’indice 1 à l’indice 5. Recopie-les sans espace.</p><form id="answer-form"><div class="entry actions"><label>Code du dossier<input id="resp" autocomplete="off" inputmode="numeric" maxlength="5"></label><button class="primary" type="submit">Ouvrir</button></div></form>';}
  else{
-  const a=d.steps[stage];
-  body='<span class="eyebrow">Indice '+(stage+1)+' / 5</span><h3 id="focus-title" tabindex="-1">'+a.title+'</h3><p class="scene">'+a.scene+'</p><p class="prompt">'+a.ask+'</p>';
-  if(a.type==='map')body+=map();
+  const a=activeQuestion(d,stage);
+  body='<span class="eyebrow">Indice '+(stage+1)+' / 5</span><h3 id="focus-title" tabindex="-1">'+a.title+'</h3><span class="leveltag">'+a.level+' / 5 · '+difficultyNames[a.level]+'</span>'+(a.replace||a.dispatch?'<p class="muted">Un billet d’une autre affaire est arrivé au Bureau. Il porte le prochain chiffre.</p>':'')+'<p class="scene">'+a.scene+'</p><p class="prompt">'+a.ask+'</p>';
+  if(a.type==='map'&&!a.replace)body+=map();
   if(a.type==='choice'||a.type==='order'){
    if(a.type==='order')body+='<div class="lineup" id="lineup" aria-live="polite"></div>';
    body+='<div class="options">'+a.choices.map(ch=>'<button type="button" class="option" data-choice="'+escapeHTML(ch)+'" aria-pressed="false">'+escapeHTML(ch)+'</button>').join('')+'</div>';
@@ -116,7 +264,7 @@ function zone(d){
  if(!finish&&stage>=n)body+='<p id="feedback" aria-live="polite" class="feedback"></p><div class="actions"><button type="button" class="alt" id="hint">Un indice</button></div><p id="hint-text" class="hint" aria-live="polite" hidden></p>';
  const side='<aside class="panel side"><h3>Carnet des indices</h3><div class="slots" aria-label="Chiffres récoltés">'+d.steps.map((a,i)=>'<span class="slot '+(i<n?'on':'')+'" aria-label="Indice '+(i+1)+(i<n?' : '+a.digit:' à trouver')+'">'+(i<n?a.digit:'?')+'</span>').join('')+'</div><p class="muted">Les chiffres restent dans l’ordre des indices.</p><ol>'+d.steps.map((a,i)=>'<li '+(i===stage&&!finish?'class="on"':'')+'>'+(i<n?'<button type="button" class="alt" data-go="'+i+'">'+a.title+'</button>':a.title)+'</li>').join('')+'</ol>'+(n===5&&stage!==5?'<div class="actions"><button type="button" class="alt" data-go="5">Revenir au coffre</button></div>':'')+'</aside>';
  const extra=d.id==='calcul'?lab():d.id==='geographie'?'<section class="panel side lab"><h3>Bonus · Le phare de l’île des Brumes</h3><p>Ta première enquête est toujours là, avec sa carte et son coffre.</p><div class="case-links"><a class="alt" href="./phare.html">Partir sur l’île</a></div></section>':'';
- return '<div class="crumb"><a href="#">Le Bureau</a><span aria-hidden="true">/</span><span>'+d.mat+'</span></div><div class="work" style="--tint:'+d.tint+';--tone:'+d.tone+'"><div><section class="panel '+(finish?'finish':'')+'"><header class="casehead"><div><span class="eyebrow">Dossier · '+d.mat+'</span><h2>'+d.title+'</h2></div>'+icon(d.icon)+'</header><div class="in">'+body+'</div></section>'+extra+'</div>'+side+'</div><p class="foot">Niveau CM2 · Enregistré sur ce navigateur.</p>';
+ return '<div class="crumb"><a href="#">Le Bureau</a><span aria-hidden="true">/</span><span>'+d.label+'</span>'+difficulty()+'</div><div class="work" style="--tint:'+d.tint+';--tone:'+d.tone+'"><div><section class="panel '+(finish?'finish':'')+'"><header class="casehead"><div><span class="eyebrow">Dossier · '+d.label+'</span><h2>'+d.title+'</h2></div>'+icon(d.icon)+'</header><div class="in">'+body+'</div></section>'+extra+'</div>'+side+'</div><p class="foot">Niveau CM2 · Enregistré sur ce navigateur.</p>';
 }
 function norm(x){return String(x).normalize('NFC').trim().toLowerCase().replace(/\s+/g,' ');}
 function num(x){const s=String(x).trim().replace(/[\s\u202f]/g,'').replace(',','.');return /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)?Number(s):NaN;}
@@ -131,7 +279,7 @@ function updateLab(n){
 }
 function wire(d){
  if(!$('answer-form')&&!$('verify')&&!$('next')&&!$('review')&&!$('hint')&&!$('one')&&!document.querySelector('[data-go]'))return;
- const a=d.steps[stage];
+ const a=stage<5?activeQuestion(d,stage):null;
  const choices=[...$('app').querySelectorAll('[data-choice]')];
  choices.forEach(b=>b.onclick=()=>{
   selected=b.dataset.choice;
@@ -166,7 +314,7 @@ function wire(d){
     correct=selected===a.answer;
   }
   if(!correct){feedback(a.type==='order'?'L’ordre n’est pas encore le bon. Efface-le pour réessayer.':'Ce n’est pas encore le bon indice. Tu peux demander de l’aide.');return;}
-  update(d,stage+1);render(true);
+  wasAnswered={id:d.id,stage,q:a};update(d,stage+1);render(true);
  };
  if($('answer-form'))$('answer-form').onsubmit=verify;
  if($('verify'))$('verify').onclick=verify;
@@ -184,9 +332,16 @@ function render(focus){
  selected='';order=[];hint=0;
  $('app').innerHTML=current?zone(current):home();
  if(current)wire(current);
+ const slider=$('difficulty');
+ if(slider){
+  slider.oninput=()=>{const n=Number(slider.value);$('difficulty-value').textContent=n+' / 5 · '+difficultyNames[n];slider.setAttribute('aria-valuetext',n+' sur 5, '+difficultyNames[n]);};
+  slider.onchange=()=>{preferred=Number(slider.value);save(levelKey,String(preferred));render(false);$('difficulty').focus({preventScroll:true});};
+  $('difficulty-story').onclick=()=>{preferred=0;save(levelKey,'0');render(false);$('difficulty').focus({preventScroll:true});};
+ }
+
  if(focus){const h=$('focus-title')||$('app').querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);}
 }
 window.addEventListener('hashchange',()=>route());
 route(false);
-if(!read(seenKey,''))dialog(true);
+if(!read(seenKey,''))dialog(true);else greeting();
 </script></body></html>

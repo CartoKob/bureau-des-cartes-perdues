@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153c3a">
+<title>Mission Chrono · Tables de multiplication</title>
+<style>
+:root{color-scheme:light;--forest:#153c3a;--mint:#dbeee5;--purple:#513477;--lav:#eee7fa;--gold:#ffce72;--paper:#fffdf6;--ink:#243833;--muted:#526963;--line:#dedfd3;--bad:#9b3b40;--good:#17664e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 87% 1%,#f0e9fa 0,transparent 42%),var(--paper);color:var(--ink);font:500 16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,a,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.65}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8846c3;outline-offset:3px}
+h1,h2,h3,p{margin:0}button{border:0}.wrap{max-width:1120px;padding-inline:24px;margin:auto}
+header{background:var(--forest);color:#fff}.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:67px}.brand{font-weight:850;display:flex;align-items:center;gap:10px}.symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--gold);color:var(--forest);font-size:21px;font-weight:950}
+.back{display:inline-flex;align-items:center;gap:5px;color:#fff4d8;border:1px solid #70938e;border-radius:100px;padding:5px 12px;text-decoration:none;font-size:13px;font-weight:750;white-space:nowrap}.back:hover{background:#42605a}
+main{padding-block:27px 37px}.hero{padding:21px 0 24px;display:grid;grid-template-columns:1fr 130px;align-items:center;gap:14px}.eyebrow{font-size:11px;font-weight:850;letter-spacing:.13em;color:var(--purple);text-transform:uppercase}.hero h1{font-size:clamp(39px,8vw,78px);line-height:.96;letter-spacing:-.08em;font-weight:950;margin:5px 0 9px}.hero p{color:var(--muted);max-width:42ch}.badge{display:grid;place-items:center;width:104px;height:104px;margin-left:auto;border-radius:29px;background:var(--gold);transform:rotate(8deg);box-shadow:0 6px 0 #f0ad41;color:var(--forest);font-weight:900;font-size:44px}.badge svg{width:63px;height:63px}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);gap:14px;align-items:start}.layout.one{grid-template-columns:1fr}
+.card{background:#fffefa;border:1px solid var(--line);border-radius:19px;padding:19px 21px;box-shadow:0 8px 23px #303d2210}.step{font-size:19px;font-weight:870;letter-spacing:-.02em;margin-bottom:8px}.step.second{margin-top:17px}
+.group{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:7px 10px;min-width:42px;min-height:43px;background:#fff;border:1px solid #c9d6cb;color:var(--forest);border-radius:9px;font-weight:810;white-space:nowrap}.chip:hover{background:var(--mint)}.chip[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:white}.chip.level[aria-pressed=true]{background:var(--purple);border-color:var(--purple)}.chip.level:hover:not([aria-pressed=true]){background:var(--lav)}
+.detail{margin:8px 0 2px;color:var(--muted);font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:8px 14px;border:1px solid transparent;border-radius:10px;font-weight:870;text-align:center}.primary{background:var(--forest);color:white}.primary:hover{background:#28564e}.alt{background:var(--lav);color:var(--purple)}.alt:hover{background:#e5d7f6}.quiet{background:transparent;color:var(--forest);border-color:#b4cbbd}.quiet:hover{background:var(--mint)}.startBtns .btn{flex:1}
+.record h2{font-size:22px;letter-spacing:-.04em}.record strong{font-size:35px;font-weight:940;color:var(--purple);display:block;letter-spacing:-.06em;line-height:1.04;margin:10px 0 3px}.record small,.note{color:var(--muted);font-size:13px;display:block}.note{margin-top:9px}.record .bubble{margin:11px 0;padding:9px 10px;background:var(--lav);border-radius:9px;color:#452b67;font-size:13px;font-weight:740}.record .rule{border-top:1px dashed #c9d9cf;margin-top:14px;padding-top:12px}
+.stage{display:grid;gap:13px}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hud div{padding:8px 11px;background:var(--mint);border-radius:10px;font-size:12px;color:#315d4f;font-weight:780}.hud b{display:block;color:var(--forest);font-size:22px;font-weight:920;line-height:1.08}.hud .ticker{background:var(--lav);color:var(--purple)}.hud .ticker b{color:var(--purple)}.hud .ticker.urgent{background:#ffead1;color:#823e25}.hud .ticker.urgent b{color:#823e25}
+.track{height:8px;border-radius:8px;background:#e8e4ed;overflow:hidden}.track div{height:100%;width:100%;background:#7452ac;transform-origin:left center;transition:background .1s}.track .urgent{background:#ba603a}
+.question{position:relative;text-align:center;background:#f8f3fe;border:1px solid #e8def5;border-radius:14px;padding:13px 10px 16px}.equation{display:block;font-weight:950;color:var(--purple);line-height:1.1;letter-spacing:-.05em;font-size:clamp(40px,11vw,78px);white-space:nowrap;margin:5px 0 9px;font-variant-numeric:tabular-nums}.question p{font-size:14px;color:#604489}.answerform{display:flex;max-width:370px;margin:auto;gap:6px;width:100%}.answerform input{font-size:23px;background:#fff;min-width:0;width:100%;color:#321f49;min-height:49px;border:2px solid #bca7d6;border-radius:9px;text-align:center;font-weight:850}.answerform .btn{min-width:85px}.feedback{min-height:26px;font-size:14px;font-weight:700;color:var(--muted)}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}
+.hint{background:#fff2cf;border-radius:10px;color:#5e4d28;padding:8px 11px;font-size:14px;margin-top:7px}.hint b{color:#46321d}.scoreCard h2{font-size:clamp(24px,6vw,41px);letter-spacing:-.055em;font-weight:950;color:var(--purple);line-height:1.09}.scoreCard .points{font-size:42px;font-weight:950;letter-spacing:-.05em;color:var(--forest);line-height:1.08;margin:8px 0}.review{background:#f8f3fe;border-radius:10px;margin-top:12px;padding:9px 11px;color:#4a356a;font-size:14px}.review ul{margin:4px 0 0;padding-left:22px}.review summary{cursor:pointer;font-weight:830}
+footer{padding-bottom:18px;color:#5e736b;font-size:12px}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){.hero{grid-template-columns:1fr 73px;padding-top:6px}.badge{width:64px;height:64px;border-radius:19px}.badge svg{width:43px;height:43px}.layout{grid-template-columns:1fr}.wrap{padding-inline:13px}main{padding-top:17px}.card{padding:13px}.back{font-size:12px}.hud div{padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast"><div class="brand"><span class="symbol" aria-hidden="true">×</span> Atelier des maths</div><a class="back" href="./">← Retour au bureau</a></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">Tables de multiplication</div><h1>Mission Chrono</h1><p>Choisis ta table. Prends ton temps pour apprendre, ou essaie de battre ton propre record.</p></div><div class="badge" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="35" r="20"/><path d="M25 7h14m-7 0v8m13 5 5-6M32 23v12l7 4"/></svg></div></section>
+<div class="layout" id="layout">
+<section class="card" id="setup" aria-label="Choisir le défi">
+<h2 class="step">1. Choisis une table</h2><div class="group" id="tables" role="group" aria-label="Table"></div>
+<h2 class="step second">2. Choisis ton niveau</h2><div class="group" id="levels" role="group" aria-label="Niveau"></div>
+<p class="detail" id="rule"></p>
+<div class="actions startBtns"><button type="button" class="btn alt" id="warm">M’échauffer sans chrono</button><button type="button" class="btn primary" id="start">Lancer le chrono →</button></div>
+</section>
+<aside class="card record" id="records" aria-label="Record personnel"><div class="eyebrow">Rien qu’à toi</div><h2>Mon record</h2><div id="record"></div><p class="note rule">Ce fichier garde ton record sur cet appareil, sans compte ni classement.</p></aside>
+<section class="card stage" id="play" hidden aria-label="Partie en cours">
+<div class="hud"><div>Question <b id="questionNo">1 / 8</b></div><div>Bonnes réponses <b id="points">0</b></div><div class="ticker" id="ticker"><span id="timerLabel">Temps restant</span><b id="remaining">–</b></div></div>
+<div class="track" id="track" aria-hidden="true"><div id="fill"></div></div>
+<div class="question"><p id="prompt">Combien font…</p><output id="equation" class="equation" aria-live="polite"></output>
+<form id="answerForm" class="answerform" autocomplete="off"><label class="sr" for="answer">Ta réponse</label><input id="answer" type="number" inputmode="numeric" min="0" max="100" step="1" autocomplete="off" placeholder="?" required><button class="btn primary" type="submit" id="validate">Valider</button></form></div>
+<p class="feedback" id="feedback" role="status"></p><div class="hint" id="hint" hidden></div>
+<div class="actions"><button type="button" class="btn alt" id="hintButton">Un indice</button><button type="button" class="btn quiet" id="skip">Passer</button><button type="button" class="btn quiet" id="quit">Arrêter</button></div>
+</section>
+<section class="card scoreCard" id="result" hidden aria-label="Résultat">
+<div id="resultTag" class="eyebrow"></div><h2 id="resultTitle" tabindex="-1"></h2>
+<p class="points" id="resultPoints"></p><p id="resultInfo" class="detail"></p>
+<details id="review" class="review"><summary>Revoir les réponses</summary><ul id="mistakes"></ul></details>
+<div class="actions"><button type="button" class="btn primary" id="again">Rejouer</button><button type="button" class="btn alt" id="return">Changer de table ou de niveau</button></div>
+</section>
+</div>
+</main><footer class="wrap">Joue à ton rythme. En mode échauffement, une erreur est juste une occasion d’apprendre.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const LEVELS=[
+ {label:'Décollage',seconds:70,n:8,lo:1,hi:5},
+ {label:'En route',seconds:65,n:10,lo:1,hi:10},
+ {label:'Bon rythme',seconds:55,n:12,lo:2,hi:10},
+ {label:'Grande vitesse',seconds:50,n:14,lo:2,hi:10,missing:true},
+ {label:'Turbo',seconds:40,n:15,lo:2,hi:10,missing:true}
+];
+const KEY='bureau.mathchrono.records.v1';
+let table=2,level=1,state=null,timer=null;
+let memorized={};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))memorized=v}catch{}
+const recordsKey=()=>table+':'+level;
+const rec=()=>{const v=memorized[recordsKey()];return v&&Number.isFinite(v.score)&&Number.isFinite(v.ms)?v:null};
+const strTable=()=>table==='mix'?'Tables mélangées':'Table de '+table;
+function elt(type,text){const e=document.createElement(type);if(text!=null)e.textContent=text;return e}
+function makeChip(parent,value,label,selected,cb,extra=''){
+ const e=elt('button',label);e.type='button';e.dataset.value=value;e.className='chip '+extra;e.setAttribute('aria-pressed',String(selected));e.onclick=cb;parent.append(e);return e;
+}
+function setup(focus){
+ clearInterval(timer);timer=null;
+ $('layout').classList.remove('one');$('setup').hidden=false;$('records').hidden=false;$('play').hidden=true;$('result').hidden=true;
+ $('tables').replaceChildren();$('levels').replaceChildren();
+ for(const x of [2,3,4,5,6,7,8,9,10,'mix'])makeChip($('tables'),x,x==='mix'?'Mélangées':x,table===x,()=>{table=x;setup('tables')});
+ for(let x=1;x<=LEVELS.length;x++)makeChip($('levels'),x,'Niv. '+x,level===x,()=>{level=x;setup('levels')},'level');
+ const g=LEVELS[level-1];
+ $('rule').textContent=g.label+' : '+g.n+' calculs en '+g.seconds+' s. '+(g.missing?'Il y a aussi des nombres à retrouver.':'');
+ const box=$('record'),r=rec();box.replaceChildren();
+ box.append(elt('p',strTable()+' · Niveau '+level));
+ if(r){box.append(elt('strong',r.score+' / '+g.n),elt('small','En '+formatDuration(r.ms)+(r.score===g.n?' · Sans faute !':'')))}
+ else{const span=elt('p','Encore aucun record pour ce défi.');span.className='bubble';box.append(span)}
+ if(focus) $(focus).querySelector('[aria-pressed=true]').focus();
+}
+function formatDuration(ms){
+ const n=Math.max(0,Math.round(ms/1000));return n>=60?Math.floor(n/60)+' min '+String(n%60).padStart(2,'0')+' s':n+' s';
+}
+function mixed(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]]}return array}
+function generate(warm){
+ const g=LEVELS[level-1],items=[],aList=table==='mix'?[2,3,4,5,6,7,8,9,10]:[table],size=warm?6:g.n;
+ const bank=()=>mixed(aList.flatMap(a=>Array.from({length:g.hi-g.lo+1},(_,x)=>({a,b:x+g.lo}))));
+ let prevKey='';
+ while(items.length<size){
+  const pool=bank();
+  if(pool.length>1&&pool[0].a+':'+pool[0].b===prevKey)pool.push(pool.shift());
+  for(const {a,b} of pool){
+   const inv=Boolean(g.missing&&(items.length+1)%3===0),c=a*b;
+   items.push({a,b,c,inv,text:inv?a+' × ? = '+c:a+' × '+b+' = ?',key:inv?b:c});
+   prevKey=a+':'+b;if(items.length===size)break;
+  }
+ }
+ return items;
+}
+function begin(warm){
+ clearInterval(timer);timer=null;
+ const g=LEVELS[level-1];
+ state={warm,items:generate(warm),i:0,correct:0,mistakes:[],end:false,start:performance.now(),duration:g.seconds*1000};
+ state.deadline=state.start+state.duration;
+ $('layout').classList.add('one');$('setup').hidden=true;$('records').hidden=true;$('result').hidden=true;$('play').hidden=false;
+ $('hintButton').hidden=!warm;$('track').hidden=warm;$('timerLabel').textContent=warm?'Échauffement':'Temps restant';
+ $('remaining').textContent=warm?'Sans chrono':g.seconds+' s';$('ticker').classList.remove('urgent');
+ $('feedback').textContent='';$('feedback').className='feedback';
+ question();if(!warm){updateTime();timer=setInterval(updateTime,90)}
+}
+function question(){
+ const s=state,q=s.items[s.i];$('questionNo').textContent=(s.i+1)+' / '+s.items.length;$('points').textContent=s.correct;
+ $('equation').textContent=q.text;$('prompt').textContent=q.inv?'Quel nombre manque ?':'Calcule le résultat.';
+ $('answer').value='';$('hint').hidden=true;
+ $('answer').focus({preventScroll:true});
+}
+function updateTime(){
+ const s=state;if(!s||s.end||s.warm)return;
+ const left=Math.max(0,s.deadline-performance.now());$('remaining').textContent=Math.ceil(left/1000)+' s';
+ $('fill').style.transform='scaleX('+left/s.duration+')'; $('fill').classList.toggle('urgent',left<=10000);$('ticker').classList.toggle('urgent',left<=10000);
+ if(left===0)finish('temps');
+}
+function explain(q){
+ if(q.inv)return 'Cherche combien de fois '+q.a+' rentre dans '+q.c+'. Compte de '+q.a+' en '+q.a+'.';
+ return q.b+' groupes de '+q.a+' : '+Array(q.b).fill(q.a).join(' + ')+'.';
+}
+function answer(value,passed=false){
+ const s=state;if(!s||s.end)return;
+ if(!s.warm&&performance.now()>=s.deadline){finish('temps');return}
+ const q=s.items[s.i],ok=!passed&&value===q.key;
+ $('feedback').className='feedback '+(ok?'good':'bad');
+ if(ok){s.correct++;$('feedback').textContent='Oui ! '+q.a+' × '+q.b+' = '+q.c+'.'}
+ else{
+  s.mistakes.push({q,value:passed?null:value});
+  $('feedback').textContent=(passed?'Calcul passé. ':'Pas tout à fait. ')+q.a+' × '+q.b+' = '+q.c+'.';
+ }
+ s.i++;if(s.i>=s.items.length){finish('fini');return}
+ question();
+}
+function finish(reason){
+ const s=state;if(!s||s.end)return;
+ s.end=true;clearInterval(timer);timer=null;
+ const elapsed=Math.min(performance.now()-s.start,s.warm?Infinity:s.duration);
+ let better=false;
+ if(!s.warm&&reason!=='arret'){
+  const old=rec();
+  better=!old||s.correct>old.score||s.correct===old.score&&elapsed<old.ms;
+  if(better){memorized[recordsKey()]={score:s.correct,ms:elapsed};try{localStorage.setItem(KEY,JSON.stringify(memorized))}catch{}}
+ }
+ $('play').hidden=true;$('result').hidden=false;
+ $('resultTag').textContent=better?'Nouveau record !':s.warm?'Échauffement':'Défi chrono';
+ $('resultTitle').textContent=reason==='arret'?'Partie arrêtée':s.correct===s.items.length?'Bravo, sans faute !':reason==='temps'?'Temps écoulé !':'Bien joué !';
+ $('resultPoints').textContent=s.correct+' / '+s.items.length;
+ const remaining=Math.max(0,s.items.length-s.i);
+ $('resultInfo').textContent=strTable()+' · Niveau '+level+(s.warm?' · Sans chrono':' · '+formatDuration(elapsed))+(remaining?' · '+remaining+' calcul'+(remaining===1?'':'s')+' non joué'+(remaining===1?'':'s'):'')+'.';
+ $('mistakes').replaceChildren();
+ for(const {q,value} of s.mistakes){
+  $('mistakes').append(elt('li',(value==null?'Passé : ':'Tu as saisi '+value+'. ')+q.a+' × '+q.b+' = '+q.c+'.'+(q.inv?' Le nombre manquant était '+q.b+'.':'')));
+ }
+ $('review').hidden=!s.mistakes.length;$('review').open=false;
+ $('resultTitle').focus({preventScroll:true});
+}
+$('answerForm').addEventListener('submit',e=>{e.preventDefault();const n=$('answer').valueAsNumber;if(Number.isInteger(n))answer(n)});
+$('hintButton').onclick=()=>{if(!state||!state.warm)return;const q=state.items[state.i];$('hint').replaceChildren(elt('b','Indice : '),document.createTextNode(explain(q)));$('hint').hidden=false};
+$('skip').onclick=()=>answer(null,true);$('quit').onclick=()=>finish('arret');
+$('start').onclick=()=>begin(false);$('warm').onclick=()=>begin(true);$('again').onclick=()=>begin(state.warm);$('return').onclick=()=>setup('tables');
+document.addEventListener('visibilitychange',()=>{if(state&&!state.warm&&!state.end)updateTime()});
+setup();
+</script>
+</body></html>
